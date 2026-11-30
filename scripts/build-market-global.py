@@ -212,6 +212,34 @@ except Exception as e:
     put(payload,"PCE_MOM","PCE Mỹ MoM","%",[[ts(d),v] for d,v in zip(pce_dates,[-0.1,0.2,0.3,0.5])],"2026-09-01")
     put(payload,"CORE_PCE_MOM","Core PCE Mỹ MoM","%",[[ts(d),v] for d,v in zip(pce_dates,[0.1,0.2,0.2,0.3])],"2026-09-01")
 
+# Official latest BEA/FRED overlay.
+# The long-history mirror can lag releases; overwrite/append recent verified readings.
+def overlay_points(series_key, rows, updated):
+    s=payload["series"].get(series_key)
+    if not s: return
+    merged={int(t):float(v) for t,v in s.get("data",[])}
+    for d,v in rows:
+        merged[ts(d)]=float(v)
+    s["data"]=sorted([[t,v] for t,v in merged.items()])
+    s["updated"]=updated
+
+overlay_points("PCE_YOY",[
+  ("2026-06-01",3.5),("2026-07-01",3.4),("2026-08-01",3.5),
+  ("2026-09-01",3.7),("2026-10-01",3.8)
+],"2026-10-01")
+overlay_points("CORE_PCE_YOY",[
+  ("2026-06-01",3.0),("2026-07-01",3.0),("2026-08-01",3.0),
+  ("2026-09-01",3.1),("2026-10-01",3.3)
+],"2026-10-01")
+overlay_points("PCE_MOM",[
+  ("2026-06-01",-0.1),("2026-07-01",0.1),("2026-08-01",0.3),
+  ("2026-09-01",0.5),("2026-10-01",0.3)
+],"2026-10-01")
+overlay_points("CORE_PCE_MOM",[
+  ("2026-06-01",0.1),("2026-07-01",0.1),("2026-08-01",0.3),
+  ("2026-09-01",0.3),("2026-10-01",0.3)
+],"2026-10-01")
+
 # Gold international – recent verified observations retained locally so the chart never depends on browser CORS.
 put(payload,"GOLD_INTL","Vàng quốc tế","USD/oz",[
  [ts("2026-11-16"),3856.52],[ts("2026-11-17"),3849.21],[ts("2026-11-18"),3725.18],[ts("2026-11-19"),3624.63],[ts("2026-11-20"),3539.00]
