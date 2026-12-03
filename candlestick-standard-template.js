@@ -745,8 +745,13 @@
 
   function level2MotionVisual(p){
     const s=level2MotionSpec(p.id);
+    const nums=(s.path.match(/-?\\d+(?:\\.\\d+)?/g)||[]).map(Number);
+    const start=[nums[0]||72,nums[1]||160];
+    const end=[nums[nums.length-2]||286,nums[nums.length-1]||158];
+    const x=profileFor(p);
+    const resultText=x?.identifyTitle || learningText(p.formation);
     return `<div class="level2-motion-visual">
-      <div class="motion-title"><b>Đường đi của giá trong một phiên</b><span>Mô phỏng để hiểu cung — cầu</span></div>
+      <div class="motion-title"><b>Đường đi của giá trong một phiên</b><span>Đọc theo thứ tự ① → ② → ③ → ④</span></div>
       <svg viewBox="0 0 360 330" role="img" aria-label="Mô phỏng diễn biến giá của ${p.name}">
         <defs>
           <linearGradient id="lv2-${p.id}" x1="0" y1="1" x2="1" y2="0">
@@ -755,14 +760,21 @@
         </defs>
         <line x1="42" y1="285" x2="320" y2="285" class="lv2-axis"/>
         <path d="${s.path}" class="lv2-price-path" style="stroke:url(#lv2-${p.id})"/>
-        <circle cx="${s.low[0]}" cy="${s.low[1]}" r="8" class="lv2-dot low"/>
-        <circle cx="${s.high[0]}" cy="${s.high[1]}" r="8" class="lv2-dot high"/>
-        <text x="48" y="305" class="lv2-label">Mở cửa</text>
-        <text x="252" y="305" class="lv2-label">Đóng cửa</text>
+        <circle cx="${start[0]}" cy="${start[1]}" r="9" class="lv2-dot open"/>
+        <circle cx="${s.low[0]}" cy="${s.low[1]}" r="9" class="lv2-dot low"/>
+        <circle cx="${s.high[0]}" cy="${s.high[1]}" r="9" class="lv2-dot high"/>
+        <circle cx="${end[0]}" cy="${end[1]}" r="9" class="lv2-dot close"/>
+        <g class="lv2-step"><circle cx="${start[0]-14}" cy="${start[1]-24}" r="14"/><text x="${start[0]-14}" y="${start[1]-19}">1</text></g>
+        <g class="lv2-step"><circle cx="${s.low[0]}" cy="${s.low[1]+28}" r="14"/><text x="${s.low[0]}" y="${s.low[1]+33}">2</text></g>
+        <g class="lv2-step"><circle cx="${s.high[0]}" cy="${s.high[1]-28}" r="14"/><text x="${s.high[0]}" y="${s.high[1]-23}">3</text></g>
+        <g class="lv2-step"><circle cx="${end[0]+14}" cy="${end[1]-24}" r="14"/><text x="${end[0]+14}" y="${end[1]-19}">4</text></g>
+        <text x="${Math.max(20,start[0]-30)}" y="${Math.max(24,start[1]-10)}" class="lv2-label">Mở cửa</text>
+        <text x="${Math.max(20,s.low[0]-42)}" y="${Math.min(318,s.low[1]+52)}" class="lv2-label">Vùng giá thấp</text>
+        <text x="${Math.max(20,s.high[0]-40)}" y="${Math.max(24,s.high[1]-44)}" class="lv2-label">Vùng giá cao</text>
+        <text x="${Math.min(300,end[0]-18)}" y="${Math.max(24,end[1]-8)}" class="lv2-label emphasis">Đóng cửa</text>
       </svg>
-      <div class="lv2-force sell">${s.sell}</div>
-      <div class="lv2-force buy">${s.buy}</div>
-      <div class="lv2-result"><span>KẾT QUẢ</span><div>${learningDiagram(p.id,'story')}</div><p>Đường đi giá trong phiên tạo nên hình dạng ${p.name} ở cuối kỳ.</p></div>
+      <div class="lv2-force-row"><div class="lv2-force sell">${s.sell}</div><div class="lv2-force buy">${s.buy}</div></div>
+      <div class="lv2-result"><span>KẾT QUẢ CỦA QUÁ TRÌNH</span><div>${learningDiagram(p.id,'story')}</div><p><b>${p.name}:</b> ${resultText}</p></div>
     </div>`;
   }
 
