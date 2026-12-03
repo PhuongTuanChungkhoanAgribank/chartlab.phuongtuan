@@ -822,57 +822,13 @@
 
   function renderChart(payload,item){
     if(!chart) throw new Error("Không tải được thư viện biểu đồ.");
-    if(item.globalType==="centralBanks"){
-      const rows=payload.centralBanks||[];
-      if(!rows.length || !payload.series?.length) throw new Error("Nguồn chưa trả về dữ liệu lịch sử.");
-      chart.clear();
-      const minTs=new Date("2019-01-01T00:00:00Z").getTime();
-      chart.setOption({
-        animationDuration:500,
-        color:["#7357ff","#ff8b3d","#0f7c83","#f2b94b"],
-        grid:{left:58,right:26,top:48,bottom:78,containLabel:true},
-        tooltip:{
-          trigger:"axis",
-          axisPointer:{type:"line"},
-          valueFormatter:(v)=>fmt(v)+"%"
-        },
-        legend:{top:4,type:"scroll",textStyle:{color:"#596174",fontWeight:700}},
-        xAxis:{
-          type:"time",
-          min:minTs,
-          axisLabel:{color:"#747c8c",formatter:(v)=>new Date(v).getFullYear()},
-          axisLine:{lineStyle:{color:"#dfe3eb"}}
-        },
-        yAxis:{
-          type:"value",
-          axisLabel:{color:"#747c8c",formatter:(v)=>fmt(v)+"%"},
-          splitLine:{lineStyle:{color:"#eef0f5"}}
-        },
-        dataZoom:[
-          {type:"inside",start:0,end:100},
-          {type:"slider",height:18,bottom:18,start:0,end:100,borderColor:"#dfe3eb",backgroundColor:"#fafbfe",fillerColor:"rgba(115,87,255,.10)"}
-        ],
-        series:payload.series.map(s=>({
-          name:s.name,
-          type:"line",
-          step:"end",
-          showSymbol:false,
-          symbolSize:7,
-          lineStyle:{width:3},
-          emphasis:{focus:"series"},
-          data:s.data
-        })),
-        toolbox:{right:8,feature:{restore:{},saveAsImage:{name:item.id}}}
-      },true);
-      return;
-    }
     const colors = ["#7357ff","#ff8b3d","#0f7c83","#f2b94b","#d94c4c"];
     const allValues = payload.series.flatMap(s => s.data.map(p => p[1]));
     const option = {
       animationDuration:500,
       color:colors,
       grid:{left:54,right:payload.series.some(s=>s.yAxisIndex===1)?58:24,top:42,bottom:70,containLabel:true},
-      tooltip:{trigger:"axis",axisPointer:{type:"cross"},valueFormatter:(v)=>item.domesticFuel ? fmtFuel(v) : (item.macroType==="gdp" ? fmtGdp(v)+"%" : fmt(v))},
+      tooltip:{trigger:"axis",axisPointer:{type:item.globalType==="centralBanks"?"line":"cross"},valueFormatter:(v)=>item.domesticFuel ? fmtFuel(v) : ((item.macroType==="gdp" || item.globalType==="centralBanks") ? fmtGdp(v)+"%" : fmt(v))},
       legend:{
         top:4,type:"scroll",textStyle:{color:"#596174"},
         selected:item.domesticFuel
@@ -884,12 +840,13 @@
       toolbox:{right:8,feature:{dataZoom:{yAxisIndex:"none"},restore:{},saveAsImage:{name:item.id}}},
       xAxis:{type:"time",axisLine:{lineStyle:{color:"#cfd4df"}},axisLabel:{color:"#747c8c"}},
       yAxis:[
-        {type:"value",scale:true,axisLabel:{color:"#747c8c",formatter:(v)=>item.domesticFuel ? fmtFuel(v) : (item.macroType==="gdp" ? fmtGdp(v)+"%" : fmt(v))},splitLine:{lineStyle:{color:"#eef0f5"}}},
+        {type:"value",scale:true,axisLabel:{color:"#747c8c",formatter:(v)=>item.domesticFuel ? fmtFuel(v) : ((item.macroType==="gdp" || item.globalType==="centralBanks") ? fmtGdp(v)+"%" : fmt(v))},splitLine:{lineStyle:{color:"#eef0f5"}}},
         {type:"value",scale:true,position:"right",axisLabel:{color:"#747c8c",formatter:(v)=>((item.group==="macro") || (item.group==="money" && payload.series.some(s=>s.yAxisIndex===1 && s.unit==="%"))) ? fmt(v)+"%" : fmt(v)},splitLine:{show:false}}
       ],
       dataZoom:[{type:"inside"},{type:"slider",height:20,bottom:18,borderColor:"#e5e7eb",fillerColor:"rgba(115,87,255,.12)"}],
       series:payload.series.map((s,i)=>({
         name:s.name,type:item.domesticFuel?"line":(s.type==="bar"?"bar":"line"),yAxisIndex:s.yAxisIndex||0,data:s.data,
+        step:item.globalType==="centralBanks" ? "end" : undefined,
         showSymbol:item.domesticFuel || (s.data.length<=2),symbol:item.domesticFuel?"diamond":"circle",symbolSize:item.domesticFuel?8:7,
         smooth:false,connectNulls:true,
         barMaxWidth:24,
