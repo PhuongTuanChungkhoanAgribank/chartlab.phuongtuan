@@ -53,14 +53,14 @@ window.CHARTLAB_LESSON_V2 = {
     return `<svg viewBox="0 0 420 360" role="img" aria-label="Cấu tạo nến Nhật với các nhãn tiếng Việt">
       <defs>
         <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#dcfce7"/>
-          <stop offset="100%" stop-color="#ecfdf5"/>
+          <stop offset="0%" stop-color="#ede9fe"/>
+          <stop offset="100%" stop-color="#f5f3ff"/>
         </linearGradient>
       </defs>
-      <line x1="220" y1="48" x2="220" y2="310" stroke="#e6b84c" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="220" cy="48" r="7" fill="#e6b84c"/>
+      <line x1="220" y1="48" x2="220" y2="310" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="220" cy="48" r="7" fill="#7c3aed"/>
       <circle cx="220" cy="310" r="7" fill="#e6b84c"/>
-      <rect x="145" y="130" width="150" height="120" rx="12" fill="url(#bodyFill)" stroke="#42c997" stroke-width="3"/>
+      <rect x="145" y="130" width="150" height="120" rx="12" fill="url(#bodyFill)" stroke="#7c3aed" stroke-width="3"/>
 
       <line x1="145" y1="142" x2="95" y2="142" stroke="#94a3b8" stroke-width="2"/>
       <line x1="145" y1="238" x2="95" y2="238" stroke="#94a3b8" stroke-width="2"/>
@@ -113,7 +113,7 @@ window.CHARTLAB_LESSON_V2 = {
                 <div><b>Bóng dưới</b><p>Là phần từ đáy thân nến xuống giá thấp nhất. Bóng dưới dài cho thấy vùng giá thấp từng bị ép xuống nhưng sau đó được kéo trở lại.</p></div>
               </div>
               <div class="candle-color-note">
-                <div class="candle-color-swatch up"><span></span><b>Nến tăng</b><p>Thường được hiển thị bằng màu xanh: giá đóng cửa cao hơn giá mở cửa.</p></div>
+                <div class="candle-color-swatch up"><span></span><b>Nến tăng</b><p>Trong ChartLab, nến tăng được hiển thị bằng màu tím: giá đóng cửa cao hơn giá mở cửa.</p></div>
                 <div class="candle-color-swatch down"><span></span><b>Nến giảm</b><p>Thường được hiển thị bằng màu đỏ: giá đóng cửa thấp hơn giá mở cửa.</p></div>
                 <div class="candle-color-rule"><b>Ghi nhớ</b><p>Màu sắc chỉ là quy ước hiển thị và có thể thay đổi theo phần mềm hoặc thiết lập của người dùng. Quan hệ giữa giá mở cửa và giá đóng cửa mới quyết định nến tăng hay nến giảm.</p></div>
               </div>
@@ -156,7 +156,7 @@ window.CHARTLAB_LESSON_V2 = {
 
           <article class="lesson-block analyzer-rule-block">
             <span class="lesson-index">06</span>
-            <div><span class="kicker">QUY TRÌNH ĐỌC CHO NGƯỜI HỌC VÀ AI</span><h2>Luôn đi theo cùng một thứ tự.</h2>
+            <div><span class="kicker">QUY TRÌNH CHO NGƯỜI HỌC</span><h2>Luôn đi theo cùng một thứ tự.</h2>
               <div class="analyzer-rules">
                 <div><b>A</b><span><strong>Nhìn hình dạng</strong><p>Thân nến nằm đâu, bóng trên và bóng dưới dài hay ngắn.</p></span></div>
                 <div><b>B</b><span><strong>Nhìn xu hướng trước đó</strong><p>Giá đang tăng, giảm hay đi ngang trước khi cây nến xuất hiện.</p></span></div>
