@@ -4,7 +4,7 @@
   const chart = window.echarts ? echarts.init(chartEl) : null;
 
   const indicators = [
-    {id:"cpi",name:"CPI Việt Nam",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"%",macroType:"cpi",insight:"CPI phản ánh tốc độ tăng mặt bằng giá. ChartLab tách rõ biến động tháng, cùng kỳ và bình quân lũy kế để tránh nhầm giữa CPI tháng và CPI từ đầu năm.",impact:["Ngân hàng","Bất động sản","Bán lẻ"],note:"Tháng 10/2026: +0,20% MoM; +5,09% YoY; bình quân 10 tháng +4,57% YoY; lạm phát cơ bản +4,24%.",driver:"wichart"},
+    {id:"cpi",name:"CPI Việt Nam",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"%",macroType:"cpi",insight:"CPI phản ánh tốc độ tăng mặt bằng giá. ChartLab tách rõ biến động tháng, cùng kỳ và bình quân lũy kế để tránh nhầm giữa CPI tháng và CPI từ đầu năm.",impact:["Ngân hàng","Bất động sản","Bán lẻ"],note:"Tháng 11/2026: -1,41% MoM; +3,14% YoY; bình quân 11 tháng +4,44% YoY; lạm phát cơ bản bình quân 11 tháng +4,19%.",driver:"wichart"},
     {id:"gdp",name:"Tăng trưởng GDP Việt Nam",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng quý",unit:"%",macroType:"gdp",insight:"GDP cho biết tốc độ mở rộng của nền kinh tế. Mặc định ưu tiên tốc độ tăng theo quý và lũy kế từ đầu năm thay vì giá trị GDP tuyệt đối.",impact:["Ngân hàng","Bán lẻ","Công nghiệp"],note:"Quý III/2026 tăng 9,95% YoY; GDP 9 tháng 2026 tăng 9,01% YoY.",driver:"wichart"},
     {id:"iip",name:"Chỉ số sản xuất công nghiệp (IIP)",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"%",macroType:"iip",insight:"IIP phản ánh nhịp sản xuất của nền kinh tế. ChartLab ghi rõ tăng so với tháng trước, cùng kỳ và lũy kế từ đầu năm.",impact:["Khu công nghiệp","Logistics","Sản xuất"],note:"Tháng 10/2026: +2,3% MoM, +15,0% YoY; 10 tháng: +12,4% YoY.",driver:"wichart"},
     {id:"hhdv",name:"Tổng mức bán lẻ",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"nghìn tỷ VND",macroType:"retail",insight:"Bán lẻ cho biết sức cầu trong nước. Cần nhìn cả mức doanh thu, tăng trưởng tháng và tăng trưởng cùng kỳ.",impact:["Bán lẻ","Tiêu dùng","Dịch vụ"],note:"Tháng 10/2026: 695,5 nghìn tỷ đồng; +1,0% MoM; +14,7% YoY. Lũy kế 10 tháng: 6.618,9 nghìn tỷ đồng; +13,5% YoY.",driver:"wichart"},
@@ -581,10 +581,10 @@
   function renderMacroKpis(item){
     const cards = {
       cpi:[
-        ["CPI tháng 10 · MoM","+0,20","%"],
-        ["CPI tháng 10 · YoY","+5,09","%"],
-        ["CPI bình quân 10T · YoY","+4,57","%"],
-        ["Lạm phát cơ bản 10T","+4,24","%"]
+        ["CPI tháng 11 · MoM","-1,41","%"],
+        ["CPI tháng 11 · YoY","+3,14","%"],
+        ["CPI bình quân 11T · YoY","+4,44","%"],
+        ["Lạm phát cơ bản 11T","+4,19","%"]
       ],
       gdp:[
         ["GDP quý III/2026 · YoY","+9,95","%"],
