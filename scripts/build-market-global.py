@@ -358,6 +358,31 @@ overlay_points("CORE_PCE_MOM",[
   ("2026-09-01",0.3),("2026-10-01",0.3)
 ],"2026-10-01")
 
+# DXY – U.S. Dollar Index. Recent verified daily closes plus monitoring stats.
+# Sources checked 2026-12-03: Investing.com historical table and Trading Economics.
+put(payload,"DXY","DXY – Chỉ số sức mạnh USD","điểm",[
+ [ts("2026-11-24"),103.81],
+ [ts("2026-11-25"),103.67],
+ [ts("2026-11-26"),103.67],
+ [ts("2026-11-27"),104.01],
+ [ts("2026-11-30"),104.39],
+ [ts("2026-12-01"),104.72],
+ [ts("2026-12-02"),104.84],
+ [ts("2026-12-03"),105.04]
+],"2026-12-03")
+payload["dxy_stats"]={
+  "current":105.04,
+  "day_change_pct":0.19,
+  "month_change_pct":3.42,
+  "ytd_change_pct":6.51,
+  "year_change_pct":6.12,
+  "year_open":98.24,
+  "year_low":95.55,
+  "year_high":105.10,
+  "updated":"2026-12-03",
+  "source":"Investing.com / Trading Economics"
+}
+
 # Gold international – recent verified observations retained locally so the chart never depends on browser CORS.
 put(payload,"GOLD_INTL","Vàng quốc tế","USD/oz",[
  [ts("2026-11-16"),3856.52],[ts("2026-11-17"),3849.21],[ts("2026-11-18"),3725.18],[ts("2026-11-19"),3624.63],[ts("2026-11-20"),3539.00]
