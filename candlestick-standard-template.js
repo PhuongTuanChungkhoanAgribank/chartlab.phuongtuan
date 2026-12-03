@@ -641,7 +641,7 @@
       identifyTitle:note.focus,
       identify:[
         ['Cấu trúc cốt lõi',p.formation],
-        ['Số nến & quan hệ',`${patternGroup(p)}; đọc mối quan hệ Open–High–Low–Close giữa các nến thay vì chỉ đếm màu.`],
+        ['Số nến & quan hệ',`${patternGroup(p)}; đọc mối quan hệ giá mở cửa, cao nhất, thấp nhất và đóng cửa giữa các nến thay vì chỉ đếm màu.`],
         ['Bối cảnh',`${contextVi(p.context)}.`],
         ['Điểm dễ nhầm',note.wrong]
       ],
@@ -651,27 +651,27 @@
         ['2 · Chuyển biến trong mẫu',note.focus],
         ['3 · Điều thị trường cần chứng minh',confirm]
       ],
-      caveat:`${note.boundary} Pattern recognized không đồng nghĩa trade recommendation.`,
+      caveat:'Mẫu hình chỉ là một phần của bức tranh. Không nên dùng riêng mẫu nến để kết luận xu hướng chắc chắn sẽ đảo chiều hoặc tiếp diễn.',
       context:[
         ['good','PHÙ HỢP',contextVi(p.context),`Đây là vị trí phù hợp để diễn giải ${p.name} theo đúng catalog ChartLab.`],
-        ['wait','CHƯA ĐỦ','Chỉ thấy hình dạng',`Nếu screenshot thiếu prior trend, key level hoặc phần nến trước đó, chỉ nên ghi nhận candidate pattern và hạ confidence.`],
+        ['wait','CHƯA ĐỦ','Chỉ thấy hình dạng','Nếu ảnh biểu đồ thiếu xu hướng trước đó, vùng giá quan trọng hoặc các nến liền trước, chỉ nên ghi nhận hình dạng và chưa kết luận.'],
         ['bad','DỄ ĐỌC SAI','Sai điều kiện phân biệt',note.wrong]
       ],
       confirmation:[
         ['CHƯA ĐỦ',`Mẫu đã hình thành nhưng chưa có diễn biến sau mẫu đủ rõ.`],
         ['TỐT HƠN',confirm],
-        ['MẠNH HƠN',`Follow-through ${directional} đồng thời phá/giữ được vùng cấu trúc quan trọng gần mẫu.`]
+        ['MẠNH HƠN',`Diễn biến sau mẫu đi theo hướng ${directional} và đồng thời phá hoặc giữ được vùng cấu trúc quan trọng gần mẫu.`]
       ],
       invalidation:invalid,
       practice:[
         ['good','Ví dụ A · Đúng cấu trúc',`${note.focus}`,`Đặt đúng tại ${contextVi(p.context).toLowerCase()} và có confirmation phù hợp thì giá trị quan sát cao hơn.`],
-        ['wait','Ví dụ B · Candidate',`Hình học giống ${p.name} nhưng ảnh bị crop sát hoặc thiếu prior trend.`,'AI chỉ nên báo candidate/low confidence, không tự bù context.'],
+        ['wait','Ví dụ B · Chưa đủ',`Hình dạng giống ${p.name} nhưng ảnh bị cắt quá sát hoặc thiếu xu hướng trước đó.`,'Chưa nên kết luận; cần thêm dữ liệu bối cảnh.'],
         ['fail','Ví dụ C · Luận điểm sai',invalid,'Khi điều kiện này xảy ra, không tiếp tục dùng pattern làm bằng chứng cho thesis ban đầu.']
       ],
       analyzer:[
         ['A','Hình dạng',p.formation],
         ['B','Bối cảnh',`Phải nhìn thấy hoặc suy ra hợp lý từ biểu đồ: ${contextVi(p.context)}.`],
-        ['C','Giới hạn nhận diện tự động',note.boundary],
+        ['C','Giới hạn nhận diện','Nếu chỉ có hình dạng mà thiếu bối cảnh, không nên suy diễn thêm về hướng đi của giá.'],
         ['D','Nguyên tắc đầu ra','Độ tin cậy là mức chắc chắn khi nhận diện hình dạng + bối cảnh, không phải xác suất giá sẽ đi đúng hướng.']
       ]
     };
@@ -790,7 +790,7 @@
   }
 
   function difficultyVi(v=''){
-    return ({Core:'Cốt lõi',Intermediate:'Trung cấp',Advanced:'Nâng cao'})[v] || v;
+    return ({Core:'Nền tảng',Intermediate:'Ứng dụng',Advanced:'Chuyên sâu'})[v] || v;
   }
 
   function patternGroup(p){
@@ -805,6 +805,34 @@
     if(p.candles===2) return {num:'03',route:'/level/3',name:'Cấp độ 03'};
     if(p.candles===3) return {num:'04',route:'/level/4',name:'Cấp độ 04'};
     return {num:'05',route:'/level/5',name:'Cấp độ 05'};
+  }
+
+  function cleanViName(p){
+    const en=String(p?.name||'').trim();
+    let vi=String(p?.viName||'').trim();
+    if(!vi) return '';
+    const escaped=en.replace(/[.*+?^$()|[\]\\]/g,'\\  function biasVi(p){');
+    vi=vi.replace(new RegExp('^'+escaped+'\\s*[—–-]\\s*','i'),'').trim();
+    const uncertain=new Set([
+      'Concealing Baby Swallow','Mat Hold','Three-Line Strike','Breakaway',
+      'Rising/Falling Three Methods','Modified Hikkake Pattern','Advance Block'
+    ]);
+    if(uncertain.has(en)) return '';
+    return vi;
+  }
+  function displayPatternName(p){
+    const vi=cleanViName(p);
+    return vi ? `${p.name} — ${vi}` : p.name;
+  }
+  function implicationVi(p){
+    const x=(p.bias||'').toLowerCase();
+    const s=(p.signalType||'').toLowerCase();
+    if(x.includes('bull') && s.includes('continuation')) return 'Lực mua vẫn chiếm ưu thế; cần theo dõi xem xu hướng tăng có tiếp tục được duy trì hay không.';
+    if(x.includes('bear') && s.includes('continuation')) return 'Lực bán vẫn chiếm ưu thế; cần theo dõi xem xu hướng giảm có tiếp tục được duy trì hay không.';
+    if(x.includes('bull')) return 'Cho thấy cán cân có thể đang nghiêng dần về bên mua; cần nến sau xác nhận.';
+    if(x.includes('bear')) return 'Cho thấy cán cân có thể đang nghiêng dần về bên bán; cần nến sau xác nhận.';
+    if(x.includes('both')) return 'Có thể xuất hiện theo cả hai hướng; ý nghĩa phụ thuộc cấu trúc cụ thể và vị trí xuất hiện.';
+    return 'Cho thấy trạng thái giằng co hoặc do dự; chưa bên nào kiểm soát rõ và cần đọc cùng bối cảnh.';
   }
 
   function biasVi(p){
@@ -868,7 +896,7 @@
         <button class="link-button" data-nav="/">Phân tích kỹ thuật</button><span>›</span>
         <button class="link-button" data-nav="${level.route}">${level.name}</button><span>›</span>
         <span>${patternGroup(p)}</span><span>›</span>
-        <b>${p.name} — ${p.viName}</b>
+        <b>${displayPatternName(p)}</b>
       </div>
     </div>`;
   }
@@ -876,11 +904,11 @@
   function quickFacts(p){
     return `<div class="quick-facts quick-facts-table">
       <h3>Thông tin nhanh</h3>
-      <div class="qf-row"><span>Tên mẫu hình</span><b>${p.name} — ${p.viName}</b></div>
+      <div class="qf-row"><span>Tên mẫu hình</span><b>${displayPatternName(p)}</b></div>
       <div class="qf-row"><span>Loại mẫu</span><b>${patternGroup(p)}</b></div>
       <div class="qf-row"><span>Hình dạng chính</span><b>${p.formation}</b></div>
       <div class="qf-row"><span>Bối cảnh cần có</span><b>${contextVi(p.context)}</b></div>
-      <div class="qf-row"><span>Hàm ý</span><b>${signalVi(p)} · ${biasVi(p)}</b></div>
+      <div class="qf-row"><span>Hàm ý</span><b>${implicationVi(p)}</b></div>
       <div class="qf-row"><span>Diễn biến nên theo dõi</span><b>${p.confirmation || 'Theo dõi phản ứng của các nến sau và cấu trúc giá gần nhất.'}</b></div>
     </div>`;
   }
@@ -902,7 +930,7 @@
             <span>${signalVi(p)}</span>
           </div>
           <h1>${p.name}</h1>
-          <h2>${p.viName}</h2>
+          <h2>${cleanViName(p)}</h2>
           <p class="hammer-v3-lead"><b>Nhận diện nhanh:</b> ${p.formation}</p>
           <div class="hammer-v3-summary">
             <span><b>Loại mẫu</b>${patternGroup(p)}</span>
