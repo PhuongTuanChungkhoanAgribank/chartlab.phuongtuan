@@ -87,6 +87,68 @@
     }).filter(Boolean);
   }
 
+  function compareDiagram(p){
+    const name=p.name;
+    const single={
+      'Doji':{bodyY:112,bodyH:4,upper:42,lower:190},
+      'Spinning Top':{bodyY:98,bodyH:30,upper:52,lower:178},
+      'Inverted Hammer':{bodyY:136,bodyH:28,upper:42,lower:176},
+      'Shooting Star':{bodyY:136,bodyH:28,upper:42,lower:176},
+      'Dragonfly Doji':{bodyY:72,bodyH:4,upper:68,lower:190},
+      'Gravestone Doji':{bodyY:166,bodyH:4,upper:48,lower:174}
+    };
+    if(single[name]){
+      const s=single[name];
+      return `<svg viewBox="0 0 240 220" class="compare-schematic" aria-label="${esc(name)}">
+        <line x1="120" y1="${s.upper}" x2="120" y2="${s.lower}" stroke="#7c3aed" stroke-width="4"/>
+        <rect x="96" y="${s.bodyY}" width="48" height="${Math.max(4,s.bodyH)}" rx="5" fill="#7c3aed"/>
+        <line x1="36" y1="194" x2="204" y2="194" stroke="#1f2937" stroke-width="2"/>
+      </svg>`;
+    }
+    const presets={
+      'Piercing Pattern':[[78,72,34,88,'#ef4444'],[126,104,34,68,'#7c3aed']],
+      'Dark Cloud Cover':[[78,100,34,70,'#7c3aed'],[126,72,34,92,'#ef4444']],
+      'Morning Star':[[60,66,32,92,'#ef4444'],[106,134,24,24,'#7c3aed'],[150,92,32,76,'#7c3aed']],
+      'Evening Star':[[60,100,32,72,'#7c3aed'],[106,66,24,24,'#7c3aed'],[150,86,32,92,'#ef4444']],
+      'Harami Pattern':[[76,70,40,100,'#ef4444'],[128,106,28,38,'#7c3aed']],
+      'Engulfing Pattern':[[78,106,28,38,'#ef4444'],[124,72,44,98,'#7c3aed']]
+    };
+    const bars=presets[name]||[];
+    if(bars.length){
+      return `<svg viewBox="0 0 240 220" class="compare-schematic" aria-label="${esc(name)}">
+        ${bars.map(([x,y,w,h,col])=>`<line x1="${x+w/2}" y1="${y-18}" x2="${x+w/2}" y2="${y+h+18}" stroke="${col}" stroke-width="3"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${col}"/>`).join('')}
+        <line x1="28" y1="194" x2="212" y2="194" stroke="#1f2937" stroke-width="2"/>
+      </svg>`;
+    }
+    return typeof learningDiagram==='function' ? learningDiagram(p.id,'hero') : '';
+  }
+  function viCompareText(s=''){
+    return String(s)
+      .replace(/prior trend/gi,'xu hướng trước đó')
+      .replace(/downtrend/gi,'xu hướng giảm')
+      .replace(/uptrend/gi,'xu hướng tăng')
+      .replace(/real body/gi,'thân nến')
+      .replace(/shadows?/gi,'bóng nến')
+      .replace(/follow-through/gi,'diễn biến xác nhận')
+      .replace(/bullish/gi,'tăng giá')
+      .replace(/bearish/gi,'giảm giá')
+      .replace(/reversal/gi,'đảo chiều')
+      .replace(/breakout/gi,'phá vỡ')
+      .replace(/context/gi,'bối cảnh')
+      .replace(/neutral/gi,'trung tính')
+      .replace(/indecision/gi,'lưỡng lự')
+      .replace(/midpoint/gi,'điểm giữa')
+      .replace(/support/gi,'hỗ trợ')
+      .replace(/resistance/gi,'kháng cự')
+      .replace(/Open/gi,'giá mở cửa')
+      .replace(/Close/gi,'giá đóng cửa')
+      .replace(/High/gi,'giá cao nhất')
+      .replace(/Low/gi,'giá thấp nhất')
+      .replace(/TA-Lib[^.。!?]*(?:[.。!?]|$)/gi,'')
+      .replace(/\s{2,}/g,' ')
+      .trim();
+  }
+
   function content(x){
     const {a,b}=x;
     return `
@@ -98,29 +160,29 @@
         <section class="compare-v2-hero">
           <span class="kicker">SO SÁNH MẪU HÌNH</span>
           <h1><span>${esc(a.name)}</span> <i>vs</i> <span>${esc(b.name)}</span></h1>
-          <p>${esc(x.title)}</p>
+          <p>${esc(viCompareText(x.title))}</p>
         </section>
         <section class="compare-v2-cards">
           <article class="compare-v2-card">
-            <div class="compare-v2-head"><span class="compare-v2-tag">${a.candles} nến · ${esc(a.signalType||'')}</span><h2>${esc(a.name)}</h2><h3>${esc(a.viName||'')}</h3></div>
-            <div class="compare-v2-candle">${typeof learningDiagram==='function'?learningDiagram(a.id,'hero'):''}</div>
-            <p><b>Bối cảnh:</b> ${esc(a.context||'Phụ thuộc bối cảnh')}.</p>
+            <div class="compare-v2-head"><span class="compare-v2-tag">${a.candles} nến · ${esc(viCompareText(a.signalType||''))}</span><h2>${esc(a.name)}</h2><h3>${esc(a.viName||'')}</h3></div>
+            <div class="compare-v2-candle">${compareDiagram(a)}</div>
+            <p><b>Bối cảnh:</b> ${esc(viCompareText(a.context||'Phụ thuộc bối cảnh'))}.</p>
           </article>
           <article class="compare-v2-card">
-            <div class="compare-v2-head"><span class="compare-v2-tag">${b.candles} nến · ${esc(b.signalType||'')}</span><h2>${esc(b.name)}</h2><h3>${esc(b.viName||'')}</h3></div>
-            <div class="compare-v2-candle">${typeof learningDiagram==='function'?learningDiagram(b.id,'hero'):''}</div>
-            <p><b>Bối cảnh:</b> ${esc(b.context||'Phụ thuộc bối cảnh')}.</p>
+            <div class="compare-v2-head"><span class="compare-v2-tag">${b.candles} nến · ${esc(viCompareText(b.signalType||''))}</span><h2>${esc(b.name)}</h2><h3>${esc(b.viName||'')}</h3></div>
+            <div class="compare-v2-candle">${compareDiagram(b)}</div>
+            <p><b>Bối cảnh:</b> ${esc(viCompareText(b.context||'Phụ thuộc bối cảnh'))}.</p>
           </article>
         </section>
-        <section class="compare-v2-key"><span class="kicker">KHÁC BIỆT CỐT LÕI</span><h2>${esc(x.key)}</h2></section>
+        <section class="compare-v2-key"><span class="kicker">KHÁC BIỆT CỐT LÕI</span><h2>${esc(viCompareText(x.key))}</h2></section>
         <section class="compare-v2-table">
           <div class="compare-v2-row header"><span>Tiêu chí</span><span>${esc(a.name)}</span><span>${esc(b.name)}</span></div>
-          ${x.rows.map(r=>`<div class="compare-v2-row"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><span>${esc(r[2])}</span></div>`).join('')}
+          ${x.rows.map(r=>`<div class="compare-v2-row"><b>${esc(r[0])}</b><span>${esc(viCompareText(r[1]))}</span><span>${esc(viCompareText(r[2]))}</span></div>`).join('')}
         </section>
         <section class="rule-box lesson-v2-rule">
           <span>NGUYÊN TẮC CHARTLAB</span>
           <h3>Đừng chọn mẫu chỉ vì hình giống nhau.</h3>
-          <p>Ưu tiên theo thứ tự: geometry → prior trend → key level → confirmation. Nếu screenshot thiếu context, AI phải hạ confidence thay vì cố chọn một tên.</p>
+          <p>Ưu tiên theo thứ tự: hình dạng → xu hướng trước đó → vùng giá quan trọng → xác nhận. Nếu ảnh biểu đồ thiếu bối cảnh, chưa nên cố chọn một tên mẫu.</p>
         </section>
         <div class="compare-v2-actions">
           <button class="secondary" data-nav="/pattern/${a.id}">← ${esc(a.name)}</button>
