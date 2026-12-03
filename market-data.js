@@ -173,7 +173,19 @@
     const bundle=await loadLocalMarketBundle();
     if(item.globalType==="centralBanks"){
       const rows=Object.values(bundle.central_banks||{});
-      return {title:item.name,updated:bundle.generated_at||"Theo nguồn",stacked:false,centralBanks:rows,series:rows.map(r=>({name:r.label,unit:"%",type:"bar",yAxisIndex:0,data:[[new Date(r.date+"T00:00:00Z").getTime(),Number(r.value)]]}))};
+      const defs=[
+        ["FED","FED_POLICY_MID"],
+        ["ECB","ECB_POLICY"],
+        ["BOJ","BOJ_POLICY"],
+        ["BOE","BOE_POLICY"]
+      ];
+      const series=defs.map(([label,id])=>{
+        const s=bundle.series?.[id];
+        return s&&Array.isArray(s.data)&&s.data.length
+          ? {name:label,unit:"%",type:"line",step:"end",yAxisIndex:0,data:s.data}
+          : null;
+      }).filter(Boolean);
+      return {title:item.name,updated:bundle.generated_at||"Theo nguồn",stacked:false,centralBanks:rows,series};
     }
     const ids=item.localSeries||[];
     const sourceSeries=ids.map(id=>({id,...(bundle.series?.[id]||{})})).filter(s=>Array.isArray(s.data)&&s.data.length);
@@ -812,16 +824,45 @@
     if(!chart) throw new Error("Không tải được thư viện biểu đồ.");
     if(item.globalType==="centralBanks"){
       const rows=payload.centralBanks||[];
-      if(!rows.length) throw new Error("Nguồn chưa trả về dữ liệu.");
+      if(!rows.length || !payload.series?.length) throw new Error("Nguồn chưa trả về dữ liệu lịch sử.");
       chart.clear();
+      const minTs=new Date("2019-01-01T00:00:00Z").getTime();
       chart.setOption({
         animationDuration:500,
-        grid:{left:60,right:24,top:30,bottom:55,containLabel:true},
-        tooltip:{trigger:"axis",axisPointer:{type:"shadow"},valueFormatter:(v)=>fmt(v)+"%"},
-        xAxis:{type:"category",data:rows.map(r=>r.label),axisLabel:{color:"#596174",fontWeight:700}},
-        yAxis:{type:"value",axisLabel:{color:"#747c8c",formatter:(v)=>fmt(v)+"%"},splitLine:{lineStyle:{color:"#eef0f5"}}},
-        series:[{name:"Lãi suất điều hành",type:"bar",barMaxWidth:52,data:rows.map(r=>Number(r.value)),itemStyle:{borderRadius:[8,8,0,0]}}],
-        toolbox:{right:8,feature:{saveAsImage:{name:item.id}}}
+        color:["#7357ff","#ff8b3d","#0f7c83","#f2b94b"],
+        grid:{left:58,right:26,top:48,bottom:78,containLabel:true},
+        tooltip:{
+          trigger:"axis",
+          axisPointer:{type:"line"},
+          valueFormatter:(v)=>fmt(v)+"%"
+        },
+        legend:{top:4,type:"scroll",textStyle:{color:"#596174",fontWeight:700}},
+        xAxis:{
+          type:"time",
+          min:minTs,
+          axisLabel:{color:"#747c8c",formatter:(v)=>new Date(v).getFullYear()},
+          axisLine:{lineStyle:{color:"#dfe3eb"}}
+        },
+        yAxis:{
+          type:"value",
+          axisLabel:{color:"#747c8c",formatter:(v)=>fmt(v)+"%"},
+          splitLine:{lineStyle:{color:"#eef0f5"}}
+        },
+        dataZoom:[
+          {type:"inside",start:0,end:100},
+          {type:"slider",height:18,bottom:18,start:0,end:100,borderColor:"#dfe3eb",backgroundColor:"#fafbfe",fillerColor:"rgba(115,87,255,.10)"}
+        ],
+        series:payload.series.map(s=>({
+          name:s.name,
+          type:"line",
+          step:"end",
+          showSymbol:false,
+          symbolSize:7,
+          lineStyle:{width:3},
+          emphasis:{focus:"series"},
+          data:s.data
+        })),
+        toolbox:{right:8,feature:{restore:{},saveAsImage:{name:item.id}}}
       },true);
       return;
     }
