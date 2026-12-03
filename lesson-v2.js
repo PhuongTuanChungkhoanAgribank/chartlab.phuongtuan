@@ -50,17 +50,30 @@ window.CHARTLAB_LESSON_V2 = {
   }
 
   function localizedCandlestickAnatomy(){
-    let svg = candlestickAnatomy();
-    const labels = [
-      [/>HIGH</g,'>GIÁ CAO NHẤT<'],
-      [/>LOW</g,'>GIÁ THẤP NHẤT<'],
-      [/>WICK</g,'>BÓNG NẾN<'],
-      [/>BODY</g,'>THÂN NẾN<'],
-      [/>OPEN</g,'>GIÁ MỞ CỬA<'],
-      [/>CLOSE</g,'>GIÁ ĐÓNG CỬA<']
-    ];
-    labels.forEach(([re,to])=>{ svg=svg.replace(re,to); });
-    return svg;
+    return `<svg viewBox="0 0 420 360" role="img" aria-label="Cấu tạo nến Nhật với các nhãn tiếng Việt">
+      <defs>
+        <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#dcfce7"/>
+          <stop offset="100%" stop-color="#ecfdf5"/>
+        </linearGradient>
+      </defs>
+      <line x1="220" y1="48" x2="220" y2="310" stroke="#e6b84c" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="220" cy="48" r="7" fill="#e6b84c"/>
+      <circle cx="220" cy="310" r="7" fill="#e6b84c"/>
+      <rect x="145" y="130" width="150" height="120" rx="12" fill="url(#bodyFill)" stroke="#42c997" stroke-width="3"/>
+
+      <line x1="145" y1="142" x2="95" y2="142" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="145" y1="238" x2="95" y2="238" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="295" y1="187" x2="338" y2="187" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="236" y1="78" x2="272" y2="102" stroke="#94a3b8" stroke-width="2"/>
+
+      <text x="252" y="54" class="anatomy-label">GIÁ CAO NHẤT</text>
+      <text x="252" y="316" class="anatomy-label">GIÁ THẤP NHẤT</text>
+      <text x="274" y="105" class="anatomy-label">BÓNG NẾN</text>
+      <text x="342" y="192" class="anatomy-label">THÂN NẾN</text>
+      <text x="24" y="146" class="anatomy-label">GIÁ ĐÓNG CỬA</text>
+      <text x="24" y="242" class="anatomy-label">GIÁ MỞ CỬA</text>
+    </svg>`;
   }
 
   // --- Level 01 override ---------------------------------------------------
