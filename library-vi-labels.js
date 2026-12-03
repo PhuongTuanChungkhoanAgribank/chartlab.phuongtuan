@@ -7,10 +7,15 @@
     [/^(\d+)\s*CANDLE\s*·\s*BULLISH$/i, '$1 NẾN · TĂNG GIÁ'],
     [/^(\d+)\s*CANDLE\s*·\s*BEARISH$/i, '$1 NẾN · GIẢM GIÁ'],
     [/^Verified$/i, 'Đã kiểm định'],
-    [/^CORE$/i, 'CỐT LÕI'],
-    [/^INTERMEDIATE$/i, 'TRUNG CẤP'],
-    [/^ADVANCED$/i, 'NÂNG CAO'],
-    [/^CONTEXT$/i, 'BỐI CẢNH']
+    [/^CORE$/i, 'NỀN TẢNG'],
+    [/^INTERMEDIATE$/i, 'ỨNG DỤNG'],
+    [/^ADVANCED$/i, 'CHUYÊN SÂU'],
+    [/^CONTEXT$/i, 'BỐI CẢNH'],
+    [/^Mọi cấp$/i, 'Tất cả'],
+    [/^Cốt lõi$/i, 'Nền tảng'],
+    [/^Trung cấp$/i, 'Ứng dụng'],
+    [/^Nâng cao$/i, 'Chuyên sâu'],
+    [/MẪU HÌNHS/gi, 'MẪU HÌNH']
   ];
 
   function translateText(text){
