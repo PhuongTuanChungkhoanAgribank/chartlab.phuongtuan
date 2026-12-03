@@ -124,7 +124,12 @@
       ['Nhóm lưỡng lự','Doji · Spinning Top · High Wave','Thân nến nhỏ hoặc hai phía đều bị từ chối; không tự mang một hướng giao dịch cố định.'],
       ['Nhóm động lượng rõ','Marubozu · Long Line · Belt Hold','Thân nến chiếm phần lớn biên độ; cần đọc vị trí đóng cửa và vị trí trong xu hướng.']
     ];
-    return pageWrap(`${breadcrumb(['Level 02','Single Candle'])}
+    return pageWrap(`<div class="lesson-topnav level-overview-nav">
+      <button class="lesson-back-home tech-home-button" data-nav="/">← Phân tích kỹ thuật</button>
+      <div class="breadcrumb technical-breadcrumb">
+        <button class="link-button" data-nav="/">Phân tích kỹ thuật</button><span>›</span><b>Cấp độ 02 · Nến đơn</b>
+      </div>
+    </div>
       <section class="single-candle-intro">
         <div><div class="lesson-version">BÀI HỌC · NẾN ĐƠN</div><span class="kicker">CẤP ĐỘ 02</span><h1>Nến đơn</h1><h2>Đừng học 17 cái tên. Học 4 câu hỏi.</h2><p>Một mẫu hình nến đơn chỉ đáng gọi tên khi <b>hình dạng</b> phù hợp, <b>xu hướng trước đó</b> đủ rõ, <b>vị trí</b> có ý nghĩa và phản ứng sau đó cho biết sự từ chối giá hoặc động lượng có được duy trì hay không.</p></div>
         <div class="single-candle-checklist"><article><b>01</b><span>Hình dạng</span><p>Thân nến nằm đâu? Bóng nến dài bên nào? Tỷ lệ so với toàn bộ biên độ?</p></article><article><b>02</b><span>Xu hướng trước đó</span><p>Trước nến này là nhịp tăng, nhịp giảm hay vùng đi ngang?</p></article><article><b>03</b><span>Vị trí</span><p>Mẫu hình nằm ở hỗ trợ, kháng cự, vùng cực trị hay giữa vùng đi ngang?</p></article><article><b>04</b><span>Xác nhận</span><p>Nến sau xác nhận, phủ nhận hay chưa cho thêm thông tin?</p></article></div>
