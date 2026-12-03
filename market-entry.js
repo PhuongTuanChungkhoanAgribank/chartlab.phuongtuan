@@ -44,6 +44,12 @@
     .chartlab-dropdown .practice{margin-top:6px;border-top:1px solid #eceef4;padding-top:8px}
     .chartlab-dropdown .practice button{background:#fff8e9;color:#a87500;font-weight:800}
     .chartlab-dropdown .practice button:hover{background:#fff2cf}
+    .chartlab-tech-home-quick{
+      position:fixed;right:20px;bottom:22px;z-index:88;border:1px solid #ddd6fe;background:rgba(255,255,255,.96);
+      color:#5b21b6;border-radius:999px;padding:10px 14px;box-shadow:0 12px 30px rgba(76,29,149,.14);
+      font:inherit;font-size:12px;font-weight:850;cursor:pointer;backdrop-filter:blur(10px)
+    }
+    .chartlab-tech-home-quick:hover{background:#f7f2ff;transform:translateY(-1px)}
     @media(max-width:980px){
       .chartlab-grouped-nav{display:none}
       .chartlab-profile-link{margin-left:auto;padding-left:12px}
@@ -153,7 +159,26 @@
     }
   }
 
-  function sync(){ syncDesktop(); syncMobile(); }
+  function syncTechnicalQuickHome(){
+    const route=location.hash.replace(/^#/, "");
+    const isLearning=/^\/(level|pattern|compare)\//.test(route);
+    let btn=document.querySelector(".chartlab-tech-home-quick");
+    if(!isLearning){
+      btn?.remove();
+      return;
+    }
+    if(!btn){
+      btn=document.createElement("button");
+      btn.type="button";
+      btn.className="chartlab-tech-home-quick";
+      btn.textContent="← Phân tích kỹ thuật";
+      btn.setAttribute("aria-label","Về trang Phân tích kỹ thuật");
+      btn.addEventListener("click",()=>goRoute("/"));
+      document.body.appendChild(btn);
+    }
+  }
+
+  function sync(){ syncDesktop(); syncMobile(); syncTechnicalQuickHome(); }
   sync();
   const obs = new MutationObserver(sync);
   obs.observe(document.documentElement,{childList:true,subtree:true});
