@@ -42,9 +42,30 @@ window.CHARTLAB_LESSON_V2 = {
     }
   } catch (_) {}
 
+  function technicalBreadcrumb(parts=[]){
+    return `<div class="breadcrumb technical-breadcrumb">
+      <button class="link-button" data-nav="/">Phân tích kỹ thuật</button>
+      ${parts.map((p,i)=>`<span>›</span><span class="${i===parts.length-1?'current':''}">${p}</span>`).join('')}
+    </div>`;
+  }
+
+  function localizedCandlestickAnatomy(){
+    let svg = candlestickAnatomy();
+    const labels = [
+      [/>HIGH</g,'>GIÁ CAO NHẤT<'],
+      [/>LOW</g,'>GIÁ THẤP NHẤT<'],
+      [/>WICK</g,'>BÓNG NẾN<'],
+      [/>BODY</g,'>THÂN NẾN<'],
+      [/>OPEN</g,'>GIÁ MỞ CỬA<'],
+      [/>CLOSE</g,'>GIÁ ĐÓNG CỬA<']
+    ];
+    labels.forEach(([re,to])=>{ svg=svg.replace(re,to); });
+    return svg;
+  }
+
   // --- Level 01 override ---------------------------------------------------
   anatomyPage = function anatomyPageV2(){
-    return pageWrap(`${breadcrumb(['Cấp độ 01','Cấu tạo nến'])}
+    return pageWrap(`${technicalBreadcrumb(['Cấp độ 01','Cấu tạo nến'])}
       <section class="level-hero lesson-v2-hero">
         <div>
           <div class="lesson-version">BÀI HỌC NỀN TẢNG</div>
@@ -53,7 +74,7 @@ window.CHARTLAB_LESSON_V2 = {
           <h2>Đọc một cây nến như một phiên đấu giá thu nhỏ.</h2>
           <p>Mục tiêu của cấp độ này là hiểu cây nến đã đi đâu, vùng giá nào bị từ chối, giá đóng cửa nằm ở đâu và cây nến đó có ý nghĩa gì khi đặt cạnh các nến trước.</p>
         </div>
-        <div class="anatomy-v2-visual">${candlestickAnatomy()}<div class="anatomy-caption">Từ giá cao nhất đến giá thấp nhất là toàn bộ biên độ. Từ giá mở cửa đến giá đóng cửa là phần chuyển động được giữ lại.</div></div>
+        <div class="anatomy-v2-visual">${localizedCandlestickAnatomy()}<div class="anatomy-caption">Từ giá cao nhất đến giá thấp nhất là toàn bộ biên độ. Từ giá mở cửa đến giá đóng cửa là phần chuyển động được giữ lại.</div></div>
       </section>
 
       <section class="hammer-v2-layout">
@@ -77,6 +98,11 @@ window.CHARTLAB_LESSON_V2 = {
                 <div><b>Thân nến</b><p>Là khoảng từ giá mở cửa đến giá đóng cửa. Thân càng lớn so với toàn bộ biên độ, chuyển động theo một hướng càng rõ.</p></div>
                 <div><b>Bóng trên</b><p>Là phần từ đỉnh thân nến lên giá cao nhất. Bóng trên dài cho thấy vùng giá cao từng được thử nhưng không được giữ lại.</p></div>
                 <div><b>Bóng dưới</b><p>Là phần từ đáy thân nến xuống giá thấp nhất. Bóng dưới dài cho thấy vùng giá thấp từng bị ép xuống nhưng sau đó được kéo trở lại.</p></div>
+              </div>
+              <div class="candle-color-note">
+                <div class="candle-color-swatch up"><span></span><b>Nến tăng</b><p>Thường được hiển thị bằng màu xanh: giá đóng cửa cao hơn giá mở cửa.</p></div>
+                <div class="candle-color-swatch down"><span></span><b>Nến giảm</b><p>Thường được hiển thị bằng màu đỏ: giá đóng cửa thấp hơn giá mở cửa.</p></div>
+                <div class="candle-color-rule"><b>Ghi nhớ</b><p>Màu sắc chỉ là quy ước hiển thị và có thể thay đổi theo phần mềm hoặc thiết lập của người dùng. Quan hệ giữa giá mở cửa và giá đóng cửa mới quyết định nến tăng hay nến giảm.</p></div>
               </div>
             </div>
           </article>
