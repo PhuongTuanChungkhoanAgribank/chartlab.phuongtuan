@@ -218,6 +218,17 @@
       'Rising/Falling Three Methods','Modified Hikkake Pattern','Advance Block',
       'Three Inside Up/Down','Three Outside Up/Down'
     ]);
+    const levelMatch=route.match(/^\/level\/(\d+)/);
+    if(levelMatch && !root.querySelector('.lesson-topnav')){
+      const host=root.querySelector('.page-wrap')||root.querySelector('#main-content')||root.firstElementChild;
+      if(host){
+        const nav=document.createElement('div');
+        nav.className='lesson-topnav level-overview-nav runtime-level-nav';
+        nav.innerHTML='<button class="lesson-back-home tech-home-button" data-nav="/">← Phân tích kỹ thuật</button><div class="breadcrumb technical-breadcrumb"><button class="link-button" data-nav="/">Phân tích kỹ thuật</button><span>›</span><b>Cấp độ '+String(levelMatch[1]).padStart(2,'0')+'</b></div>';
+        host.prepend(nav);
+      }
+    }
+
     root.querySelectorAll('.pattern-card').forEach(card=>{
       const name=(card.querySelector('h3')?.textContent||'').trim();
       const sub=card.querySelector('h4');
