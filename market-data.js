@@ -47,7 +47,7 @@
     {id:"nhua_duong_60_70",name:"Giá nhựa đường",group:"commodity",groupLabel:"Hàng hóa",feed:"Wichart",origin:"Thị trường vật liệu xây dựng",freq:"Định kỳ",insight:"Nhựa đường là đầu vào quan trọng của thi công hạ tầng giao thông.",impact:["Hạ tầng","Xây dựng"],note:"Hữu ích khi đánh giá biên lợi nhuận nhà thầu đường bộ.",driver:"wichart",commodity:true},
 
     {id:"fed_policy",name:"Lãi suất điều hành FED",group:"global",groupLabel:"Quốc tế",feed:"Federal Reserve",origin:"Federal Reserve",freq:"Theo FOMC",unit:"%",globalType:"fedPolicy",driver:"local",localSeries:["FED_LOWER","FED_UPPER"],insight:"FED thiết lập một khoảng mục tiêu cho federal funds rate; đây là biến trung tâm của điều kiện tài chính toàn cầu.",impact:["USD","US10Y","Khối ngoại"],note:"Mức hiện tại 3,75–4,00% theo quyết định có hiệu lực cuối tháng 10/2026."},
-    {id:"central_banks",name:"Lãi suất các NHTW lớn",group:"global",groupLabel:"Quốc tế",feed:"Nguồn NHTW chính thức",origin:"FED / ECB / BOJ / BOE",freq:"Theo quyết định",unit:"%",globalType:"centralBanks",driver:"local",insight:"So sánh lãi suất điều hành hiện tại của các ngân hàng trung ương lớn giúp đọc chênh lệch chính sách tiền tệ toàn cầu.",impact:["FX","Dòng vốn","Trái phiếu"],note:"FED dùng midpoint target range; ECB dùng Deposit Facility; BOJ dùng policy rate; BOE dùng Bank Rate."},
+    {id:"central_banks",name:"Lãi suất các NHTW lớn",group:"global",groupLabel:"Quốc tế",feed:"Nguồn NHTW chính thức",origin:"PBOC / ECB / BOJ / BOE / BOK",freq:"Theo quyết định",unit:"%",globalType:"centralBanks",driver:"local",insight:"So sánh lãi suất điều hành hiện tại của các ngân hàng trung ương lớn giúp đọc chênh lệch chính sách tiền tệ toàn cầu, đặc biệt với các nền kinh tế có liên hệ thương mại và dòng vốn lớn với Việt Nam.",impact:["FX","Dòng vốn","Trái phiếu"],note:"PBOC dùng lãi suất reverse repo 7 ngày; ECB dùng Deposit Facility; BOJ dùng policy rate; BOE dùng Bank Rate; BOK dùng Base Rate."},
     {id:"us_cpi",name:"CPI Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",unit:"%",globalType:"inflation",driver:"local",localSeries:["CPI_US","CORE_CPI_US"],insight:"CPI và Core CPI Mỹ cần đọc theo MoM và YoY thay vì mức chỉ số tuyệt đối.",impact:["FED","USD","Lợi suất"],note:"Nguồn BLS trực tiếp; chart ưu tiên YoY, KPI hiển thị MoM và YoY."},
     {id:"us_pce",name:"PCE & Core PCE Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BEA",origin:"U.S. Bureau of Economic Analysis",freq:"Hàng tháng",unit:"%",globalType:"inflationDirect",driver:"local",localSeries:["PCE_YOY","CORE_PCE_YOY","PCE_MOM","CORE_PCE_MOM"],insight:"PCE là thước đo lạm phát được FED theo dõi sát; Core PCE loại thực phẩm và năng lượng.",impact:["FED","USD","US10Y"],note:"Nguồn BEA; hiển thị trực tiếp số % MoM và YoY công bố."},
     {id:"us_ppi",name:"PPI Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",unit:"%",globalType:"inflation",driver:"local",localSeries:["PPI_US"],insight:"PPI đo biến động giá ở cấp nhà sản xuất và có thể báo hiệu áp lực chi phí trước khi truyền sang CPI.",impact:["FED","Biên lợi nhuận","USD"],note:"PPI Final Demand, seasonally adjusted; chart ưu tiên YoY và KPI có MoM."},
@@ -174,10 +174,11 @@
     if(item.globalType==="centralBanks"){
       const rows=Object.values(bundle.central_banks||{});
       const defs=[
-        ["FED","FED_POLICY_MID"],
+        ["PBOC","PBOC_POLICY"],
         ["ECB","ECB_POLICY"],
         ["BOJ","BOJ_POLICY"],
-        ["BOE","BOE_POLICY"]
+        ["BOE","BOE_POLICY"],
+        ["BOK","BOK_POLICY"]
       ];
       const series=defs.map(([label,id])=>{
         const s=bundle.series?.[id];
