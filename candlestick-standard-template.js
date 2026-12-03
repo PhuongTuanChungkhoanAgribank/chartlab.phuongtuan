@@ -657,7 +657,36 @@
       .replace(/\bOpen\b/g,'giá mở cửa')
       .replace(/\bClose\b/g,'giá đóng cửa')
       .replace(/\bHigh\b/g,'giá cao nhất')
-      .replace(/\bLow\b/g,'giá thấp nhất');
+      .replace(/\bLow\b/g,'giá thấp nhất')
+      .replace(/\bsideways?\b/gi,'đi ngang')
+      .replace(/\btrading range\b/gi,'vùng đi ngang')
+      .replace(/\brejection\b/gi,'sự từ chối giá')
+      .replace(/\bbias\b/gi,'thiên hướng')
+      .replace(/\bretest\b/gi,'kiểm định lại')
+      .replace(/\bhigher high\b/gi,'đỉnh sau cao hơn')
+      .replace(/\bhigher low\b/gi,'đáy sau cao hơn')
+      .replace(/\blower high\b/gi,'đỉnh sau thấp hơn')
+      .replace(/\blower low\b/gi,'đáy sau thấp hơn')
+      .replace(/\bswing structure\b/gi,'cấu trúc dao động')
+      .replace(/\bprior advance\b/gi,'nhịp tăng trước đó')
+      .replace(/\bprior decline\b/gi,'nhịp giảm trước đó')
+      .replace(/\bdecline\b/gi,'nhịp giảm')
+      .replace(/\badvance\b/gi,'nhịp tăng')
+      .replace(/\bvolume\b/gi,'khối lượng')
+      .replace(/\bclassic\b/gi,'kinh điển')
+      .replace(/\bsmall body\b/gi,'thân nến nhỏ')
+      .replace(/\blittle\/no\b/gi,'rất ngắn hoặc gần như không có')
+      .replace(/\bumbrella line\b/gi,'dạng nến có bóng dưới dài')
+      .replace(/\binverted-hammer-like\b/gi,'dạng gần giống Inverted Hammer')
+      .replace(/\bhigh indecision\b/gi,'mức độ lưỡng lự cao')
+      .replace(/\bwide-range balance\b/gi,'cân bằng trong biên độ rộng')
+      .replace(/\blower-price rejection\b/gi,'sự từ chối vùng giá thấp')
+      .replace(/\bupper-price rejection\b/gi,'sự từ chối vùng giá cao')
+      .replace(/\bDemand\b/g,'Lực mua')
+      .replace(/\bSupply\b/g,'Lực bán')
+      .replace(/\bSell-off\b/gi,'Phe bán ép giá')
+      .replace(/\bRecovery\b/gi,'Phục hồi')
+      .replace(/\bDirectional\b/gi,'Có hướng rõ ràng');
     s=s.replace(/(?:^|\s)TA-Lib[^.。!?]*(?:[.。!?]|$)/gi,' ').replace(/\s{2,}/g,' ').trim();
     return s;
   }
@@ -719,7 +748,7 @@
       <div><span>03</span><b>Bối cảnh</b><p>${contextVi(p.context)}.</p></div>
       <div><span>04</span><b>Điểm cần nhớ</b><p>Hình dạng chỉ là bước đầu; vị trí của mẫu trong xu hướng mới quyết định cách diễn giải.</p></div>
     </div>`;
-    return `<div class="hammer-v3-identify">${x.identify.map((v,i)=>`<div><span>0${i+1}</span><b>${v[0]}</b><p>${v[1]}</p></div>`).join('')}</div>`;
+    return `<div class="hammer-v3-identify">${x.identify.map((v,i)=>`<div><span>0${i+1}</span><b>${learningText(v[0])}</b><p>${learningText(v[1])}</p></div>`).join('')}</div>`;
   }
   function level2MotionSpec(id){
     const specs={
@@ -783,9 +812,9 @@
     if(!x) return `<h2>${supplyDemandStory(p)}</h2><p>${p.formation}</p><p class="lesson-caveat">Không nên dùng mẫu hình nến như một tín hiệu mua/bán độc lập. Hãy đọc cùng xu hướng trước đó, vùng giá quan trọng và diễn biến sau mẫu.</p>`;
     const isLevel2=(p.candles||1)===1;
     if(isLevel2){
-      return `<h2>${x.storyTitle}</h2><div class="level2-motion-story">${level2MotionVisual(p)}<div class="level2-story-board">${x.story.map((v,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><div><b>${String(v[0]).replace(/^\\d+\\s*[·.-]?\\s*/,'')}</b><p>${v[1]}</p></div></article>`).join('')}</div></div><p class="lesson-caveat">${x.caveat}</p>`;
+      return `<h2>${learningText(x.storyTitle)}</h2><div class="level2-motion-story">${level2MotionVisual(p)}<div class="level2-story-board">${x.story.map((v,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><div><b>${learningText(String(v[0]).replace(/^\\d+\\s*[·.-]?\\s*/,''))}</b><p>${learningText(v[1])}</p></div></article>`).join('')}</div></div><p class="lesson-caveat">${learningText(x.caveat)}</p>`;
     }
-    return `<h2>${x.storyTitle}</h2><div class="story-flow">${x.story.map((v,i)=>`<div><b>${v[0]}</b><p>${v[1]}</p></div>${i<x.story.length-1?'<i>→</i>':''}`).join('')}</div><p class="lesson-caveat">${x.caveat}</p>`;
+    return `<h2>${learningText(x.storyTitle)}</h2><div class="story-flow">${x.story.map((v,i)=>`<div><b>${learningText(v[0])}</b><p>${learningText(v[1])}</p></div>${i<x.story.length-1?'<i>→</i>':''}`).join('')}</div><p class="lesson-caveat">${learningText(x.caveat)}</p>`;
   }
   function contextHtml(p){
     const x=profileFor(p);
@@ -794,12 +823,12 @@
       <div class="wait"><span>CHƯA ĐỦ</span><b>Chỉ giống về hình dạng</b><p>Nếu thiếu xu hướng trước đó hoặc biểu đồ bị cắt quá sát, chưa nên vội kết luận đây là ${p.name}.</p></div>
       <div class="bad"><span>SAI BỐI CẢNH</span><b>Vị trí không phù hợp</b><p>Cùng một cụm nến nhưng đặt ở vị trí khác có thể mang ý nghĩa hoàn toàn khác.</p></div>
     </div>`;
-    return `<div class="hammer-v3-contexts">${x.context.map(v=>`<div class="${v[0]}"><span>${v[1]}</span><b>${v[2]}</b><p>${v[3]}</p></div>`).join('')}</div>`;
+    return `<div class="hammer-v3-contexts">${x.context.map(v=>`<div class="${v[0]}"><span>${learningText(v[1])}</span><b>${learningText(v[2])}</b><p>${learningText(v[3])}</p></div>`).join('')}</div>`;
   }
   function confirmationHtml(p){
     const x=profileFor(p);
     if(!x) return '';
-    return `<article class="lesson-block"><span class="lesson-index">04</span><div><span class="kicker">XÁC NHẬN VÀ KHI LUẬN ĐIỂM SAI</span><h2>Đợi thị trường xác nhận ý nghĩa của mẫu hình.</h2><div class="confirmation-scale">${x.confirmation.map(v=>`<div><span>${v[0]}</span><p>${v[1]}</p></div>`).join('')}</div><div class="context-note strong"><b>Khi luận điểm sai</b><span>${x.invalidation || invalidationText(p)}</span></div></div></article>`;
+    return `<article class="lesson-block"><span class="lesson-index">04</span><div><span class="kicker">XÁC NHẬN VÀ KHI LUẬN ĐIỂM SAI</span><h2>Đợi thị trường xác nhận ý nghĩa của mẫu hình.</h2><div class="confirmation-scale">${x.confirmation.map(v=>`<div><span>${learningText(v[0])}</span><p>${learningText(v[1])}</p></div>`).join('')}</div><div class="context-note strong"><b>Khi luận điểm sai</b><span>${learningText(x.invalidation || invalidationText(p))}</span></div></div></article>`;
   }
   function practiceHtml(p){
     const x=profileFor(p);
@@ -808,7 +837,7 @@
       <div class="wait"><span>Ví dụ B · Chưa đủ</span><b>Hình dạng giống nhưng thiếu bối cảnh hoặc diễn biến sau mẫu.</b><p>Chưa nên gán ý nghĩa tăng/giảm chỉ vì cụm nến trông giống mẫu hình.</p></div>
       <div class="fail"><span>Ví dụ C · Luận điểm sai</span><b>${invalidationText(p)}</b><p>Khi điều kiện này xảy ra, không nên tiếp tục dùng mẫu hình làm bằng chứng cho luận điểm ban đầu.</p></div>
     </div>`;
-    return `<div class="hammer-v3-practice-grid">${x.practice.map(v=>`<div class="${v[0]}"><span>${v[1]}</span><b>${v[2]}</b><p>${v[3]}</p></div>`).join('')}</div>`;
+    return `<div class="hammer-v3-practice-grid">${x.practice.map(v=>`<div class="${v[0]}"><span>${learningText(v[1])}</span><b>${learningText(v[2])}</b><p>${learningText(v[3])}</p></div>`).join('')}</div>`;
   }
   function analyzerHtml(p){
     const x=profileFor(p);
@@ -818,7 +847,7 @@
       <div><b>C</b><span><strong>Diễn biến sau mẫu</strong><p>${p.confirmation || 'Theo dõi phản ứng của các nến sau và cấu trúc giá gần nhất.'}</p></span></div>
       <div><b>D</b><span><strong>Không dùng độc lập</strong><p>Một mẫu nến đơn lẻ chưa đủ để kết luận xu hướng chắc chắn sẽ đảo chiều hoặc tiếp diễn.</p></span></div>
     </div>`;
-    return `<div class="analyzer-rules">${x.analyzer.map(v=>`<div><b>${v[0]}</b><span><strong>${v[1]}</strong><p>${v[2]}</p></span></div>`).join('')}</div>`;
+    return `<div class="analyzer-rules">${x.analyzer.map(v=>`<div><b>${v[0]}</b><span><strong>${learningText(v[1])}</strong><p>${learningText(v[2])}</p></span></div>`).join('')}</div>`;
   }
 
   function contextVi(v=''){
