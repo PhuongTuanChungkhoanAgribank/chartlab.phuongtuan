@@ -149,6 +149,20 @@
       .trim();
   }
 
+  function cleanCompareVi(p){
+    const en=String(p?.name||'').trim();
+    let vi=String(p?.viName||'').trim();
+    if(!vi) return '';
+    const escaped=en.replace(/[.*+?^$()|[\]\\]/g,'\\  function content(x){');
+    vi=vi.replace(new RegExp('^'+escaped+'\\s*[—–-]\\s*','i'),'').trim();
+    const uncertain=new Set([
+      'Concealing Baby Swallow','Mat Hold','Three-Line Strike','Breakaway',
+      'Rising/Falling Three Methods','Modified Hikkake Pattern','Advance Block',
+      'Three Inside Up/Down','Three Outside Up/Down'
+    ]);
+    return uncertain.has(en)?'':vi;
+  }
+
   function content(x){
     const {a,b}=x;
     return `
@@ -164,12 +178,12 @@
         </section>
         <section class="compare-v2-cards">
           <article class="compare-v2-card">
-            <div class="compare-v2-head"><span class="compare-v2-tag">${a.candles} nến · ${esc(viCompareText(a.signalType||''))}</span><h2>${esc(a.name)}</h2><h3>${esc(a.viName||'')}</h3></div>
+            <div class="compare-v2-head"><span class="compare-v2-tag">${a.candles} nến · ${esc(viCompareText(a.signalType||''))}</span><h2>${esc(a.name)}</h2><h3>${esc(cleanCompareVi(a))}</h3></div>
             <div class="compare-v2-candle">${compareDiagram(a)}</div>
             <p><b>Bối cảnh:</b> ${esc(viCompareText(a.context||'Phụ thuộc bối cảnh'))}.</p>
           </article>
           <article class="compare-v2-card">
-            <div class="compare-v2-head"><span class="compare-v2-tag">${b.candles} nến · ${esc(viCompareText(b.signalType||''))}</span><h2>${esc(b.name)}</h2><h3>${esc(b.viName||'')}</h3></div>
+            <div class="compare-v2-head"><span class="compare-v2-tag">${b.candles} nến · ${esc(viCompareText(b.signalType||''))}</span><h2>${esc(b.name)}</h2><h3>${esc(cleanCompareVi(b))}</h3></div>
             <div class="compare-v2-candle">${compareDiagram(b)}</div>
             <p><b>Bối cảnh:</b> ${esc(viCompareText(b.context||'Phụ thuộc bối cảnh'))}.</p>
           </article>
