@@ -167,15 +167,24 @@
       btn?.remove();
       return;
     }
+    const patternMatch=route.match(/^\/pattern\/([^/]+)/);
+    const levelMatch=route.match(/^\/level\/(\d+)/);
+    const compareMatch=route.match(/^\/compare\/([^/]+)\/([^/]+)/);
+    const targetLevel = patternMatch || compareMatch
+      ? ((window.CHARTLAB_PATTERNS||[]).find(p=>p.id===(patternMatch?.[1]||compareMatch?.[1]))?.candles || 1)
+      : null;
+    const targetRoute = targetLevel ? "/level/"+(targetLevel===1?2:targetLevel===2?3:targetLevel===3?4:5) : "/";
+    const targetText = targetLevel ? "← Cấp độ "+String(targetLevel===1?2:targetLevel===2?3:targetLevel===3?4:5).padStart(2,"0") : "← Phân tích kỹ thuật";
+
     if(!btn){
       btn=document.createElement("button");
       btn.type="button";
       btn.className="chartlab-tech-home-quick";
-      btn.textContent="← Phân tích kỹ thuật";
-      btn.setAttribute("aria-label","Về trang Phân tích kỹ thuật");
-      btn.addEventListener("click",()=>goRoute("/"));
       document.body.appendChild(btn);
     }
+    btn.textContent=targetText;
+    btn.setAttribute("aria-label",targetLevel?"Về cấp độ gần nhất":"Về trang Phân tích kỹ thuật");
+    btn.onclick=()=>goRoute(targetRoute);
 
     document.querySelectorAll(".breadcrumb button,.breadcrumb a,.breadcrumb span").forEach((el,idx)=>{
       if(idx===0 && /^ChartLab$/i.test((el.textContent||"").trim())){
