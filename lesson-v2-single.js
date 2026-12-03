@@ -116,13 +116,22 @@
   const previousLevelPage=levelPage;
   levelPage=function levelPageSingleV2(n){
     if(n!==2) return previousLevelPage(n);
-    const list=patterns.filter(p=>p.candles===1);
+    const order=[
+      'Marubozu','Closing Marubozu','Long Line Candle','Belt-hold',
+      'Inverted Hammer','Shooting Star',
+      'Hammer','Hanging Man','Takuri',
+      'Doji','Long Legged Doji','Dragonfly Doji','Gravestone Doji','Rickshaw Man',
+      'Spinning Top','High-Wave Candle','Short Line Candle'
+    ];
+    const rank=new Map(order.map((n,i)=>[n,i]));
+    const list=patterns.filter(p=>p.candles===1).sort((a,b)=>(rank.get(a.name)??999)-(rank.get(b.name)??999));
     const filtered=filterPatterns(list);
     const families=[
-      ['Nhóm bóng dưới dài','Hammer ↔ Hanging Man','Gần cùng hình dạng. Sau nhịp giảm là Hammer; sau nhịp tăng là Hanging Man.'],
+      ['Nhóm thân dài / động lượng mạnh','Marubozu · Closing Marubozu · Long Line · Belt-hold','Thân nến chiếm phần lớn biên độ; ưu tiên đọc vị trí mở cửa, đóng cửa và mức độ duy trì áp lực đến cuối phiên.'],
       ['Nhóm bóng trên dài','Inverted Hammer ↔ Shooting Star','Gần cùng hình dạng. Sau nhịp giảm là Inverted Hammer; sau nhịp tăng là Shooting Star.'],
-      ['Nhóm lưỡng lự','Doji · Spinning Top · High Wave','Thân nến nhỏ hoặc hai phía đều bị từ chối; không tự mang một hướng giao dịch cố định.'],
-      ['Nhóm động lượng rõ','Marubozu · Long Line · Belt Hold','Thân nến chiếm phần lớn biên độ; cần đọc vị trí đóng cửa và vị trí trong xu hướng.']
+      ['Nhóm bóng dưới dài','Hammer ↔ Hanging Man · Takuri','Cùng nhấn mạnh vùng giá thấp bị từ chối; bối cảnh trước mẫu quyết định cách diễn giải.'],
+      ['Nhóm Doji','Doji · Long Legged Doji · Dragonfly Doji · Gravestone Doji · Rickshaw Man','Giá mở cửa và đóng cửa gần nhau; khác nhau chủ yếu ở vị trí thân nến và độ dài bóng nến.'],
+      ['Nhóm thân nhỏ / lưỡng lự','Spinning Top · High-Wave Candle · Short Line Candle','Thân nhỏ hoặc biên độ hẹp cho thấy động lượng yếu, giằng co hoặc tạm nghỉ.']
     ];
     return pageWrap(`<div class="lesson-topnav level-overview-nav">
       <button class="lesson-back-home tech-home-button" data-nav="/">← Phân tích kỹ thuật</button>
@@ -140,7 +149,7 @@
       <section class="rule-box lesson-v2-rule"><span>NGUYÊN TẮC CHARTLAB #02</span><h3>Xu hướng trước đó là một phần của tên mẫu hình.</h3><p>Không thấy xu hướng trước đó thì chỉ nên mô tả hình dạng hoặc vùng giá bị từ chối. Đặc biệt: Hammer ≠ Hanging Man chỉ vì màu nến; Inverted Hammer ≠ Shooting Star chỉ vì bóng trên dài.</p></section>
 
       <div class="listing-head single-list-head"><div><span class="kicker">${list.length} MẪU HÌNH NẾN ĐƠN</span><h2>Thư viện Cấp độ 02</h2><p>Các bài học nến đơn được chuẩn hóa cùng một cấu trúc và cùng nguyên tắc đọc theo bối cảnh.</p></div><div class="listing-stat"><b>17</b><span>mẫu đã chuẩn hóa</span></div></div>
-      <div class="filters"><label class="search">${searchIcon()}<input id="pattern-search" value="${escAttr(state.library.query)}" placeholder="Tìm Hammer, Doji, Marubozu..."></label><div class="filter-group" data-filter="bias">${['All','Bullish','Bearish','Neutral'].map(x=>`<button data-value="${x}" class="${state.library.bias===x?'selected':''}">${x==='All'?'Tất cả':x}</button>`).join('')}</div><div class="filter-group" data-filter="difficulty">${['All','Core','Intermediate','Advanced'].map(x=>`<button data-value="${x}" class="${state.library.difficulty===x?'selected':''}">${x==='All'?'Mọi cấp':x}</button>`).join('')}</div></div><div class="result-count">Hiển thị <b>${filtered.length}</b> / ${list.length} mẫu hình</div>${patternGridOrEmpty(filtered)}
+      <div class="filters"><label class="search">${searchIcon()}<input id="pattern-search" value="${escAttr(state.library.query)}" placeholder="Tìm Hammer, Doji, Marubozu..."></label><div class="filter-group" data-filter="bias">${['All','Bullish','Bearish','Neutral'].map(x=>`<button data-value="${x}" class="${state.library.bias===x?'selected':''}">${x==='All'?'Tất cả':x}</button>`).join('')}</div><div class="filter-group" data-filter="difficulty">${['All','Core','Intermediate','Advanced'].map(x=>`<button data-value="${x}" class="${state.library.difficulty===x?'selected':''}">${x==='All'?'Tất cả':x==='Core'?'Nền tảng':x==='Intermediate'?'Ứng dụng':'Chuyên sâu'}</button>`).join('')}</div></div><div class="result-count">Hiển thị <b>${filtered.length}</b> / ${list.length} mẫu hình</div>${patternGridOrEmpty(filtered)}
     `);
   };
 
