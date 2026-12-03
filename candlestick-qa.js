@@ -23,13 +23,20 @@
     const app=document.getElementById('app');
     const isLesson=location.hash==='#/level/1'||location.hash.startsWith('#/pattern/');
     const sectionCount=isLesson&&app?app.querySelectorAll('.lesson-block').length:null;
-    const technicalTerms=['geometry','prior trend','context','follow-through','confidence','candidate','reversal','continuation','breakout','invalidation','bullish','bearish'];
-    const visibleText=app?(app.innerText||'').toLowerCase():'';
+    const technicalTerms=[
+      'geometry','prior trend','prior advance','prior decline','context','follow-through','confidence','candidate',
+      'reversal','continuation','breakout','invalidation','bullish','bearish','neutral','sideway','rejection',
+      'bias','swing structure','higher high','higher low','lower high','lower low','real body','shadow','range',
+      'consolidation','penetration','scanner','implementation','boundary'
+    ];
+    const rawVisibleText=app?(app.innerText||''):'';
+    const visibleText=rawVisibleText.toLowerCase();
     const englishTechnicalTerms=isLesson?technicalTerms.filter(t=>visibleText.includes(t)):[];
+    const duplicatedName=isLesson?/\b([A-Za-z][A-Za-z -]{2,})\s*[—–-]\s*\1\b/i.test(rawVisibleText):false;
     const sixSectionsOk=!isLesson||sectionCount===6;
     const vietnameseTermsOk=!isLesson||englishTechnicalTerms.length===0;
     const report={
-      ok:list.length===61&&dupIds.length===0&&missing.length===0&&uncovered.length===0&&unresolvedPairs.length===0&&sixSectionsOk&&vietnameseTermsOk,
+      ok:list.length===61&&dupIds.length===0&&missing.length===0&&uncovered.length===0&&unresolvedPairs.length===0&&sixSectionsOk&&vietnameseTermsOk&&!duplicatedName,
       total:list.length,
       byCandles,
       duplicateIds:dupIds,
@@ -42,6 +49,7 @@
       sectionCount,
       sixSectionsOk,
       englishTechnicalTerms,
+      duplicatedName,
       vietnameseTermsOk
     };
     window.CHARTLAB_QA=report;
