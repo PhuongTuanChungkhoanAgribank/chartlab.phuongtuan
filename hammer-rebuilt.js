@@ -11,8 +11,11 @@
   function content(){
     return `
       <main id="main-content" class="hammer-rebuilt">
-        <div class="lesson-topnav">
-          <button class="lesson-back-home tech-home-button" data-nav="/">← Về Phân tích kỹ thuật</button>
+        <div class="lesson-topnav layered-lesson-nav">
+          <div class="lesson-nav-actions">
+            <button class="lesson-back-home tech-home-button" data-nav="/">← Phân tích kỹ thuật</button>
+            <button class="lesson-back-level" data-nav="/level/2">← Cấp độ 02</button>
+          </div>
           <div class="breadcrumb technical-breadcrumb">
             <button class="link-button" data-nav="/">Phân tích kỹ thuật</button>
             <span>›</span>
