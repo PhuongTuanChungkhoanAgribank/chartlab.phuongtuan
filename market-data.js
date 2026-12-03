@@ -6,14 +6,14 @@
   const indicators = [
     {id:"cpi",name:"CPI Việt Nam",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"%",macroType:"cpi",insight:"CPI phản ánh tốc độ tăng mặt bằng giá. ChartLab tách rõ biến động tháng, cùng kỳ và bình quân lũy kế để tránh nhầm giữa CPI tháng và CPI từ đầu năm.",impact:["Ngân hàng","Bất động sản","Bán lẻ"],note:"Tháng 11/2026: -1,41% MoM; +3,14% YoY; bình quân 11 tháng +4,44% YoY; lạm phát cơ bản bình quân 11 tháng +4,19%.",driver:"wichart"},
     {id:"gdp",name:"Tăng trưởng GDP Việt Nam",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng quý",unit:"%",macroType:"gdp",insight:"GDP cho biết tốc độ mở rộng của nền kinh tế. Mặc định ưu tiên tốc độ tăng theo quý và lũy kế từ đầu năm thay vì giá trị GDP tuyệt đối.",impact:["Ngân hàng","Bán lẻ","Công nghiệp"],note:"Quý III/2026 tăng 9,95% YoY; GDP 9 tháng 2026 tăng 9,01% YoY.",driver:"wichart"},
-    {id:"iip",name:"Chỉ số sản xuất công nghiệp (IIP)",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"%",macroType:"iip",insight:"IIP phản ánh nhịp sản xuất của nền kinh tế. ChartLab ghi rõ tăng so với tháng trước, cùng kỳ và lũy kế từ đầu năm.",impact:["Khu công nghiệp","Logistics","Sản xuất"],note:"Tháng 10/2026: +2,3% MoM, +15,0% YoY; 10 tháng: +12,4% YoY.",driver:"wichart"},
-    {id:"hhdv",name:"Tổng mức bán lẻ",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"nghìn tỷ VND",macroType:"retail",insight:"Bán lẻ cho biết sức cầu trong nước. Cần nhìn cả mức doanh thu, tăng trưởng tháng và tăng trưởng cùng kỳ.",impact:["Bán lẻ","Tiêu dùng","Dịch vụ"],note:"Tháng 10/2026: 695,5 nghìn tỷ đồng; +1,0% MoM; +14,7% YoY. Lũy kế 10 tháng: 6.618,9 nghìn tỷ đồng; +13,5% YoY.",driver:"wichart"},
-    {id:"fdi",name:"FDI đăng ký & thực hiện",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"tỷ USD",macroType:"fdi",insight:"FDI cần tách rõ vốn đăng ký và vốn thực hiện. Với nhà đầu tư, số lũy kế từ đầu năm và tăng trưởng YoY dễ đọc hơn biến động từng tháng.",impact:["Khu công nghiệp","Logistics","Xây dựng"],note:"10 tháng 2026: FDI đăng ký 54,85 tỷ USD (+74,0% YoY); FDI thực hiện 24,08 tỷ USD (+13,1% YoY).",driver:"wichart"},
-    {id:"cctm",name:"Xuất nhập khẩu & cán cân thương mại",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê / Hải quan",freq:"Nửa tháng / tháng",unit:"tỷ USD",macroType:"trade",insight:"Xuất nhập khẩu phản ánh cầu bên ngoài và sức khỏe sản xuất. ChartLab chuẩn hóa toàn bộ sang tỷ USD để dễ đọc.",impact:["Dệt may","Thủy sản","Logistics"],note:"Tháng 10/2026: xuất khẩu 64,67 tỷ USD; nhập khẩu 57,36 tỷ USD; xuất siêu 7,31 tỷ USD. Lũy kế 10 tháng: nhập siêu 12,07 tỷ USD.",driver:"wichart"},
-    {id:"vdtnsnn",name:"Đầu tư từ ngân sách nhà nước",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê / Bộ Tài chính",freq:"Hàng tháng",unit:"nghìn tỷ VND",macroType:"publicInvestment",insight:"Giải ngân đầu tư công tạo cầu trực tiếp cho hạ tầng, vật liệu xây dựng và nhiều ngành liên quan. Cần nhìn cả tháng hiện tại, lũy kế và tiến độ kế hoạch năm.",impact:["Xây dựng","Đá","Thép"],note:"Tháng 10/2026: 121,6 nghìn tỷ đồng, +23,7% YoY. Lũy kế 10 tháng: 783,9 nghìn tỷ đồng, +19,8% YoY, đạt 69,0% kế hoạch năm.",driver:"wichart"},
+    {id:"iip",name:"Chỉ số sản xuất công nghiệp (IIP)",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"%",macroType:"iip",insight:"IIP phản ánh nhịp sản xuất của nền kinh tế. ChartLab ghi rõ tăng so với tháng trước, cùng kỳ và lũy kế từ đầu năm.",impact:["Khu công nghiệp","Logistics","Sản xuất"],note:"11 tháng 2026: IIP toàn ngành +13,0% YoY; chế biến, chế tạo +13,7%; điện +11,6%; khai khoáng +7,4%.",driver:"wichart"},
+    {id:"hhdv",name:"Tổng mức bán lẻ",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"nghìn tỷ VND",macroType:"retail",insight:"Bán lẻ cho biết sức cầu trong nước. Cần nhìn cả mức doanh thu, tăng trưởng tháng và tăng trưởng cùng kỳ.",impact:["Bán lẻ","Tiêu dùng","Dịch vụ"],note:"11 tháng 2026: tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng 7.343,0 nghìn tỷ đồng, tăng 13,9% YoY.",driver:"wichart"},
+    {id:"fdi",name:"FDI đăng ký & thực hiện",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"tỷ USD",macroType:"fdi",insight:"FDI cần tách rõ vốn đăng ký và vốn thực hiện. Với nhà đầu tư, số lũy kế từ đầu năm và tăng trưởng YoY dễ đọc hơn biến động từng tháng.",impact:["Khu công nghiệp","Logistics","Xây dựng"],note:"11 tháng 2026: FDI đăng ký 58,11 tỷ USD (+72,5% YoY); FDI thực hiện 26,80 tỷ USD (+13,6% YoY).",driver:"wichart"},
+    {id:"cctm",name:"Xuất nhập khẩu & cán cân thương mại",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê / Hải quan",freq:"Nửa tháng / tháng",unit:"tỷ USD",macroType:"trade",insight:"Xuất nhập khẩu phản ánh cầu bên ngoài và sức khỏe sản xuất. ChartLab chuẩn hóa toàn bộ sang tỷ USD để dễ đọc.",impact:["Dệt may","Thủy sản","Logistics"],note:"11 tháng 2026: xuất khẩu 564,68 tỷ USD; nhập khẩu 572,49 tỷ USD; nhập siêu 7,81 tỷ USD. Riêng tháng 11 xuất siêu 4,23 tỷ USD.",driver:"wichart"},
+    {id:"vdtnsnn",name:"Đầu tư từ ngân sách nhà nước",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê / Bộ Tài chính",freq:"Hàng tháng",unit:"nghìn tỷ VND",macroType:"publicInvestment",insight:"Giải ngân đầu tư công tạo cầu trực tiếp cho hạ tầng, vật liệu xây dựng và nhiều ngành liên quan. Cần nhìn cả tháng hiện tại, lũy kế và tiến độ kế hoạch năm.",impact:["Xây dựng","Đá","Thép"],note:"11 tháng 2026: vốn đầu tư thực hiện từ NSNN 913,7 nghìn tỷ đồng, tăng 20,1% YoY; trung ương 130,2 nghìn tỷ, địa phương 783,5 nghìn tỷ.",driver:"wichart"},
     {id:"vdtptxh",name:"Vốn đầu tư phát triển toàn xã hội",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart",origin:"Cục Thống kê (NSO)",freq:"Hàng quý",insight:"Tổng vốn đầu tư phát triển phản ánh quy mô vốn bỏ vào nền kinh tế từ nhà nước, tư nhân và FDI.",impact:["Xây dựng","Ngân hàng","Công nghiệp"],note:"Nên tách cơ cấu nhà nước, ngoài nhà nước và FDI để đọc động lực tăng trưởng.",driver:"wichart"},
-    {id:"pmi",name:"PMI sản xuất",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart",origin:"S&P Global / tổng hợp Wichart",freq:"Hàng tháng",unit:"điểm",insight:"PMI trên 50 thường cho thấy khu vực sản xuất mở rộng; dưới 50 cho thấy thu hẹp.",impact:["Sản xuất","Logistics","Khu công nghiệp"],note:"PMI là khảo sát sớm, nên đối chiếu với IIP và đơn hàng xuất khẩu.",driver:"wichart"},
-    {id:"kqt",name:"Khách quốc tế đến Việt Nam",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"triệu lượt",macroType:"tourism",insight:"Khách quốc tế phản ánh sức khỏe du lịch và dịch vụ. ChartLab ghi rõ mức tháng, MoM, YoY và lũy kế từ đầu năm.",impact:["Hàng không","Du lịch","Bán lẻ"],note:"Tháng 10/2026: 1,85 triệu lượt; +4,9% MoM; +7,0% YoY. Lũy kế 10 tháng: 19,5 triệu lượt, +13,8% YoY.",driver:"wichart"},
+    {id:"pmi",name:"PMI sản xuất",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart",origin:"S&P Global / tổng hợp Wichart",freq:"Hàng tháng",unit:"điểm",insight:"PMI trên 50 thường cho thấy khu vực sản xuất mở rộng; dưới 50 cho thấy thu hẹp.",impact:["Sản xuất","Logistics","Khu công nghiệp"],note:"PMI sản xuất tháng 11/2026 đạt 52,1 điểm; nên đối chiếu cùng IIP và đơn hàng xuất khẩu.",driver:"wichart"},
+    {id:"kqt",name:"Khách quốc tế đến Việt Nam",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Cục Thống kê (NSO)",freq:"Hàng tháng",unit:"triệu lượt",macroType:"tourism",insight:"Khách quốc tế phản ánh sức khỏe du lịch và dịch vụ. ChartLab ghi rõ mức tháng, MoM, YoY và lũy kế từ đầu năm.",impact:["Hàng không","Du lịch","Bán lẻ"],note:"11 tháng 2026: khách quốc tế đạt 21,5548 triệu lượt, tăng 12,6% YoY; hàng không 17,9065 triệu lượt.",driver:"wichart"},
     {id:"tcns",name:"Thu – chi ngân sách nhà nước",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + NSO",origin:"Bộ Tài chính / Cục Thống kê",freq:"Hàng tháng",unit:"nghìn tỷ VND",macroType:"budget",insight:"Thu chi ngân sách phản ánh trạng thái tài khóa. ChartLab dùng thu, chi và chênh lệch lũy kế; không gọi chênh lệch theo tháng là bội chi ngân sách.",impact:["Đầu tư công","Xây dựng","Trái phiếu"],note:"10 tháng 2026: thu 2.438,9 nghìn tỷ đồng (96,4% dự toán, +11,0% YoY); chi 2.108,7 nghìn tỷ đồng (66,8% dự toán, +14,8% YoY); chênh lệch thu–chi +330,2 nghìn tỷ đồng.",driver:"wichart"},
     {id:"ncp",name:"Nợ Chính phủ – cơ cấu nguồn nợ",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart + Bộ Tài chính",origin:"Bộ Tài chính",freq:"Hàng quý / định kỳ",unit:"nghìn tỷ VND",macroType:"governmentDebt",insight:"Nợ Chính phủ nên được nhìn cả quy mô và cơ cấu nguồn nợ. ChartLab tách nợ trong nước và nợ nước ngoài để đánh giá rủi ro lãi suất và tỷ giá.",impact:["Trái phiếu","Tài khóa","Tỷ giá"],note:"Quý I/2026: nợ Chính phủ 4.057,1 nghìn tỷ đồng; trong nước 3.179,2 nghìn tỷ; nước ngoài 877,9 nghìn tỷ.",driver:"wichart"},
     {id:"tn",name:"Tỷ lệ thất nghiệp",group:"macro",groupLabel:"Vĩ mô Việt Nam",feed:"Wichart",origin:"Cục Thống kê (NSO)",freq:"Hàng quý",unit:"%",insight:"Thất nghiệp phản ánh sức khỏe thị trường lao động và gián tiếp cho biết sức cầu tiêu dùng.",impact:["Bán lẻ","Tiêu dùng","Dịch vụ"],note:"Theo dõi cùng thu nhập và lực lượng lao động.",driver:"wichart"},
@@ -578,72 +578,156 @@
     if(el) el.textContent = String(getVisibleObservationCount(activeData,activeItem));
   }
 
-  function renderMacroKpis(item){
-    const cards = {
-      cpi:[
-        ["CPI tháng 11 · MoM","-1,41","%"],
-        ["CPI tháng 11 · YoY","+3,14","%"],
-        ["CPI bình quân 11T · YoY","+4,44","%"],
-        ["Lạm phát cơ bản 11T","+4,19","%"]
-      ],
-      gdp:[
-        ["GDP quý III/2026 · YoY","+9,95","%"],
-        ["GDP 9 tháng 2026 · YoY","+9,01","%"],
-        ["GDP quý II/2026 · YoY","+8,81","%"],
-        ["GDP quý I/2026 · YoY","+8,15","%"]
-      ],
-      iip:[
-        ["IIP tháng 10 · MoM","+2,3","%"],
-        ["IIP tháng 10 · YoY","+15,0","%"],
-        ["IIP 10 tháng · YoY","+12,4","%"],
-        ["Kỳ tham chiếu","10/2026",""]
-      ],
-      retail:[
-        ["Bán lẻ tháng 10","695,5","nghìn tỷ VND"],
-        ["Tháng 10 · MoM","+1,0","%"],
-        ["Tháng 10 · YoY","+14,7","%"],
-        ["10 tháng · YoY","+13,5","%"]
-      ],
-      fdi:[
-        ["FDI đăng ký 10T","54,85","tỷ USD"],
-        ["FDI đăng ký · YoY","+74,0","%"],
-        ["FDI thực hiện 10T","24,08","tỷ USD"],
-        ["FDI thực hiện · YoY","+13,1","%"]
-      ],
-      trade:[
-        ["Xuất khẩu tháng 10","64,67","tỷ USD"],
-        ["Nhập khẩu tháng 10","57,36","tỷ USD"],
-        ["Cán cân tháng 10","+7,31","tỷ USD"],
-        ["Cán cân 10 tháng","-12,07","tỷ USD"]
-      ],
-      publicInvestment:[
-        ["Đầu tư NSNN tháng 10","121,6","nghìn tỷ VND"],
-        ["Tháng 10 · YoY","+23,7","%"],
-        ["Lũy kế 10 tháng","783,9","nghìn tỷ VND"],
-        ["Hoàn thành kế hoạch","69,0","%"]
-      ],
-      tourism:[
-        ["Khách quốc tế tháng 10","1,85","triệu lượt"],
-        ["Tháng 10 · MoM","+4,9","%"],
-        ["Tháng 10 · YoY","+7,0","%"],
-        ["10 tháng · YoY","+13,8","%"]
-      ],
-      budget:[
-        ["Thu NSNN 10 tháng","2.438,9","nghìn tỷ VND"],
-        ["Chi NSNN 10 tháng","2.108,7","nghìn tỷ VND"],
-        ["Chênh lệch thu – chi","+330,2","nghìn tỷ VND"],
-        ["Thu / Chi so dự toán","96,4 / 66,8","%"]
-      ],
-      governmentDebt:[
-        ["Nợ Chính phủ Q1/2026","4.057,1","nghìn tỷ VND"],
-        ["Nợ trong nước","3.179,2","nghìn tỷ VND"],
-        ["Nợ nước ngoài","877,9","nghìn tỷ VND"],
-        ["Trong nước / Nước ngoài","78,4 / 21,6","%"]
-      ]
-    };
-    const rows = cards[item.macroType];
+  function latestNamedSeries(payload,re){
+    return payload?.series?.find(s=>re.test(String(s.name||""))) || null;
+  }
+  function latestValueOf(series){
+    const p=latestOf(series);
+    return p ? Number(p[1]) : null;
+  }
+  function signedFmt(v){
+    return Number.isFinite(Number(v)) ? (Number(v)>=0?"+":"")+fmt(Number(v)) : "—";
+  }
+  function latestPayloadTs(payload){
+    return Math.max(0,...(payload?.series||[]).flatMap(s=>(s.data||[]).map(p=>Number(p[0])||0)));
+  }
+  function monthLabelFromTs(ts){
+    if(!ts) return "";
+    const d=new Date(ts);
+    return Number.isNaN(d.getTime()) ? "" : "T"+(d.getUTCMonth()+1)+"/"+d.getUTCFullYear();
+  }
+
+  const macroOfficialSnapshots = {
+    cpi:[
+      ["CPI tháng 11 · MoM","-1,41","%"],
+      ["CPI tháng 11 · YoY","+3,14","%"],
+      ["CPI bình quân 11T · YoY","+4,44","%"],
+      ["Lạm phát cơ bản 11T","+4,19","%"]
+    ],
+    gdp:[
+      ["GDP quý III/2026 · YoY","+9,95","%"],
+      ["GDP 9 tháng 2026 · YoY","+9,01","%"],
+      ["GDP quý II/2026 · YoY","+8,81","%"],
+      ["GDP quý I/2026 · YoY","+8,15","%"]
+    ],
+    iip:[
+      ["IIP 11 tháng · YoY","+13,0","%"],
+      ["Chế biến, chế tạo","+13,7","%"],
+      ["Sản xuất & phân phối điện","+11,6","%"],
+      ["Khai khoáng","+7,4","%"]
+    ],
+    retail:[
+      ["Tổng mức bán lẻ 11T","7.343,0","nghìn tỷ VND"],
+      ["11 tháng · YoY","+13,9","%"],
+      ["Bán lẻ hàng hóa","5.522,6","nghìn tỷ VND"],
+      ["Bán lẻ hàng hóa · YoY","+13,2","%"]
+    ],
+    fdi:[
+      ["FDI đăng ký 11T","58,11","tỷ USD"],
+      ["FDI đăng ký · YoY","+72,5","%"],
+      ["FDI thực hiện 11T","26,80","tỷ USD"],
+      ["FDI thực hiện · YoY","+13,6","%"]
+    ],
+    trade:[
+      ["Xuất khẩu 11T","564,68","tỷ USD"],
+      ["Nhập khẩu 11T","572,49","tỷ USD"],
+      ["Cán cân 11T","-7,81","tỷ USD"],
+      ["Cán cân tháng 11","+4,23","tỷ USD"]
+    ],
+    publicInvestment:[
+      ["Đầu tư NSNN 11T","913,7","nghìn tỷ VND"],
+      ["11 tháng · YoY","+20,1","%"],
+      ["Nguồn trung ương","130,2","nghìn tỷ VND"],
+      ["Nguồn địa phương","783,5","nghìn tỷ VND"]
+    ],
+    tourism:[
+      ["Khách quốc tế 11T","21,5548","triệu lượt"],
+      ["11 tháng · YoY","+12,6","%"],
+      ["Đường hàng không","17,9065","triệu lượt"],
+      ["Đường bộ","3,3678","triệu lượt"]
+    ],
+    budget:[
+      ["Thu NSNN 11 tháng","≈2.670","nghìn tỷ VND"],
+      ["Thu / dự toán năm","105,7","%"],
+      ["Giải ngân đầu tư công","809,39","nghìn tỷ VND"],
+      ["Hoàn thành kế hoạch","83,55","%"]
+    ],
+    governmentDebt:[
+      ["Nợ Chính phủ Q1/2026","4.057,1","nghìn tỷ VND"],
+      ["Nợ trong nước","3.179,2","nghìn tỷ VND"],
+      ["Nợ nước ngoài","877,9","nghìn tỷ VND"],
+      ["Trong nước / Nước ngoài","78,4 / 21,6","%"]
+    ]
+  };
+
+  function autoMacroRows(payload,item){
+    if(!payload?.series?.length) return null;
+    const period=monthLabelFromTs(latestPayloadTs(payload));
+
+    if(item.macroType==="fdi"){
+      const reg=latestNamedSeries(payload,/đăng ký|registered/i);
+      const real=latestNamedSeries(payload,/thực hiện|realized|disbursed/i);
+      const regV=latestValueOf(reg), realV=latestValueOf(real);
+      if(Number.isFinite(regV)&&Number.isFinite(realV)){
+        return [
+          ["FDI đăng ký · "+period,fmt(regV),reg?.unit||"tỷ USD"],
+          ["FDI thực hiện · "+period,fmt(realV),real?.unit||"tỷ USD"],
+          ["Nguồn cập nhật","Tự động","Wichart/NSO"],
+          ["Kỳ mới nhất",period,""]
+        ];
+      }
+    }
+
+    if(item.macroType==="trade"){
+      const ex=latestNamedSeries(payload,/xuất khẩu/i);
+      const im=latestNamedSeries(payload,/nhập khẩu/i);
+      const bal=latestNamedSeries(payload,/cán cân|xuất siêu|nhập siêu/i);
+      const a=latestValueOf(ex), b=latestValueOf(im), d=latestValueOf(bal);
+      if(Number.isFinite(a)&&Number.isFinite(b)){
+        return [
+          ["Xuất khẩu · "+period,fmt(a),ex?.unit||"tỷ USD"],
+          ["Nhập khẩu · "+period,fmt(b),im?.unit||"tỷ USD"],
+          ["Cán cân · "+period,Number.isFinite(d)?signedFmt(d):signedFmt(a-b),bal?.unit||"tỷ USD"],
+          ["Nguồn cập nhật","Tự động","Wichart/NSO"]
+        ];
+      }
+    }
+
+    if(item.macroType==="tourism"){
+      const total=latestNamedSeries(payload,/khách quốc tế|tổng.*khách/i);
+      const v=latestValueOf(total||payload.series[0]);
+      if(Number.isFinite(v)){
+        return [
+          ["Khách quốc tế · "+period,fmt(v),(total||payload.series[0])?.unit||"triệu lượt"],
+          ["Kỳ mới nhất",period,""],
+          ["Nguồn cập nhật","Tự động","Wichart/NSO"],
+          ["Số kỳ quan sát",String(getVisibleObservationCount(payload,item)),""]
+        ];
+      }
+    }
+
+    if(item.id==="pmi"){
+      const p=latestOf(payload.series[0]);
+      const prev=payload.series[0]?.data?.at(-2);
+      if(p){
+        const ch=prev?Number(p[1])-Number(prev[1]):null;
+        return [
+          ["PMI mới nhất",fmt(p[1]),"điểm"],
+          ["Kỳ cập nhật",monthLabelFromTs(p[0]),""],
+          ["Thay đổi kỳ gần nhất",ch===null?"—":signedFmt(ch),"điểm"],
+          ["Trạng thái",Number(p[1])>=50?"Mở rộng":"Thu hẹp",""]
+        ];
+      }
+    }
+
+    return null;
+  }
+
+  function renderMacroKpis(payload,item){
+    const auto=autoMacroRows(payload,item);
+    const rows=auto || macroOfficialSnapshots[item.macroType];
     if(!rows) return false;
-    $("marketKpis").innerHTML = rows.map((k,idx)=>`<div class="md-kpi"${idx===3&&item.macroType!=="governmentDebt"?' data-kpi="observations"':''}><span>${k[0]}</span><strong>${k[1]}</strong><em>${k[2]}</em></div>`).join("");
+    $("marketKpis").innerHTML = rows.map(k=>`<div class="md-kpi"><span>${k[0]}</span><strong>${k[1]}</strong><em>${k[2]}</em></div>`).join("");
     return true;
   }
 
@@ -788,7 +872,7 @@
   }
 
   function renderKpis(payload,item){
-    if(item.macroType && renderMacroKpis(item)) return;
+    if((item.macroType || item.id==="pmi") && renderMacroKpis(payload,item)) return;
     if(renderMoneyKpis(payload,item)) return;
     if(renderGlobalKpis(payload,item)) return;
     const primary = getSelectedSeries(payload,item);
