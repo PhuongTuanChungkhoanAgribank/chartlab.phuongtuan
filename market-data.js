@@ -48,6 +48,8 @@
 
     {id:"fed_policy",name:"Lãi suất điều hành FED",group:"global",groupLabel:"Quốc tế",feed:"Federal Reserve",origin:"Federal Reserve",freq:"Theo FOMC",unit:"%",globalType:"fedPolicy",driver:"local",localSeries:["FED_LOWER","FED_UPPER"],insight:"FED thiết lập một khoảng mục tiêu cho federal funds rate; đây là biến trung tâm của điều kiện tài chính toàn cầu.",impact:["USD","US10Y","Khối ngoại"],note:"Mức hiện tại 3,75–4,00% theo quyết định có hiệu lực cuối tháng 10/2026."},
     {id:"central_banks",name:"Lãi suất các NHTW lớn",group:"global",groupLabel:"Quốc tế",feed:"Nguồn NHTW chính thức",origin:"PBOC / ECB / BOJ / BOE / BOK",freq:"Theo quyết định",unit:"%",globalType:"centralBanks",driver:"local",insight:"So sánh lãi suất điều hành hiện tại của các ngân hàng trung ương lớn giúp đọc chênh lệch chính sách tiền tệ toàn cầu, đặc biệt với các nền kinh tế có liên hệ thương mại và dòng vốn lớn với Việt Nam.",impact:["FX","Dòng vốn","Trái phiếu"],note:"PBOC dùng lãi suất reverse repo 7 ngày; ECB dùng Deposit Facility; BOJ dùng policy rate; BOE dùng Bank Rate; BOK dùng Base Rate."},
+    {id:"dxy",name:"DXY – Chỉ số sức mạnh USD",group:"global",groupLabel:"Quốc tế",feed:"Investing.com / Trading Economics",origin:"US Dollar Index (DXY)",freq:"Hàng ngày",unit:"điểm",globalType:"dxy",driver:"local",localSeries:["DXY"],insight:"DXY đo sức mạnh của USD so với rổ 6 đồng tiền lớn. Khi DXY tăng mạnh, áp lực lên các đồng tiền châu Á thường lớn hơn và cần được theo dõi cùng USD/VND, chênh lệch lãi suất và dòng vốn.",impact:["USD/VND","Khối ngoại","Lãi suất"],note:"DXY không quyết định tỷ giá USD/VND một mình. Nên đọc cùng chênh lệch lãi suất USD–VND, cán cân thương mại, dòng vốn và điều hành của NHNN."},
+
     {id:"us_cpi",name:"CPI Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",unit:"%",globalType:"inflation",driver:"local",localSeries:["CPI_US","CORE_CPI_US"],insight:"CPI và Core CPI Mỹ cần đọc theo MoM và YoY thay vì mức chỉ số tuyệt đối.",impact:["FED","USD","Lợi suất"],note:"Nguồn BLS trực tiếp; chart ưu tiên YoY, KPI hiển thị MoM và YoY."},
     {id:"us_pce",name:"PCE & Core PCE Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BEA",origin:"U.S. Bureau of Economic Analysis",freq:"Hàng tháng",unit:"%",globalType:"inflationDirect",driver:"local",localSeries:["PCE_YOY","CORE_PCE_YOY","PCE_MOM","CORE_PCE_MOM"],insight:"PCE là thước đo lạm phát được FED theo dõi sát; Core PCE loại thực phẩm và năng lượng.",impact:["FED","USD","US10Y"],note:"Nguồn BEA; hiển thị trực tiếp số % MoM và YoY công bố."},
     {id:"us_ppi",name:"PPI Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",unit:"%",globalType:"inflation",driver:"local",localSeries:["PPI_US"],insight:"PPI đo biến động giá ở cấp nhà sản xuất và có thể báo hiệu áp lực chi phí trước khi truyền sang CPI.",impact:["FED","Biên lợi nhuận","USD"],note:"PPI Final Demand, seasonally adjusted; chart ưu tiên YoY và KPI có MoM."},
@@ -171,6 +173,17 @@
   }
   async function fetchLocalIndicator(item){
     const bundle=await loadLocalMarketBundle();
+    if(item.globalType==="dxy"){
+      const s=payload.dxyStats||{};
+      const pct=(v)=>Number.isFinite(Number(v))?((Number(v)>=0?"+":"")+fmt(Number(v))):"—";
+      $("marketKpis").innerHTML=[
+        card("DXY hiện tại",Number.isFinite(Number(s.current))?fmt(Number(s.current)):"—","điểm"),
+        card("Thay đổi ngày",pct(s.day_change_pct),"%"),
+        card("1 tháng",pct(s.month_change_pct),"%"),
+        card("Từ đầu năm",pct(s.ytd_change_pct),"%")
+      ].join("");
+      return true;
+    }
     if(item.globalType==="centralBanks"){
       const rows=Object.values(bundle.central_banks||{});
       const defs=[
@@ -192,6 +205,10 @@
     const sourceSeries=ids.map(id=>({id,...(bundle.series?.[id]||{})})).filter(s=>Array.isArray(s.data)&&s.data.length);
     if(!sourceSeries.length) throw new Error("Gói dữ liệu nội bộ chưa có chuỗi cho chỉ tiêu này.");
 
+    if(item.globalType==="dxy"){
+      const s=sourceSeries[0];
+      return {title:item.name,updated:s.updated||bundle.dxy_stats?.updated||bundle.generated_at||"Theo nguồn",stacked:false,series:[{name:"DXY",unit:"điểm",type:"line",yAxisIndex:0,data:s.data}],dxyStats:bundle.dxy_stats||null};
+    }
     if(item.globalType==="inflationDirect"){
       const byId=Object.fromEntries(sourceSeries.map(s=>[s.id,s]));
       const yoy=[byId.PCE_YOY,byId.CORE_PCE_YOY].filter(Boolean).map(s=>({name:s.name,unit:"%",type:"line",yAxisIndex:0,data:s.data}));
