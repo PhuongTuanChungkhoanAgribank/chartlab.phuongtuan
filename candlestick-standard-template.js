@@ -920,7 +920,7 @@
   function compareInfo(p){
     const entries=(comparePairs[p.id]||[])
       .map(x=>({...x,pattern:patterns.find(q=>q.id===x.id)}))
-      .filter(x=>x.pattern);
+      .filter(x=>x.pattern && x.pattern.candles===p.candles);
     if(entries[0]) return entries[0];
     const defs=window.CHARTLAB_CURATED_COMPARE_DEFS||[];
     const d=defs.find(x=>Array.isArray(x.names)&&x.names.includes(p.name));
@@ -950,10 +950,10 @@
       <h3>Thông tin nhanh</h3>
       <div class="qf-row"><span>Tên mẫu hình</span><b>${displayPatternName(p)}</b></div>
       <div class="qf-row"><span>Loại mẫu</span><b>${patternGroup(p)}</b></div>
-      <div class="qf-row"><span>Hình dạng chính</span><b>${p.formation}</b></div>
+      <div class="qf-row"><span>Hình dạng chính</span><b>${learningText(p.formation)}</b></div>
       <div class="qf-row"><span>Bối cảnh cần có</span><b>${contextVi(p.context)}</b></div>
       <div class="qf-row"><span>Hàm ý</span><b>${implicationVi(p)}</b></div>
-      <div class="qf-row"><span>Diễn biến nên theo dõi</span><b>${p.confirmation || 'Theo dõi phản ứng của các nến sau và cấu trúc giá gần nhất.'}</b></div>
+      <div class="qf-row"><span>Diễn biến nên theo dõi</span><b>${learningText(p.confirmation || 'Theo dõi phản ứng của các nến sau và cấu trúc giá gần nhất.')}</b></div>
     </div>`;
   }
 
@@ -975,12 +975,12 @@
           </div>
           <h1>${p.name}</h1>
           <h2>${cleanViName(p)}</h2>
-          <p class="hammer-v3-lead"><b>Nhận diện nhanh:</b> ${p.formation}</p>
+          <p class="hammer-v3-lead"><b>Nhận diện nhanh:</b> ${learningText(p.formation)}</p>
           <div class="hammer-v3-summary">
             <span><b>Loại mẫu</b>${patternGroup(p)}</span>
             <span><b>Bối cảnh</b>${contextVi(p.context)}</span>
             <span><b>Hàm ý</b>${biasVi(p)}</span>
-            <span><b>Theo dõi</b>${p.confirmation || 'Phản ứng của các nến sau'}</span>
+            <span><b>Theo dõi</b>${learningText(p.confirmation || 'Phản ứng của các nến sau')}</span>
           </div>
           <div class="detail-actions">
             <button class="secondary" data-nav="${level.route}">← ${level.name}</button>
