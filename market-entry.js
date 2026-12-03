@@ -182,9 +182,13 @@
       btn.className="chartlab-tech-home-quick";
       document.body.appendChild(btn);
     }
-    btn.textContent=targetText;
-    btn.setAttribute("aria-label",targetLevel?"Về cấp độ gần nhất":"Về trang Phân tích kỹ thuật");
-    btn.onclick=()=>goRoute(targetRoute);
+    if(btn.textContent!==targetText) btn.textContent=targetText;
+    const nextLabel=targetLevel?"Về cấp độ gần nhất":"Về trang Phân tích kỹ thuật";
+    if(btn.getAttribute("aria-label")!==nextLabel) btn.setAttribute("aria-label",nextLabel);
+    if(btn.dataset.targetRoute!==targetRoute){
+      btn.dataset.targetRoute=targetRoute;
+      btn.onclick=()=>goRoute(btn.dataset.targetRoute||"/");
+    }
 
     document.querySelectorAll(".breadcrumb button,.breadcrumb a,.breadcrumb span").forEach((el,idx)=>{
       if(idx===0 && /^ChartLab$/i.test((el.textContent||"").trim())){
@@ -195,7 +199,14 @@
 
   function sync(){ syncDesktop(); syncMobile(); syncTechnicalQuickHome(); }
   sync();
-  const obs = new MutationObserver(sync);
+  let syncFrame=0;
+  const obs = new MutationObserver(()=>{
+    if(syncFrame) return;
+    syncFrame=requestAnimationFrame(()=>{
+      syncFrame=0;
+      sync();
+    });
+  });
   obs.observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener("click",()=>document.querySelectorAll(".chartlab-nav-group.open").forEach(x=>x.classList.remove("open")));
 })();
