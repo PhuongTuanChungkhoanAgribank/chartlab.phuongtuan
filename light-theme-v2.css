@@ -636,3 +636,56 @@ td,th{border-color:var(--cl-border)!important}
   .candle-color-rule{grid-column:auto}
   .chartlab-tech-home-quick{right:10px;bottom:84px}
 }
+
+
+/* Layered technical navigation */
+.layered-lesson-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.lesson-nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lesson-back-level{
+  border:1px solid #e2e8f0;background:#fff;color:#334155;border-radius:12px;padding:9px 12px;
+  font:inherit;font-weight:800;cursor:pointer
+}
+.lesson-back-level:hover{border-color:#c4b5fd;background:#faf7ff;color:#6d28d9}
+.level-overview-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+/* Level 02 supply-demand motion illustrations */
+.level2-motion-story{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:18px;align-items:stretch;margin-top:16px}
+.level2-motion-visual{
+  position:relative;min-height:430px;border:1px solid #e9d5ff;border-radius:22px;overflow:hidden;
+  background:radial-gradient(circle at 24% 18%,rgba(139,92,246,.13),transparent 28%),
+             linear-gradient(160deg,#fbf8ff 0%,#f8fbff 55%,#fffaf0 100%);
+  box-shadow:0 16px 34px rgba(76,29,149,.08)
+}
+.level2-motion-visual .motion-title{position:absolute;left:18px;top:16px;z-index:3;display:flex;flex-direction:column;gap:2px}
+.level2-motion-visual .motion-title b{font-size:.9rem;color:#172033}
+.level2-motion-visual .motion-title span{font-size:.68rem;color:#64748b}
+.level2-motion-visual svg{position:absolute;left:5%;top:64px;width:90%;height:275px}
+.lv2-axis{stroke:#d9dee8;stroke-width:2}
+.lv2-price-path{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 8px 10px rgba(76,29,149,.12));stroke-dasharray:900;stroke-dashoffset:900;animation:drawLevel2Path 3.8s ease forwards}
+.lv2-dot{stroke:#fff;stroke-width:4;filter:drop-shadow(0 4px 8px rgba(15,23,42,.12))}
+.lv2-dot.low{fill:#e11d48}.lv2-dot.high{fill:#7c3aed}
+.lv2-label{font-size:12px;font-weight:850;fill:#64748b}
+.lv2-force{position:absolute;padding:8px 10px;border-radius:11px;font-size:.62rem;font-weight:900;letter-spacing:.04em}
+.lv2-force.sell{left:16px;bottom:96px;background:#fff1f2;border:1px solid #fecdd3;color:#be123c}
+.lv2-force.buy{right:16px;bottom:96px;background:#f5f3ff;border:1px solid #ddd6fe;color:#6d28d9}
+.lv2-result{
+  position:absolute;left:18px;right:18px;bottom:14px;display:grid;grid-template-columns:auto 64px 1fr;gap:10px;align-items:center;
+  padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.94);border:1px solid #e2e8f0
+}
+.lv2-result>span{font-size:.62rem;font-weight:900;color:#7c3aed;letter-spacing:.07em}
+.lv2-result>div{height:46px;display:grid;place-items:center;overflow:hidden}
+.lv2-result>div svg{position:static;width:54px;height:46px}
+.lv2-result p{margin:0!important;font-size:.74rem!important;line-height:1.4!important;color:#475569!important}
+@keyframes drawLevel2Path{to{stroke-dashoffset:0}}
+
+@media(max-width:980px){
+  .level2-motion-story{grid-template-columns:1fr}
+  .level2-motion-visual{min-height:410px}
+}
+@media(max-width:620px){
+  .layered-lesson-nav,.level-overview-nav{align-items:flex-start}
+  .lesson-nav-actions{width:100%}
+  .level2-motion-visual{min-height:390px}
+  .lv2-force{font-size:.56rem}
+}
+@media(prefers-reduced-motion:reduce){.lv2-price-path{animation:none!important;stroke-dashoffset:0!important}}
