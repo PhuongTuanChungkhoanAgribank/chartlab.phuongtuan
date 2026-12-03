@@ -605,8 +605,8 @@ td,th{border-color:var(--cl-border)!important}
 .candle-color-note{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .candle-color-swatch,.candle-color-rule{position:relative;border:1px solid #e2e8f0;border-radius:16px;padding:15px 16px;background:#fff}
 .candle-color-swatch>span{display:inline-block;width:14px;height:28px;border-radius:4px;vertical-align:middle;margin-right:8px}
-.candle-color-swatch.up{background:#f0fdf4;border-color:#bbf7d0}
-.candle-color-swatch.up>span{background:#22c55e}
+.candle-color-swatch.up{background:#f5f3ff;border-color:#ddd6fe}
+.candle-color-swatch.up>span{background:#7c3aed}
 .candle-color-swatch.down{background:#fff1f2;border-color:#fecdd3}
 .candle-color-swatch.down>span{background:#ef4444}
 .candle-color-swatch b{color:#172033}
