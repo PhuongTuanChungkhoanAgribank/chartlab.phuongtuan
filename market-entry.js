@@ -176,7 +176,23 @@
     [/\bconfirmation\b/gi,'xác nhận'],
     [/\bmomentum\b/gi,'động lượng'],
     [/\bshadow\b/gi,'bóng nến'],
-    [/\brange\b/gi,'biên độ']
+    [/\brange\b/gi,'biên độ'],
+    [/\bCANDLES\b/gi,'NẾN'],
+    [/\bBULLISH\b/gi,'TĂNG GIÁ'],
+    [/\bBEARISH\b/gi,'GIẢM GIÁ'],
+    [/\bNEUTRAL\b/gi,'TRUNG TÍNH'],
+    [/\bDouble Candle\b/gi,'Nến đôi'],
+    [/\bTriple Candle\b/gi,'Ba nến'],
+    [/\bMulti Candle\b/gi,'Tổ hợp nhiều nến'],
+    [/\bLEVEL\s+(0?\d+)\b/gi,'CẤP ĐỘ $1'],
+    [/\bconsolidation\b/gi,'vùng tích lũy / đi ngang'],
+    [/\bdependent\b/gi,'phụ thuộc'],
+    [/\bpattern\b/gi,'mẫu hình'],
+    [/\bcandidate\b/gi,'mẫu nghi vấn'],
+    [/\bscreenshot\b/gi,'ảnh biểu đồ'],
+    [/\bconfidence\b/gi,'độ tin cậy'],
+    [/\bAt\s+(?=xu hướng|vùng)/g,'Tại '],
+    [/\bAI\b/g,'bộ phân tích']
   ];
 
   function normalizeLessonUi(){
@@ -196,6 +212,25 @@
       s=s.replace(/\s{2,}/g,' ');
       if(s!==original) node.nodeValue=s;
     }
+
+    const uncertainNames=new Set([
+      'Concealing Baby Swallow','Mat Hold','Three-Line Strike','Breakaway',
+      'Rising/Falling Three Methods','Modified Hikkake Pattern','Advance Block',
+      'Three Inside Up/Down','Three Outside Up/Down'
+    ]);
+    root.querySelectorAll('.pattern-card').forEach(card=>{
+      const name=(card.querySelector('h3')?.textContent||'').trim();
+      const sub=card.querySelector('h4');
+      if(!sub) return;
+      const vi=(sub.textContent||'').trim();
+      if(uncertainNames.has(name)){ sub.textContent=''; sub.style.display='none'; return; }
+      if(vi){
+        const parts=vi.split(/\s*[—–-]\s*/).map(x=>x.trim()).filter(Boolean);
+        if(parts.length>1 && parts[0].toLowerCase()===name.toLowerCase()){
+          sub.textContent=parts.slice(1).join(' — ');
+        }
+      }
+    });
 
     root.querySelectorAll('.quick-facts .qf-row b,.aside-warning h3,.compare-v2-head h3').forEach(el=>{
       const t=(el.textContent||'').trim();
