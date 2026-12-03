@@ -138,10 +138,11 @@ def fetch_pce_stable_mirrors():
     }
 
 payload={"generated_at":NOW.isoformat(),"series":{},"central_banks":{
-  "FED":{"label":"FED","value":3.875,"display":"3,75–4,00%","date":"2026-10-29","source":"Federal Reserve"},
+  "PBOC":{"label":"PBOC","value":1.40,"display":"1,40%","date":"2025-05-08","source":"PBOC · 7-day reverse repo"},
   "ECB":{"label":"ECB","value":2.50,"display":"2,50%","date":"2026-09-16","source":"ECB · Deposit facility"},
   "BOJ":{"label":"BOJ","value":1.25,"display":"1,25%","date":"2026-09-24","source":"Bank of Japan"},
-  "BOE":{"label":"BOE","value":4.00,"display":"4,00%","date":"2026-11-05","source":"Bank of England"}
+  "BOE":{"label":"BOE","value":4.00,"display":"4,00%","date":"2026-11-05","source":"Bank of England"},
+  "BOK":{"label":"BOK","value":3.25,"display":"3,25%","date":"2026-11-26","source":"Bank of Korea · Base Rate"}
 }}
 
 # FED target range – official FOMC change dates, extended history.
@@ -244,6 +245,48 @@ boe_history=[
  ("2026-11-05",4.00)
 ]
 put(payload,"BOE_POLICY","BOE – Bank Rate","%",[[ts(d),v] for d,v in boe_history])
+
+# People's Bank of China – 7-day reverse repo rate, now used as the main policy rate.
+pboc_history=[
+ ("2019-01-01",2.55),
+ ("2019-11-18",2.50),
+ ("2020-02-03",2.40),
+ ("2020-03-30",2.20),
+ ("2022-08-15",2.00),
+ ("2023-06-13",1.90),
+ ("2023-08-15",1.80),
+ ("2024-07-22",1.70),
+ ("2024-09-27",1.50),
+ ("2025-05-08",1.40)
+]
+put(payload,"PBOC_POLICY","PBOC – Reverse repo 7 ngày","%",[[ts(d),v] for d,v in pboc_history])
+
+# Bank of Korea – official Base Rate history.
+bok_history=[
+ ("2019-01-01",1.75),
+ ("2019-07-18",1.50),
+ ("2019-10-16",1.25),
+ ("2020-03-17",0.75),
+ ("2020-05-28",0.50),
+ ("2021-08-26",0.75),
+ ("2021-11-25",1.00),
+ ("2022-01-14",1.25),
+ ("2022-04-14",1.50),
+ ("2022-05-26",1.75),
+ ("2022-07-13",2.25),
+ ("2022-08-25",2.50),
+ ("2022-10-12",3.00),
+ ("2022-11-24",3.25),
+ ("2023-01-13",3.50),
+ ("2024-10-11",3.25),
+ ("2024-11-28",3.00),
+ ("2025-02-25",2.75),
+ ("2025-05-29",2.50),
+ ("2026-07-16",2.75),
+ ("2026-08-27",3.00),
+ ("2026-11-26",3.25)
+]
+put(payload,"BOK_POLICY","BOK – Base Rate","%",[[ts(d),v] for d,v in bok_history])
 
 # BLS direct public API.
 try:
