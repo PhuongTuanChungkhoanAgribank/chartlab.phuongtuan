@@ -176,6 +176,12 @@
       btn.addEventListener("click",()=>goRoute("/"));
       document.body.appendChild(btn);
     }
+
+    document.querySelectorAll(".breadcrumb button,.breadcrumb a,.breadcrumb span").forEach((el,idx)=>{
+      if(idx===0 && /^ChartLab$/i.test((el.textContent||"").trim())){
+        el.textContent="Phân tích kỹ thuật";
+      }
+    });
   }
 
   function sync(){ syncDesktop(); syncMobile(); syncTechnicalQuickHome(); }
