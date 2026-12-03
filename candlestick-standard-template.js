@@ -843,7 +843,7 @@
     const en=String(p?.name||'').trim();
     let vi=String(p?.viName||'').trim();
     if(!vi) return '';
-    const escaped=en.replace(/[.*+?^$()|[\]\\]/g,'\\  function biasVi(p){');
+    const escaped=en.replace(/[.*+?^$()|[\]\\]/g,'\\const escaped=en.replace(/[.*+?^$()|[\]\\]/g,'\\  function biasVi(p){');');
     vi=vi.replace(new RegExp('^'+escaped+'\\s*[—–-]\\s*','i'),'').trim();
     const uncertain=new Set([
       'Concealing Baby Swallow','Mat Hold','Three-Line Strike','Breakaway',
