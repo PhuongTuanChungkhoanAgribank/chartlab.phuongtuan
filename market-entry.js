@@ -159,6 +159,53 @@
     }
   }
 
+  const commonLessonReplacements = [
+    [/MẪU HÌNHS/gi,'MẪU HÌNH'],
+    [/\bMọi cấp\b/g,'Tất cả'],
+    [/\bCốt lõi\b/g,'Nền tảng'],
+    [/\bTrung cấp\b/g,'Ứng dụng'],
+    [/\bNâng cao\b/g,'Chuyên sâu'],
+    [/\bprior trend\b/gi,'xu hướng trước đó'],
+    [/\buptrend\b/gi,'xu hướng tăng'],
+    [/\bdowntrend\b/gi,'xu hướng giảm'],
+    [/\bfollow-through\b/gi,'diễn biến xác nhận'],
+    [/\breversal\b/gi,'đảo chiều'],
+    [/\bcontinuation\b/gi,'tiếp diễn'],
+    [/\bbreakout\b/gi,'phá vỡ'],
+    [/\bcontext\b/gi,'bối cảnh'],
+    [/\bconfirmation\b/gi,'xác nhận'],
+    [/\bmomentum\b/gi,'động lượng'],
+    [/\bshadow\b/gi,'bóng nến'],
+    [/\brange\b/gi,'biên độ']
+  ];
+
+  function normalizeLessonUi(){
+    const root=document.getElementById('app');
+    if(!root) return;
+    const route=location.hash.replace(/^#/,'');
+    if(!/^\/(level|pattern|compare|library)/.test(route)) return;
+
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    for(const node of nodes){
+      let s=node.nodeValue||'';
+      const original=s;
+      for(const [re,to] of commonLessonReplacements) s=s.replace(re,to);
+      s=s.replace(/\bTA-Lib[^.。!?]*(?:[.。!?]|$)/gi,' ');
+      s=s.replace(/\s{2,}/g,' ');
+      if(s!==original) node.nodeValue=s;
+    }
+
+    root.querySelectorAll('.quick-facts .qf-row b,.aside-warning h3,.compare-v2-head h3').forEach(el=>{
+      const t=(el.textContent||'').trim();
+      const parts=t.split(/\s*[—–-]\s*/).map(x=>x.trim()).filter(Boolean);
+      if(parts.length>=3 && parts[0].toLowerCase()===parts[1].toLowerCase()){
+        el.textContent=[parts[0],...parts.slice(2)].join(' — ');
+      }
+    });
+  }
+
   function syncTechnicalQuickHome(){
     const route=location.hash.replace(/^#/, "");
     const isLearning=/^\/(level|pattern|compare)\//.test(route);
@@ -197,7 +244,7 @@
     });
   }
 
-  function sync(){ syncDesktop(); syncMobile(); syncTechnicalQuickHome(); }
+  function sync(){ syncDesktop(); syncMobile(); syncTechnicalQuickHome(); normalizeLessonUi(); }
   sync();
   let syncFrame=0;
   const obs = new MutationObserver(()=>{
