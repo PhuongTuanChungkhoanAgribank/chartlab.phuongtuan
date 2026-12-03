@@ -689,12 +689,57 @@
     </div>`;
     return `<div class="hammer-v3-identify">${x.identify.map((v,i)=>`<div><span>0${i+1}</span><b>${v[0]}</b><p>${v[1]}</p></div>`).join('')}</div>`;
   }
+  function level2MotionSpec(id){
+    const specs={
+      belthold:{path:"M70 245 C100 220 130 175 160 130 C190 90 225 70 270 62",sell:"ÁP LỰC ĐẦU PHIÊN",buy:"MỘT PHE GIỮ QUYỀN KIỂM SOÁT",low:[78,246],high:[270,62]},
+      closingmarubozu:{path:"M72 230 C115 205 145 170 180 130 C210 96 240 78 278 68",sell:"GIẰNG CO BAN ĐẦU",buy:"ĐÓNG CỬA GẦN CỰC TRỊ",low:[72,230],high:[278,68]},
+      doji:{path:"M72 160 C110 92 150 245 190 150 C225 82 255 214 286 158",sell:"GIÁ BỊ KÉO HAI PHÍA",buy:"ĐÓNG CỬA GẦN MỞ CỬA",low:[150,245],high:[225,82]},
+      dragonflydoji:{path:"M72 88 C110 120 145 245 185 278 C220 300 250 155 286 92",sell:"BÊN BÁN ÉP GIÁ XUỐNG",buy:"BÊN MUA KÉO TRỞ LẠI",low:[185,278],high:[286,92]},
+      gravestonedoji:{path:"M72 266 C108 235 150 92 188 62 C220 40 252 205 286 262",sell:"BÊN MUA ĐẨY GIÁ LÊN",buy:"BÊN BÁN KÉO TRỞ LẠI",low:[72,266],high:[188,62]},
+      hangingman:{path:"M72 92 C110 116 145 248 182 280 C215 298 252 160 286 100",sell:"ÁP LỰC BÁN XUẤT HIỆN",buy:"GIÁ ĐƯỢC KÉO TRỞ LẠI",low:[182,280],high:[72,92]},
+      highwave:{path:"M72 160 C105 68 138 274 177 152 C215 58 248 270 286 158",sell:"BIẾN ĐỘNG HAI PHÍA",buy:"KHÔNG PHE NÀO GIỮ ƯU THẾ",low:[138,274],high:[215,58]},
+      invertedhammer:{path:"M72 248 C112 202 145 78 184 58 C215 48 252 175 286 220",sell:"BÊN MUA THỬ ĐẨY GIÁ LÊN",buy:"BỊ KÉO TRỞ LẠI CUỐI PHIÊN",low:[72,248],high:[184,58]},
+      longleggeddoji:{path:"M72 160 C105 60 138 288 178 155 C215 38 250 282 286 158",sell:"GIẰNG CO RẤT MẠNH",buy:"ĐÓNG CỬA GẦN ĐIỂM XUẤT PHÁT",low:[138,288],high:[215,38]},
+      longline:{path:"M72 242 C105 220 138 190 176 148 C215 106 250 78 286 62",sell:"ĐỘNG LƯỢNG TĂNG DẦN",buy:"MỘT PHE GIỮ LỢI THẾ",low:[72,242],high:[286,62]},
+      marubozu:{path:"M72 250 C110 218 145 180 182 136 C220 94 250 68 286 52",sell:"GẦN NHƯ KHÔNG BỊ TỪ CHỐI",buy:"KIỂM SOÁT GẦN TRỌN PHIÊN",low:[72,250],high:[286,52]},
+      rickshawman:{path:"M72 160 C105 72 142 274 180 155 C216 62 252 266 286 159",sell:"GIẰNG CO RỘNG",buy:"THÂN NẾN NẰM GẦN GIỮA BIÊN ĐỘ",low:[142,274],high:[216,62]},
+      shootingstar:{path:"M72 244 C108 212 145 84 184 56 C217 46 252 190 286 238",sell:"BÊN MUA ĐẨY GIÁ LÊN",buy:"BÊN BÁN PHẢN CÔNG",low:[72,244],high:[184,56]},
+      shortline:{path:"M72 176 C115 164 150 152 188 142 C226 132 255 126 286 120",sell:"BIÊN ĐỘ HẸP",buy:"ĐỘNG LƯỢNG YẾU",low:[72,176],high:[286,120]},
+      spinningtop:{path:"M72 160 C108 100 145 226 184 150 C218 92 252 214 286 158",sell:"HAI PHE CÙNG THỬ KIỂM SOÁT",buy:"THÂN NHỎ, CHƯA CÓ PHE THẮNG",low:[145,226],high:[218,92]},
+      takuri:{path:"M72 88 C112 124 148 260 184 292 C220 305 252 150 286 94",sell:"GIÁ BỊ ÉP RẤT SÂU",buy:"LỰC MUA HẤP THỤ MẠNH",low:[184,292],high:[72,88]}
+    };
+    return specs[id]||{path:"M72 210 C120 180 160 145 205 120 C240 96 265 82 286 74",sell:"DIỄN BIẾN TRONG PHIÊN",buy:"KẾT QUẢ CUỐI PHIÊN",low:[72,210],high:[286,74]};
+  }
+
+  function level2MotionVisual(p){
+    const s=level2MotionSpec(p.id);
+    return `<div class="level2-motion-visual">
+      <div class="motion-title"><b>Đường đi của giá trong một phiên</b><span>Mô phỏng để hiểu cung — cầu</span></div>
+      <svg viewBox="0 0 360 330" role="img" aria-label="Mô phỏng diễn biến giá của ${p.name}">
+        <defs>
+          <linearGradient id="lv2-${p.id}" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#e11d48"/><stop offset="48%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <line x1="42" y1="285" x2="320" y2="285" class="lv2-axis"/>
+        <path d="${s.path}" class="lv2-price-path" style="stroke:url(#lv2-${p.id})"/>
+        <circle cx="${s.low[0]}" cy="${s.low[1]}" r="8" class="lv2-dot low"/>
+        <circle cx="${s.high[0]}" cy="${s.high[1]}" r="8" class="lv2-dot high"/>
+        <text x="48" y="305" class="lv2-label">Mở cửa</text>
+        <text x="252" y="305" class="lv2-label">Đóng cửa</text>
+      </svg>
+      <div class="lv2-force sell">${s.sell}</div>
+      <div class="lv2-force buy">${s.buy}</div>
+      <div class="lv2-result"><span>KẾT QUẢ</span><div>${learningDiagram(p.id,'story')}</div><p>Đường đi giá trong phiên tạo nên hình dạng ${p.name} ở cuối kỳ.</p></div>
+    </div>`;
+  }
+
   function storyHtml(p){
     const x=profileFor(p);
     if(!x) return `<h2>${supplyDemandStory(p)}</h2><p>${p.formation}</p><p class="lesson-caveat">Không nên dùng mẫu hình nến như một tín hiệu mua/bán độc lập. Hãy đọc cùng xu hướng trước đó, vùng giá quan trọng và diễn biến sau mẫu.</p>`;
     const isLevel2=(p.candles||1)===1;
     if(isLevel2){
-      return `<h2>${x.storyTitle}</h2><div class="level2-story-board">${x.story.map((v,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><div><b>${String(v[0]).replace(/^\\d+\\s*[·.-]?\\s*/,'')}</b><p>${v[1]}</p></div></article>`).join('')}</div><p class="lesson-caveat">${x.caveat}</p>`;
+      return `<h2>${x.storyTitle}</h2><div class="level2-motion-story">${level2MotionVisual(p)}<div class="level2-story-board">${x.story.map((v,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><div><b>${String(v[0]).replace(/^\\d+\\s*[·.-]?\\s*/,'')}</b><p>${v[1]}</p></div></article>`).join('')}</div></div><p class="lesson-caveat">${x.caveat}</p>`;
     }
     return `<h2>${x.storyTitle}</h2><div class="story-flow">${x.story.map((v,i)=>`<div><b>${v[0]}</b><p>${v[1]}</p></div>${i<x.story.length-1?'<i>→</i>':''}`).join('')}</div><p class="lesson-caveat">${x.caveat}</p>`;
   }
@@ -814,8 +859,11 @@
   }
 
   function navHtml(level,p){
-    return `<div class="lesson-topnav">
-      <button class="lesson-back-home tech-home-button" data-nav="/">← Về Phân tích kỹ thuật</button>
+    return `<div class="lesson-topnav layered-lesson-nav">
+      <div class="lesson-nav-actions">
+        <button class="lesson-back-home tech-home-button" data-nav="/">← Phân tích kỹ thuật</button>
+        <button class="lesson-back-level" data-nav="${level.route}">← ${level.name}</button>
+      </div>
       <div class="breadcrumb technical-breadcrumb">
         <button class="link-button" data-nav="/">Phân tích kỹ thuật</button><span>›</span>
         <button class="link-button" data-nav="${level.route}">${level.name}</button><span>›</span>
