@@ -692,6 +692,10 @@
   function storyHtml(p){
     const x=profileFor(p);
     if(!x) return `<h2>${supplyDemandStory(p)}</h2><p>${p.formation}</p><p class="lesson-caveat">Không nên dùng mẫu hình nến như một tín hiệu mua/bán độc lập. Hãy đọc cùng xu hướng trước đó, vùng giá quan trọng và diễn biến sau mẫu.</p>`;
+    const isLevel2=(p.candles||1)===1;
+    if(isLevel2){
+      return `<h2>${x.storyTitle}</h2><div class="level2-story-board">${x.story.map((v,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><div><b>${String(v[0]).replace(/^\\d+\\s*[·.-]?\\s*/,'')}</b><p>${v[1]}</p></div></article>`).join('')}</div><p class="lesson-caveat">${x.caveat}</p>`;
+    }
     return `<h2>${x.storyTitle}</h2><div class="story-flow">${x.story.map((v,i)=>`<div><b>${v[0]}</b><p>${v[1]}</p></div>${i<x.story.length-1?'<i>→</i>':''}`).join('')}</div><p class="lesson-caveat">${x.caveat}</p>`;
   }
   function contextHtml(p){
@@ -811,10 +815,9 @@
 
   function navHtml(level,p){
     return `<div class="lesson-topnav">
-      <button class="lesson-back-home" data-nav="/">← Quay về Học</button>
-      <div class="breadcrumb">
-        <button class="link-button" data-nav="/">Trang chủ</button><span>›</span>
-        <button class="link-button" data-nav="/">Học</button><span>›</span>
+      <button class="lesson-back-home tech-home-button" data-nav="/">← Về Phân tích kỹ thuật</button>
+      <div class="breadcrumb technical-breadcrumb">
+        <button class="link-button" data-nav="/">Phân tích kỹ thuật</button><span>›</span>
         <button class="link-button" data-nav="${level.route}">${level.name}</button><span>›</span>
         <span>${patternGroup(p)}</span><span>›</span>
         <b>${p.name} — ${p.viName}</b>
@@ -844,7 +847,7 @@
     return pageWrap(`${navHtml(level,p)}
       <section class="detail-hero hammer-v3-hero candle-standard-hero">
         <div>
-          <div class="lesson-version">BÀI HỌC MẪU · ${difficultyVi(p.difficulty).toUpperCase()}</div>
+          <div class="lesson-version">${(p.candles||1)===1 ? "BÀI HỌC MẪU · CHUẨN HAMMER" : "BÀI HỌC MẪU · "+difficultyVi(p.difficulty).toUpperCase()}</div>
           <div class="detail-badges">
             <span class="difficulty ${(p.difficulty||'').toLowerCase()}">${difficultyVi(p.difficulty)}</span>
             <span>${patternGroup(p)}</span>
