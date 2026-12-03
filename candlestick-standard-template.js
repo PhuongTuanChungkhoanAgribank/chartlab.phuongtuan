@@ -630,6 +630,38 @@
       ]
     }  };
 
+  function learningText(v=''){
+    let s=String(v||'');
+    s=s
+      .replace(/\bprior trend\b/gi,'xu hướng trước đó')
+      .replace(/\bprior uptrend\b/gi,'xu hướng tăng trước đó')
+      .replace(/\bprior downtrend\b/gi,'xu hướng giảm trước đó')
+      .replace(/\buptrend\b/gi,'xu hướng tăng')
+      .replace(/\bdowntrend\b/gi,'xu hướng giảm')
+      .replace(/\breal bod(?:y|ies)\b/gi,'thân nến')
+      .replace(/\bfollow-through\b/gi,'diễn biến xác nhận')
+      .replace(/\bbullish\b/gi,'tăng giá')
+      .replace(/\bbearish\b/gi,'giảm giá')
+      .replace(/\breversal\b/gi,'đảo chiều')
+      .replace(/\bcontinuation\b/gi,'tiếp diễn')
+      .replace(/\bbreakout\b/gi,'phá vỡ')
+      .replace(/\bfalse breakout\b/gi,'phá vỡ giả')
+      .replace(/\bcontext\b/gi,'bối cảnh')
+      .replace(/\bconfirmation\b/gi,'xác nhận')
+      .replace(/\bmomentum\b/gi,'động lượng')
+      .replace(/\bshadow(?:s)?\b/gi,'bóng nến')
+      .replace(/\brange\b/gi,'biên độ')
+      .replace(/\bgap-up\b/gi,'khoảng trống tăng')
+      .replace(/\bgap-down\b/gi,'khoảng trống giảm')
+      .replace(/\bgap\b/gi,'khoảng trống giá')
+      .replace(/\bOpen\b/g,'giá mở cửa')
+      .replace(/\bClose\b/g,'giá đóng cửa')
+      .replace(/\bHigh\b/g,'giá cao nhất')
+      .replace(/\bLow\b/g,'giá thấp nhất');
+    s=s.replace(/(?:^|\s)TA-Lib[^.。!?]*(?:[.。!?]|$)/gi,' ').replace(/\s{2,}/g,' ').trim();
+    return s;
+  }
+
   function synthesizedProfile(p,note){
     if(!note) return null;
     const direction=(p.bias||'').toLowerCase();
@@ -638,24 +670,24 @@
     const confirm=p.confirmation || 'Theo dõi phản ứng của các nến sau và cấu trúc giá gần nhất.';
     const invalid=p.invalidation || 'Nếu giá đi ngược hoàn toàn với cách diễn giải ban đầu, luận điểm từ mẫu hình không còn giá trị.';
     return {
-      identifyTitle:note.focus,
+      identifyTitle:learningText(note.focus),
       identify:[
-        ['Cấu trúc cốt lõi',p.formation],
+        ['Cấu trúc cốt lõi',learningText(p.formation)],
         ['Số nến & quan hệ',`${patternGroup(p)}; đọc mối quan hệ giá mở cửa, cao nhất, thấp nhất và đóng cửa giữa các nến thay vì chỉ đếm màu.`],
         ['Bối cảnh',`${contextVi(p.context)}.`],
-        ['Điểm dễ nhầm',note.wrong]
+        ['Điểm dễ nhầm',learningText(note.wrong)]
       ],
-      storyTitle:note.story,
+      storyTitle:learningText(note.story),
       story:[
         ['1 · Trạng thái trước mẫu',`Mẫu chỉ có ý nghĩa khi đặt trong bối cảnh: ${contextVi(p.context)}.`],
-        ['2 · Chuyển biến trong mẫu',note.focus],
+        ['2 · Chuyển biến trong mẫu',learningText(note.focus)],
         ['3 · Điều thị trường cần chứng minh',confirm]
       ],
       caveat:'Mẫu hình chỉ là một phần của bức tranh. Không nên dùng riêng mẫu nến để kết luận xu hướng chắc chắn sẽ đảo chiều hoặc tiếp diễn.',
       context:[
         ['good','PHÙ HỢP',contextVi(p.context),`Đây là vị trí phù hợp để diễn giải ${p.name} theo đúng catalog ChartLab.`],
         ['wait','CHƯA ĐỦ','Chỉ thấy hình dạng','Nếu ảnh biểu đồ thiếu xu hướng trước đó, vùng giá quan trọng hoặc các nến liền trước, chỉ nên ghi nhận hình dạng và chưa kết luận.'],
-        ['bad','DỄ ĐỌC SAI','Sai điều kiện phân biệt',note.wrong]
+        ['bad','DỄ ĐỌC SAI','Sai điều kiện phân biệt',learningText(note.wrong)]
       ],
       confirmation:[
         ['CHƯA ĐỦ',`Mẫu đã hình thành nhưng chưa có diễn biến sau mẫu đủ rõ.`],
@@ -664,12 +696,12 @@
       ],
       invalidation:invalid,
       practice:[
-        ['good','Ví dụ A · Đúng cấu trúc',`${note.focus}`,`Đặt đúng tại ${contextVi(p.context).toLowerCase()} và có confirmation phù hợp thì giá trị quan sát cao hơn.`],
+        ['good','Ví dụ A · Đúng cấu trúc',`${learningText(note.focus)}`,`Đặt đúng tại ${contextVi(p.context).toLowerCase()} và có confirmation phù hợp thì giá trị quan sát cao hơn.`],
         ['wait','Ví dụ B · Chưa đủ',`Hình dạng giống ${p.name} nhưng ảnh bị cắt quá sát hoặc thiếu xu hướng trước đó.`,'Chưa nên kết luận; cần thêm dữ liệu bối cảnh.'],
         ['fail','Ví dụ C · Luận điểm sai',invalid,'Khi điều kiện này xảy ra, không tiếp tục dùng pattern làm bằng chứng cho thesis ban đầu.']
       ],
       analyzer:[
-        ['A','Hình dạng',p.formation],
+        ['A','Hình dạng',learningText(p.formation)],
         ['B','Bối cảnh',`Phải nhìn thấy hoặc suy ra hợp lý từ biểu đồ: ${contextVi(p.context)}.`],
         ['C','Giới hạn nhận diện','Nếu chỉ có hình dạng mà thiếu bối cảnh, không nên suy diễn thêm về hướng đi của giá.'],
         ['D','Nguyên tắc đầu ra','Độ tin cậy là mức chắc chắn khi nhận diện hình dạng + bối cảnh, không phải xác suất giá sẽ đi đúng hướng.']
