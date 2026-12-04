@@ -173,17 +173,6 @@
   }
   async function fetchLocalIndicator(item){
     const bundle=await loadLocalMarketBundle();
-    if(item.globalType==="dxy"){
-      const s=payload.dxyStats||{};
-      const pct=(v)=>Number.isFinite(Number(v))?((Number(v)>=0?"+":"")+fmt(Number(v))):"—";
-      $("marketKpis").innerHTML=[
-        card("DXY hiện tại",Number.isFinite(Number(s.current))?fmt(Number(s.current)):"—","điểm"),
-        card("Thay đổi ngày",pct(s.day_change_pct),"%"),
-        card("1 tháng",pct(s.month_change_pct),"%"),
-        card("Từ đầu năm",pct(s.ytd_change_pct),"%")
-      ].join("");
-      return true;
-    }
     if(item.globalType==="centralBanks"){
       const rows=Object.values(bundle.central_banks||{});
       const defs=[
