@@ -14,7 +14,7 @@ def put(payload,key,name,unit,data,updated=None):
 
 def fetch_bls():
     ids=["CUSR0000SA0","CUSR0000SA0L1E","WPSFD4","CES0000000001","LNS14000000","CES0500000003"]
-    body=json.dumps({"seriesid":ids,"startyear":"2019","endyear":"2026"}).encode()
+    body=json.dumps({"seriesid":ids,"startyear":"2019","endyear":str(NOW.year)}).encode()
     req=urllib.request.Request("https://api.bls.gov/publicAPI/v2/timeseries/data/",data=body,headers={"Content-Type":"application/json","User-Agent":"ChartLab/1.0"})
     with urllib.request.urlopen(req,timeout=30) as r:
         obj=json.load(r)
