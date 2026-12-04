@@ -21,20 +21,25 @@
     const unresolvedPairs=defs.filter(d=>!d.names.every(n=>list.some(p=>p.name===n))).map(d=>d.names);
     const byCandles=list.reduce((a,p)=>{a[p.candles]=(a[p.candles]||0)+1;return a;},{});
     const app=document.getElementById('app');
-    const isLesson=location.hash==='#/level/1'||location.hash.startsWith('#/pattern/');
-    const sectionCount=isLesson&&app?app.querySelectorAll('.lesson-block').length:null;
+    const route=location.hash.replace(/^#/,'');
+    const isCandlestickLesson=location.hash==='#/level/1'||location.hash.startsWith('#/pattern/');
+    const isTechnical=!!app && route!=='' && route!=='/' && !/^\/analyzer(?:\/|$)/.test(route);
+    const sectionCount=isCandlestickLesson&&app?app.querySelectorAll('.lesson-block').length:null;
     const technicalTerms=[
       'geometry','prior trend','prior advance','prior decline','context','follow-through','confidence','candidate',
       'reversal','continuation','breakout','invalidation','bullish','bearish','neutral','sideway','rejection',
       'bias','swing structure','higher high','higher low','lower high','lower low','real body','shadow','range',
-      'consolidation','penetration','scanner','implementation','boundary'
+      'consolidation','penetration','scanner','implementation','boundary',
+      'price action','market structure','trend structure','chart patterns','volume analysis','volume principles',
+      'wyckoff method','3 laws','schematics','law of supply','law of cause','law of effort','supply','demand',
+      'phase a','phase b','phase c','phase d','phase e','events'
     ];
     const rawVisibleText=app?(app.innerText||''):'';
     const visibleText=rawVisibleText.toLowerCase();
-    const englishTechnicalTerms=isLesson?technicalTerms.filter(t=>visibleText.includes(t)):[];
-    const duplicatedName=isLesson?/\b([A-Za-z][A-Za-z -]{2,})\s*[—–-]\s*\1\b/i.test(rawVisibleText):false;
-    const sixSectionsOk=!isLesson||sectionCount===6;
-    const vietnameseTermsOk=!isLesson||englishTechnicalTerms.length===0;
+    const englishTechnicalTerms=isTechnical?technicalTerms.filter(t=>visibleText.includes(t)):[];
+    const duplicatedName=isTechnical?/\b([A-Za-z][A-Za-z -]{2,})\s*[—–-]\s*\1\b/i.test(rawVisibleText):false;
+    const sixSectionsOk=!isCandlestickLesson||sectionCount===6;
+    const vietnameseTermsOk=!isTechnical||englishTechnicalTerms.length===0;
     const report={
       ok:list.length===61&&dupIds.length===0&&missing.length===0&&uncovered.length===0&&unresolvedPairs.length===0&&sixSectionsOk&&vietnameseTermsOk&&!duplicatedName,
       total:list.length,
@@ -45,7 +50,7 @@
       comparePairsResolved:defs.length-unresolvedPairs.length,
       comparePairsTotal:defs.length,
       unresolvedPairs,
-      currentLesson:isLesson?location.hash:null,
+      currentLesson:isTechnical?location.hash:null,
       sectionCount,
       sixSectionsOk,
       englishTechnicalTerms,
