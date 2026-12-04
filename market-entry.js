@@ -267,7 +267,16 @@
     [/\bDominance\b/gi,'Chiếm ưu thế'],
     [/\bLaws\b/gi,'Các quy luật'],
     [/\bVerified\b/gi,'Đã xác minh'],
-    [/\bTRADING BIÊN ĐỘ\b/gi,'GIAO DỊCH TRONG BIÊN ĐỘ']
+    [/\bTRADING BIÊN ĐỘ\b/gi,'GIAO DỊCH TRONG BIÊN ĐỘ'],
+    [/\bPrice\b/gi,'Giá'],
+    [/\bVolume\b/gi,'Khối lượng'],
+    [/\bTrend\b/gi,'Xu hướng'],
+    [/\bTrading\b/gi,'Giao dịch'],
+    [/\bCore\b/gi,'Nền tảng'],
+    [/\bIntermediate\b/gi,'Ứng dụng'],
+    [/\bAdvanced\b/gi,'Chuyên sâu'],
+    [/\bMarkup\b/gi,'Giai đoạn tăng giá'],
+    [/\bMarkdown\b/gi,'Giai đoạn giảm giá']
   ];
 
   function normalizeLessonUi(){
