@@ -59,6 +59,58 @@ def fetch_csv_url(url):
     with urllib.request.urlopen(req,timeout=30) as r:
         return r.read().decode("utf-8","replace")
 
+def fetch_dxy_yahoo():
+    """Fetch about 2 years of daily DXY closes from Yahoo Finance DX-Y.NYB."""
+    start=int(datetime(2024,1,1,tzinfo=timezone.utc).timestamp())
+    end=int(NOW.timestamp())+86400
+    url=f"https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1={start}&period2={end}&interval=1d&events=history"
+    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 ChartLab/1.0"})
+    with urllib.request.urlopen(req,timeout=30) as r:
+        obj=json.load(r)
+    result=(obj.get("chart",{}).get("result") or [None])[0] or {}
+    stamps=result.get("timestamp") or []
+    quote=((result.get("indicators",{}).get("quote") or [{}])[0]) or {}
+    closes=quote.get("close") or []
+    rows=[]
+    for t,v in zip(stamps,closes):
+        try:
+            if v is None: continue
+            rows.append([int(t)*1000,float(v)])
+        except Exception:
+            pass
+    return sorted(rows)
+
+def stats_from_daily(rows):
+    if not rows: return {}
+    current=float(rows[-1][1])
+    last_ts=rows[-1][0]
+    last_dt=datetime.fromtimestamp(last_ts/1000,timezone.utc)
+    prev=float(rows[-2][1]) if len(rows)>1 else current
+
+    def first_on_or_after(year,month,day):
+        cutoff=ts(f"{year:04d}-{month:02d}-{day:02d}")
+        for t,v in rows:
+            if t>=cutoff:
+                return float(v)
+        return None
+
+    month_start=first_on_or_after(last_dt.year,last_dt.month,1)
+    year_start=first_on_or_after(last_dt.year,1,1)
+    year_rows=[float(v) for t,v in rows if datetime.fromtimestamp(t/1000,timezone.utc).year==last_dt.year]
+    pct=lambda a,b: ((a/b)-1)*100 if b not in (None,0) else None
+    return {
+      "current":current,
+      "day_change_pct":pct(current,prev),
+      "month_change_pct":pct(current,month_start),
+      "ytd_change_pct":pct(current,year_start),
+      "year_open":year_start,
+      "year_low":min(year_rows) if year_rows else None,
+      "year_high":max(year_rows) if year_rows else None,
+      "updated":last_dt.strftime("%Y-%m-%d"),
+      "source":"Yahoo Finance (DX-Y.NYB)"
+    }
+
+
 def fetch_brent_datahub():
     txt=fetch_csv_url("https://datahub.io/core/oil-prices/_r/-/data/brent-daily.csv")
     rows=[]
@@ -358,30 +410,39 @@ overlay_points("CORE_PCE_MOM",[
   ("2026-09-01",0.3),("2026-10-01",0.3)
 ],"2026-10-01")
 
-# DXY – U.S. Dollar Index. Recent verified daily closes plus monitoring stats.
-# Sources checked 2026-12-03: Investing.com historical table and Trading Economics.
-put(payload,"DXY","DXY – Chỉ số sức mạnh USD","điểm",[
- [ts("2026-11-24"),103.81],
- [ts("2026-11-25"),103.67],
- [ts("2026-11-26"),103.67],
- [ts("2026-11-27"),104.01],
- [ts("2026-11-30"),104.39],
- [ts("2026-12-01"),104.72],
- [ts("2026-12-02"),104.84],
- [ts("2026-12-03"),105.04]
-],"2026-12-03")
-payload["dxy_stats"]={
-  "current":105.04,
-  "day_change_pct":0.19,
-  "month_change_pct":3.42,
-  "ytd_change_pct":6.51,
-  "year_change_pct":6.12,
-  "year_open":98.24,
-  "year_low":95.55,
-  "year_high":105.10,
-  "updated":"2026-12-03",
-  "source":"Investing.com / Trading Economics"
-}
+# DXY – U.S. Dollar Index. Prefer ~2 years of daily Yahoo Finance history.
+try:
+    dxy_rows=fetch_dxy_yahoo()
+    if len(dxy_rows) < 200:
+        raise RuntimeError(f"DXY history too short: {len(dxy_rows)}")
+    put(payload,"DXY","DXY – Chỉ số sức mạnh USD","điểm",dxy_rows)
+    payload["dxy_stats"]=stats_from_daily(dxy_rows)
+except Exception as e:
+    payload["dxy_error"]=str(e)
+    dxy_rows=[
+      [ts("2026-11-24"),103.81],
+      [ts("2026-11-25"),103.67],
+      [ts("2026-11-26"),103.67],
+      [ts("2026-11-27"),104.01],
+      [ts("2026-11-30"),104.39],
+      [ts("2026-12-01"),104.72],
+      [ts("2026-12-02"),104.84],
+      [ts("2026-12-03"),105.04]
+    ]
+    put(payload,"DXY","DXY – Chỉ số sức mạnh USD","điểm",dxy_rows,"2026-12-03")
+    payload["dxy_stats"]={
+      "current":105.04,
+      "day_change_pct":0.19,
+      "month_change_pct":3.42,
+      "ytd_change_pct":6.51,
+      "year_change_pct":6.12,
+      "year_open":98.24,
+      "year_low":95.55,
+      "year_high":105.10,
+      "updated":"2026-12-03",
+      "source":"Investing.com / Trading Economics (fallback)"
+    }
+
 
 # Gold international – recent verified observations retained locally so the chart never depends on browser CORS.
 put(payload,"GOLD_INTL","Vàng quốc tế","USD/oz",[
@@ -426,3 +487,5 @@ if len(payload["series"].get("PCE_YOY",{}).get("data",[])) < 60:
     raise SystemExit("ERROR: PCE history is still too short; expected at least 60 monthly observations")
 if len(payload["series"].get("FED_LOWER",{}).get("data",[])) < 20:
     raise SystemExit("ERROR: FED policy history is still too short")
+if len(payload["series"].get("DXY",{}).get("data",[])) < 200:
+    raise SystemExit("ERROR: DXY history is still too short; expected at least 200 daily observations")
