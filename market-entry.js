@@ -207,14 +207,74 @@
     [/\bthesis\b/gi,'luận điểm'],
     [/\bcrop(?:ped)?\b/gi,'cắt ảnh'],
     [/\bAt\s+(?=xu hướng|vùng)/g,'Tại '],
-    [/\bAI\b/g,'bộ phân tích']
+    [/\bAI\b/g,'bộ phân tích'],
+
+    /* Level 06–09: terminology shared across Price Action / Patterns / Volume / Wyckoff */
+    [/\bPrice Action\b/gi,'Hành động giá'],
+    [/\bMarket Structure\b/gi,'Cấu trúc thị trường'],
+    [/\bTrend Structure\b/gi,'Cấu trúc xu hướng'],
+    [/\bSupport\s*&\s*Resistance\b/gi,'Hỗ trợ & Kháng cự'],
+    [/\bSupport\/Resistance\b/gi,'Hỗ trợ/Kháng cự'],
+    [/\bFalse Breakout\b/gi,'Phá vỡ giả'],
+    [/\bPullback\b/gi,'Nhịp hồi'],
+    [/\bRetest\b/gi,'Kiểm định lại'],
+    [/\bImpulse\b/gi,'Nhịp đẩy'],
+    [/\bTrendline\b/gi,'Đường xu hướng'],
+    [/\bPrice Channel\b/gi,'Kênh giá'],
+    [/\bChannels\b/gi,'Kênh giá'],
+    [/\bCompression\b/gi,'Co hẹp'],
+    [/\bExpansion\b/gi,'Mở rộng'],
+    [/\bConfluence\b/gi,'Hội tụ tín hiệu'],
+    [/\bLiquidity Sweep\b/gi,'Quét thanh khoản'],
+    [/\bSwing High\b/gi,'Đỉnh dao động'],
+    [/\bSwing Low\b/gi,'Đáy dao động'],
+
+    [/\bChart Patterns\b/gi,'Mẫu hình giá'],
+    [/\bChart Pattern\b/gi,'Mẫu hình giá'],
+    [/\bContinuation Patterns\b/gi,'Mẫu hình tiếp diễn'],
+    [/\bReversal Patterns\b/gi,'Mẫu hình đảo chiều'],
+
+    [/\bVolume Analysis\b/gi,'Phân tích khối lượng'],
+    [/\bVolume Principles\b/gi,'Nguyên tắc khối lượng'],
+    [/\bPrice\s*\+\s*Volume\b/gi,'Giá + Khối lượng'],
+    [/\bVolume Climax\b/gi,'Cao trào khối lượng'],
+    [/\bVolume Dry[- ]?up\b/gi,'Cạn kiệt khối lượng'],
+    [/\bBreakout Volume\b/gi,'Khối lượng khi phá vỡ'],
+
+    [/\bWyckoff Method\b/gi,'Phương pháp Wyckoff'],
+    [/\bWyckoff Price Cycle\b/gi,'Chu kỳ giá Wyckoff'],
+    [/\b3 Laws\b/gi,'3 quy luật'],
+    [/\bLaw of Supply\s*&\s*Demand\b/gi,'Quy luật Cung và Cầu'],
+    [/\bLaw of Cause\s*&\s*Effect\b/gi,'Quy luật Nguyên nhân và Kết quả'],
+    [/\bLaw of Effort\s*vs\s*Result\b/gi,'Quy luật Nỗ lực và Kết quả'],
+    [/\bSupply\s*&\s*Demand\b/gi,'Cung và Cầu'],
+    [/\bCause\s*&\s*Effect\b/gi,'Nguyên nhân và Kết quả'],
+    [/\bEffort\s*vs\s*Result\b/gi,'Nỗ lực và Kết quả'],
+    [/\bSupply\b/g,'Cung'],
+    [/\bDemand\b/g,'Cầu'],
+    [/\bSchematics\b/gi,'Sơ đồ'],
+    [/\bSchematic\b/gi,'Sơ đồ'],
+    [/\bAccumulation\b/gi,'Tích lũy'],
+    [/\bDistribution\b/gi,'Phân phối'],
+    [/\bre-accumulation\b/gi,'tái tích lũy'],
+    [/\bre-distribution\b/gi,'tái phân phối'],
+    [/\bPhase\s*A[–-]E\b/gi,'Giai đoạn A–E'],
+    [/\bPhase\s+([A-E])\b/gi,'Giai đoạn $1'],
+    [/\bEvents\b/gi,'Sự kiện'],
+    [/\bStopping\b/gi,'Dừng xu hướng'],
+    [/\bBuilding Cause\b/gi,'Xây nền'],
+    [/\bTesting\b/gi,'Kiểm định'],
+    [/\bDominance\b/gi,'Chiếm ưu thế'],
+    [/\bLaws\b/gi,'Các quy luật'],
+    [/\bVerified\b/gi,'Đã xác minh'],
+    [/\bTRADING BIÊN ĐỘ\b/gi,'GIAO DỊCH TRONG BIÊN ĐỘ']
   ];
 
   function normalizeLessonUi(){
     const root=document.getElementById('app');
     if(!root) return;
     const route=location.hash.replace(/^#/,'');
-    if(!/^\/(level|pattern|compare|library)/.test(route)) return;
+    if(route==='/' || route==='' || /^\/analyzer(?:\/|$)/.test(route)) return;
 
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     const nodes=[];
@@ -233,13 +293,18 @@
       'Rising/Falling Three Methods','Modified Hikkake Pattern','Advance Block',
       'Three Inside Up/Down','Three Outside Up/Down'
     ]);
-    const levelMatch=route.match(/^\/level\/(\d+)/);
-    if(levelMatch && !root.querySelector('.lesson-topnav')){
+    const routeLevelMatch=route.match(/^\/level\/(\d+)/);
+    const levelText=(root.innerText||'').match(/Cấp độ\s*0?(\d+)/i);
+    const levelNum=Number(routeLevelMatch?.[1]||levelText?.[1]||0);
+    if(levelNum && !root.querySelector('.lesson-topnav')){
       const host=root.querySelector('.page-wrap')||root.querySelector('#main-content')||root.firstElementChild;
       if(host){
+        const isOverview=!!routeLevelMatch;
         const nav=document.createElement('div');
-        nav.className='lesson-topnav level-overview-nav runtime-level-nav';
-        nav.innerHTML='<button class="lesson-back-home tech-home-button" data-nav="/">← Phân tích kỹ thuật</button><div class="breadcrumb technical-breadcrumb"><button class="link-button" data-nav="/">Phân tích kỹ thuật</button><span>›</span><b>Cấp độ '+String(levelMatch[1]).padStart(2,'0')+'</b></div>';
+        nav.className='lesson-topnav '+(isOverview?'level-overview-nav':'layered-lesson-nav')+' runtime-level-nav';
+        nav.innerHTML=isOverview
+          ? '<button class="lesson-back-home tech-home-button" data-nav="/">← Phân tích kỹ thuật</button><div class="breadcrumb technical-breadcrumb"><button class="link-button" data-nav="/">Phân tích kỹ thuật</button><span>›</span><b>Cấp độ '+String(levelNum).padStart(2,'0')+'</b></div>'
+          : '<div class="lesson-nav-actions"><button class="lesson-back-home tech-home-button" data-nav="/">← Phân tích kỹ thuật</button><button class="lesson-back-level" data-nav="/level/'+levelNum+'">← Cấp độ '+String(levelNum).padStart(2,'0')+'</button></div>';
         host.prepend(nav);
       }
     }
@@ -269,20 +334,25 @@
 
   function syncTechnicalQuickHome(){
     const route=location.hash.replace(/^#/, "");
-    const isLearning=/^\/(level|pattern|compare)\//.test(route);
+    const root=document.getElementById('app');
+    const patternMatch=route.match(/^\/pattern\/([^/]+)/);
+    const levelMatch=route.match(/^\/level\/(\d+)/);
+    const compareMatch=route.match(/^\/compare\/([^/]+)\/([^/]+)/);
+    const candleCount = patternMatch || compareMatch
+      ? ((window.CHARTLAB_PATTERNS||[]).find(p=>p.id===(patternMatch?.[1]||compareMatch?.[1]))?.candles || null)
+      : null;
+    const candlestickLevel=candleCount ? (candleCount===1?2:candleCount===2?3:candleCount===3?4:5) : null;
+    const textLevel=(root?.innerText||'').match(/Cấp độ\s*0?(\d+)/i);
+    const currentLevel=Number(levelMatch?.[1]||candlestickLevel||textLevel?.[1]||0);
+    const isLearning=!!currentLevel;
     let btn=document.querySelector(".chartlab-tech-home-quick");
     if(!isLearning){
       btn?.remove();
       return;
     }
-    const patternMatch=route.match(/^\/pattern\/([^/]+)/);
-    const levelMatch=route.match(/^\/level\/(\d+)/);
-    const compareMatch=route.match(/^\/compare\/([^/]+)\/([^/]+)/);
-    const targetLevel = patternMatch || compareMatch
-      ? ((window.CHARTLAB_PATTERNS||[]).find(p=>p.id===(patternMatch?.[1]||compareMatch?.[1]))?.candles || 1)
-      : null;
-    const targetRoute = targetLevel ? "/level/"+(targetLevel===1?2:targetLevel===2?3:targetLevel===3?4:5) : "/";
-    const targetText = targetLevel ? "← Cấp độ "+String(targetLevel===1?2:targetLevel===2?3:targetLevel===3?4:5).padStart(2,"0") : "← Phân tích kỹ thuật";
+    const onOverview=!!levelMatch;
+    const targetRoute = onOverview ? "/" : "/level/"+currentLevel;
+    const targetText = onOverview ? "← Phân tích kỹ thuật" : "← Cấp độ "+String(currentLevel).padStart(2,"0");
 
     if(!btn){
       btn=document.createElement("button");
@@ -291,7 +361,7 @@
       document.body.appendChild(btn);
     }
     if(btn.textContent!==targetText) btn.textContent=targetText;
-    const nextLabel=targetLevel?"Về cấp độ gần nhất":"Về trang Phân tích kỹ thuật";
+    const nextLabel=onOverview?"Về trang Phân tích kỹ thuật":"Về cấp độ gần nhất";
     if(btn.getAttribute("aria-label")!==nextLabel) btn.setAttribute("aria-label",nextLabel);
     if(btn.dataset.targetRoute!==targetRoute){
       btn.dataset.targetRoute=targetRoute;
@@ -305,7 +375,7 @@
     });
   }
 
-  function sync(){ syncDesktop(); syncMobile(); syncTechnicalQuickHome(); normalizeLessonUi(); }
+  function sync(){ syncDesktop(); syncMobile(); normalizeLessonUi(); syncTechnicalQuickHome(); }
   sync();
   let syncFrame=0;
   const obs = new MutationObserver(()=>{
