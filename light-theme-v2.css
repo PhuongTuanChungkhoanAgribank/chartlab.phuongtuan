@@ -725,3 +725,40 @@ td,th{border-color:var(--cl-border)!important}
   .lv2-result{grid-template-columns:1fr 64px!important}
   .lv2-result p{grid-column:1/-1}
 }
+
+
+/* Level 02 — simplified supply-demand notes */
+.level2-simple-story{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-top:18px;
+}
+.level2-simple-story article{
+  display:grid;
+  grid-template-columns:42px 1fr;
+  gap:14px;
+  align-items:start;
+  padding:18px;
+  border:1px solid #e5e7eb;
+  border-radius:18px;
+  background:#fff;
+  min-height:150px;
+}
+.level2-simple-story article:nth-child(1){background:#fff7f7;border-color:#fecdd3}
+.level2-simple-story article:nth-child(2){background:#faf7ff;border-color:#ddd6fe}
+.level2-simple-story article:nth-child(3){background:#fffaf0;border-color:#fde68a}
+.level2-simple-story article>span{
+  width:42px;height:42px;display:grid;place-items:center;border-radius:13px;
+  background:#172033;color:#fff;font-weight:900;font-size:.82rem;
+}
+.level2-simple-story b{
+  display:block;color:#172033;font-size:1rem;line-height:1.35;margin:1px 0 7px;
+}
+.level2-simple-story p{
+  margin:0!important;color:#475569!important;font-size:.95rem!important;line-height:1.62!important;
+}
+@media(max-width:760px){
+  .level2-simple-story{grid-template-columns:1fr}
+  .level2-simple-story article{min-height:auto}
+}
