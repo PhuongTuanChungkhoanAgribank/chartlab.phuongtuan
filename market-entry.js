@@ -165,6 +165,7 @@
     [/\bCốt lõi\b/g,'Nền tảng'],
     [/\bTrung cấp\b/g,'Ứng dụng'],
     [/\bNâng cao\b/g,'Chuyên sâu'],
+    [/\bcực trị\b/gi,'biên'],
     [/\bprior trend\b/gi,'xu hướng trước đó'],
     [/\buptrend\b/gi,'xu hướng tăng'],
     [/\bdowntrend\b/gi,'xu hướng giảm'],
