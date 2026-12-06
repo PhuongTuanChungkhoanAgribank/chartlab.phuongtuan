@@ -337,7 +337,7 @@
       story:[
         ['1 · Directional pressure','Giá di chuyển mạnh theo một hướng ngay trong phiên.'],
         ['2 · Ít rejection','Shadow ngắn cho thấy phía đối diện không tạo được phản ứng đáng kể.'],
-        ['3 · Close gần cực trị','Giá đóng gần High hoặc Low, xác nhận quyền kiểm soát rõ của một phe.']
+        ['3 · Close gần biên','Giá đóng gần High hoặc Low, xác nhận quyền kiểm soát rõ của một phe.']
       ],
       caveat:'Marubozu cho thấy conviction mạnh trong chính cây nến đó, nhưng không tự nói move sẽ kéo dài bao lâu. Gần vùng biên sau một trend dài, nó vẫn có thể là exhaustion.',
       context:[
@@ -350,7 +350,7 @@
         ['TỐT HƠN','Giá giữ được phần lớn thân Marubozu và tiếp tục theo cùng hướng.'],
         ['MẠNH HƠN','Follow-through phá cấu trúc hoặc duy trì breakout phía ngoài vùng giá quan trọng.']
       ],
-      invalidation:'Luận điểm continuation suy yếu khi giá nhanh chóng bị kéo ngược xuyên sâu vào thân Marubozu hoặc phá ngược cực trị đối diện của mẫu.',
+      invalidation:'Luận điểm continuation suy yếu khi giá nhanh chóng bị kéo ngược xuyên sâu vào thân Marubozu hoặc phá ngược biên đối diện của mẫu.',
       practice:[
         ['good','Ví dụ A · Breakout khỏe','Bullish Marubozu phá kháng cự và nến sau giữ trên vùng breakout.','Directional control được xác nhận tốt.'],
         ['wait','Ví dụ B · Chưa đủ','Marubozu xuất hiện giữa sideway nhưng không phá cấu trúc.','Chưa nên suy rộng thành một trend mới.'],
@@ -413,11 +413,11 @@
       story:[
         ['1 · Giá di chuyển có hướng','Một phe chiếm ưu thế trong phần lớn phiên.'],
         ['2 · Phía đối diện có thể phản ứng','Có thể vẫn tồn tại shadow ở phía mở cửa.'],
-        ['3 · Close gần cực trị','Điểm đóng cửa cho thấy phe đang thắng không bị kéo lùi đáng kể vào cuối phiên.']
+        ['3 · Close gần biên','Điểm đóng cửa cho thấy phe đang thắng không bị kéo lùi đáng kể vào cuối phiên.']
       ],
       caveat:'Closing Marubozu phản ánh quyền kiểm soát ở cuối phiên, nhưng vẫn cần context để biết đó là continuation, breakout hay move dễ bị đảo ngược.',
       context:[
-        ['good','PHÙ HỢP','Tại breakout hoặc vùng giá quan trọng','Close gần cực trị có thể củng cố move khi cấu trúc hỗ trợ.'],
+        ['good','PHÙ HỢP','Tại breakout hoặc vùng giá quan trọng','Close gần biên có thể củng cố move khi cấu trúc hỗ trợ.'],
         ['wait','CHƯA ĐỦ','Giữa vùng sideway','Một Close mạnh chưa đủ chứng minh thị trường rời khỏi range.'],
         ['bad','SAI CÁCH ĐỌC','Coi giống hệt Marubozu hoàn chỉnh','Closing Marubozu chỉ nhấn mạnh phía Close, không bắt buộc cả hai shadow đều vắng mặt.']
       ],
