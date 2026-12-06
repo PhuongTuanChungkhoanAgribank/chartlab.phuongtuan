@@ -9,8 +9,8 @@
     ['Uptrend','Sau một nhịp tăng mạnh / trong xu hướng tăng'],
     ['Downtrend','Sau một nhịp giảm mạnh / trong xu hướng giảm'],
     ['Mature uptrend','Sau một nhịp tăng mạnh đã kéo dài'],
-    ['Trend extreme','Khi xu hướng đã đi xa và giá ở vùng cực trị'],
-    ['At trend extreme','Khi xu hướng đã đi xa và giá ở vùng cực trị'],
+    ['Trend extreme','Khi xu hướng đã đi xa và giá ở vùng biên'],
+    ['At trend extreme','Khi xu hướng đã đi xa và giá ở vùng biên'],
     ['Extended trend','Sau một xu hướng kéo dài'],
     ['After directional trend','Sau một nhịp tăng hoặc giảm rõ ràng'],
     ['Inside established trend','Trong một xu hướng đã hình thành rõ'],
@@ -150,14 +150,14 @@
       ],
       caveat:'Doji là tín hiệu về trạng thái cân bằng/lưỡng lự. Không nên gán bullish hoặc bearish nếu chưa nhìn bối cảnh và diễn biến kế tiếp.',
       context:[
-        ['good','PHÙ HỢP','Tại vùng cực trị hoặc sau xu hướng kéo dài','Doji có giá trị quan sát cao hơn khi xuất hiện sau một xu hướng rõ, tại hỗ trợ/kháng cự hoặc sau một nhịp mở rộng mạnh.'],
+        ['good','PHÙ HỢP','Tại vùng biên hoặc sau xu hướng kéo dài','Doji có giá trị quan sát cao hơn khi xuất hiện sau một xu hướng rõ, tại hỗ trợ/kháng cự hoặc sau một nhịp mở rộng mạnh.'],
         ['wait','CHƯA ĐỦ','Trong vùng sideway nhiễu','Doji xuất hiện thường xuyên khi thị trường vốn đã cân bằng; khi đó giá trị tín hiệu thấp hơn.'],
         ['bad','SAI CÁCH ĐỌC','Tự động gọi là đảo chiều','Doji không tự nói giá sẽ tăng hay giảm; phải chờ context và follow-through.']
       ],
       confirmation:[
         ['CHƯA ĐỦ','Doji xuất hiện nhưng các nến sau vẫn đi ngang trong range cũ.'],
         ['TỐT HƠN','Giá phá khỏi biên độ Doji theo hướng phù hợp với bối cảnh.'],
-        ['MẠNH HƠN','Breakout đi kèm thay đổi cấu trúc giá rõ ràng tại vùng hỗ trợ/kháng cự hoặc cực trị xu hướng.']
+        ['MẠNH HƠN','Breakout đi kèm thay đổi cấu trúc giá rõ ràng tại vùng hỗ trợ/kháng cự hoặc vùng biên của xu hướng.']
       ],
       invalidation:'Không có “vô hiệu” theo hướng cố định vì Doji vốn trung tính. Luận điểm chỉ thất bại khi giá sau đó đi ngược với cách diễn giải theo bối cảnh mà người đọc đã chọn.',
       practice:[
@@ -265,14 +265,14 @@
       ],
       caveat:'Long Legged Doji thể hiện sự lưỡng lự với biên độ lớn. Nó đặc biệt đáng chú ý sau một xu hướng mạnh, nhưng không có hướng dự báo cố định.',
       context:[
-        ['good','PHÙ HỢP','Sau xu hướng kéo dài hoặc tại vùng cực trị','Sự bất định tăng mạnh sau một trend rõ có thể báo hiệu giai đoạn chuyển trạng thái.'],
+        ['good','PHÙ HỢP','Sau xu hướng kéo dài hoặc tại vùng biên','Sự bất định tăng mạnh sau một trend rõ có thể báo hiệu giai đoạn chuyển trạng thái.'],
         ['wait','CHƯA ĐỦ','Trong thị trường vốn đã biến động mạnh và sideway','Range lớn có thể chỉ là nhiễu, không nhất thiết là tín hiệu mới.'],
         ['bad','SAI CÁCH ĐỌC','Ép thành bullish hoặc bearish ngay','Long Legged Doji là mẫu trung tính trước khi xét context và breakout.']
       ],
       confirmation:[
         ['CHƯA ĐỦ','Giá tiếp tục dao động bên trong range của Doji.'],
         ['TỐT HƠN','Giá phá khỏi range theo một hướng rõ.'],
-        ['MẠNH HƠN','Breakout đi cùng thay đổi cấu trúc giá tại vùng cực trị hoặc hỗ trợ/kháng cự.']
+        ['MẠNH HƠN','Breakout đi cùng thay đổi cấu trúc giá tại vùng biên hoặc hỗ trợ/kháng cự.']
       ],
       invalidation:'Không có hướng vô hiệu cố định. Luận điểm chỉ sai khi giá phá ngược với hướng diễn giải theo bối cảnh đã chọn.',
       practice:[
@@ -339,7 +339,7 @@
         ['2 · Ít rejection','Shadow ngắn cho thấy phía đối diện không tạo được phản ứng đáng kể.'],
         ['3 · Close gần cực trị','Giá đóng gần High hoặc Low, xác nhận quyền kiểm soát rõ của một phe.']
       ],
-      caveat:'Marubozu cho thấy conviction mạnh trong chính cây nến đó, nhưng không tự nói move sẽ kéo dài bao lâu. Gần vùng cực trị sau một trend dài, nó vẫn có thể là exhaustion.',
+      caveat:'Marubozu cho thấy conviction mạnh trong chính cây nến đó, nhưng không tự nói move sẽ kéo dài bao lâu. Gần vùng biên sau một trend dài, nó vẫn có thể là exhaustion.',
       context:[
         ['good','PHÙ HỢP','Breakout hoặc continuation có cấu trúc hỗ trợ','Một Marubozu cùng hướng với breakout/trend có thể củng cố động lượng.'],
         ['wait','CHƯA ĐỦ','Xuất hiện đơn lẻ giữa vùng nhiễu','Một nến mạnh trong sideway có thể nhanh chóng bị hấp thụ.'],
@@ -614,7 +614,7 @@
       confirmation:[
         ['CHƯA ĐỦ','Giá tiếp tục nằm trong range Rickshaw Man.'],
         ['TỐT HƠN','Giá breakout khỏi range theo một hướng rõ.'],
-        ['MẠNH HƠN','Breakout đi kèm thay đổi cấu trúc tại vùng cực trị/key level.']
+        ['MẠNH HƠN','Breakout đi kèm thay đổi cấu trúc tại vùng biên/key level.']
       ],
       invalidation:'Không có hướng vô hiệu cố định. Cách diễn giải chỉ sai khi giá đi ngược bias được gán từ context.',
       practice:[
@@ -807,12 +807,24 @@
     </div>`;
   }
 
+  function simpleStoryLabel(v=''){
+    let s=learningText(String(v).replace(/^\\d+\\s*[·.-]?\\s*/,'')).trim();
+    s=s.replace(/\s+/g,' ');
+    if(!s) return '';
+    return s.charAt(0).toUpperCase()+s.slice(1);
+  }
+
   function storyHtml(p){
     const x=profileFor(p);
     if(!x) return `<h2>${supplyDemandStory(p)}</h2><p>${p.formation}</p><p class="lesson-caveat">Không nên dùng mẫu hình nến như một tín hiệu mua/bán độc lập. Hãy đọc cùng xu hướng trước đó, vùng giá quan trọng và diễn biến sau mẫu.</p>`;
     const isLevel2=(p.candles||1)===1;
     if(isLevel2){
-      return `<h2>${learningText(x.storyTitle)}</h2><div class="level2-motion-story">${level2MotionVisual(p)}<div class="level2-story-board">${x.story.map((v,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><div><b>${learningText(String(v[0]).replace(/^\\d+\\s*[·.-]?\\s*/,''))}</b><p>${learningText(v[1])}</p></div></article>`).join('')}</div></div><p class="lesson-caveat">${learningText(x.caveat)}</p>`;
+      const notes=(x.story||[]).slice(0,3);
+      return `<h2>${learningText(x.storyTitle)}</h2>
+        <div class="level2-simple-story">
+          ${notes.map((v,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><div><b>${simpleStoryLabel(v[0])}</b><p>${learningText(v[1])}</p></div></article>`).join('')}
+        </div>
+        <p class="lesson-caveat">${learningText(x.caveat)}</p>`;
     }
     return `<h2>${learningText(x.storyTitle)}</h2><div class="story-flow">${x.story.map((v,i)=>`<div><b>${learningText(v[0])}</b><p>${learningText(v[1])}</p></div>${i<x.story.length-1?'<i>→</i>':''}`).join('')}</div><p class="lesson-caveat">${learningText(x.caveat)}</p>`;
   }
@@ -859,7 +871,7 @@
       .replace(/bottoming zone/gi,'vùng tạo đáy')
       .replace(/key levels/gi,'vùng giá quan trọng')
       .replace(/directional/gi,'có hướng rõ ràng')
-      .replace(/extreme/gi,'vùng cực trị');
+      .replace(/extreme/gi,'vùng biên');
   }
 
   function difficultyVi(v=''){
@@ -1059,8 +1071,7 @@
         </div>
 
         <aside class="hammer-v2-aside">
-          ${quickFacts(p)}
-          ${compare?`<div class="aside-warning"><span>DỄ NHẦM</span><h3>${compare.pattern.name} — ${compare.pattern.viName}</h3><p>${compare.note || 'Hai mẫu có nét giống nhau nhưng khác bối cảnh hoặc cách xác nhận.'}</p><button class="secondary" data-nav="/compare/${p.id}/${compare.pattern.id}">So sánh 2 mẫu</button></div>`:''}
+          ${compare?`<div class="aside-warning"><span>DỄ NHẦM</span><h3>${displayPatternName(compare.pattern)}</h3><p>${learningText(compare.note || 'Hai mẫu có nét giống nhau nhưng khác bối cảnh hoặc cách xác nhận.')}</p><button class="secondary" data-nav="/compare/${p.id}/${compare.pattern.id}">So sánh 2 mẫu</button></div>`:''}
         </aside>
       </section>
     `);
