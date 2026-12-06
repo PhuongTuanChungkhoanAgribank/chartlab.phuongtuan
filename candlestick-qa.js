@@ -32,16 +32,19 @@
       'consolidation','penetration','scanner','implementation','boundary',
       'price action','market structure','trend structure','chart patterns','volume analysis','volume principles',
       'wyckoff method','3 laws','schematics','law of supply','law of cause','law of effort','supply','demand',
-      'phase a','phase b','phase c','phase d','phase e','events'
+      'phase a','phase b','phase c','phase d','phase e','events','cực trị'
     ];
     const rawVisibleText=app?(app.innerText||''):'';
     const visibleText=rawVisibleText.toLowerCase();
     const englishTechnicalTerms=isTechnical?technicalTerms.filter(t=>visibleText.includes(t)):[];
     const duplicatedName=isTechnical?/\b([A-Za-z][A-Za-z -]{2,})\s*[—–-]\s*\1\b/i.test(rawVisibleText):false;
+    const isLevel2Pattern=location.hash.startsWith('#/pattern/') && ((window.CHARTLAB_PATTERNS||window.patterns||[]).find(p=>p.id===location.hash.split('/').pop())?.candles===1);
+    const level2QuickFactsPresent=!!(isLevel2Pattern&&app?.querySelector('.quick-facts'));
+    const level2MotionPresent=!!(isLevel2Pattern&&app?.querySelector('.level2-motion-story,.level2-motion-visual,.hammer-motion-story'));
     const sixSectionsOk=!isCandlestickLesson||sectionCount===6;
     const vietnameseTermsOk=!isTechnical||englishTechnicalTerms.length===0;
     const report={
-      ok:list.length===61&&dupIds.length===0&&missing.length===0&&uncovered.length===0&&unresolvedPairs.length===0&&sixSectionsOk&&vietnameseTermsOk&&!duplicatedName,
+      ok:list.length===61&&dupIds.length===0&&missing.length===0&&uncovered.length===0&&unresolvedPairs.length===0&&sixSectionsOk&&vietnameseTermsOk&&!duplicatedName&&!level2QuickFactsPresent&&!level2MotionPresent,
       total:list.length,
       byCandles,
       duplicateIds:dupIds,
@@ -55,6 +58,8 @@
       sixSectionsOk,
       englishTechnicalTerms,
       duplicatedName,
+      level2QuickFactsPresent,
+      level2MotionPresent,
       vietnameseTermsOk
     };
     window.CHARTLAB_QA=report;
