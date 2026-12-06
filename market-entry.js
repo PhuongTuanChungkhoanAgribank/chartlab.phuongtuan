@@ -280,6 +280,19 @@
     [/\bMarkdown\b/gi,'Giai đoạn giảm giá']
   ];
 
+  function capitalizeSentenceStarts(value=''){
+    let s=String(value||'');
+    // Start of text node.
+    s=s.replace(/^(\s*)(\p{Ll})/u,(m,a,b)=>a+b.toUpperCase());
+    // Start of a new sentence after punctuation.
+    s=s.replace(/([.!?]\s+)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+    // Labels after numbered steps such as "3 · giá..." or "02. giá...".
+    s=s.replace(/(\b\d{1,2}\s*[·.)-]\s+)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+    // Bulleted labels.
+    s=s.replace(/([•·]\s+)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+    return s;
+  }
+
   function normalizeLessonUi(){
     const root=document.getElementById('app');
     if(!root) return;
@@ -295,6 +308,7 @@
       for(const [re,to] of commonLessonReplacements) s=s.replace(re,to);
       s=s.replace(/\bTA-Lib[^.。!?]*(?:[.。!?]|$)/gi,' ');
       s=s.replace(/\s{2,}/g,' ');
+      s=capitalizeSentenceStarts(s);
       if(s!==original) node.nodeValue=s;
     }
 
