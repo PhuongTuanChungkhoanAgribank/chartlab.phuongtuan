@@ -631,78 +631,93 @@
     }  };
 
   function learningText(v=''){
-    let s=String(v||'');
-    s=s
-      .replace(/\bprior trend\b/gi,'xu hướng trước đó')
-      .replace(/\bprior uptrend\b/gi,'xu hướng tăng trước đó')
-      .replace(/\bprior downtrend\b/gi,'xu hướng giảm trước đó')
-      .replace(/\buptrend\b/gi,'xu hướng tăng')
-      .replace(/\bdowntrend\b/gi,'xu hướng giảm')
-      .replace(/\breal bod(?:y|ies)\b/gi,'thân nến')
-      .replace(/\bfollow-through\b/gi,'diễn biến xác nhận')
-      .replace(/\bbullish\b/gi,'tăng giá')
-      .replace(/\bbearish\b/gi,'giảm giá')
-      .replace(/\breversal\b/gi,'đảo chiều')
-      .replace(/\bcontinuation\b/gi,'tiếp diễn')
-      .replace(/\bbreakout\b/gi,'phá vỡ')
-      .replace(/\bfalse breakout\b/gi,'phá vỡ giả')
-      .replace(/\bcontext\b/gi,'bối cảnh')
-      .replace(/\bconfirmation\b/gi,'xác nhận')
-      .replace(/\bmomentum\b/gi,'động lượng')
-      .replace(/\bshadow(?:s)?\b/gi,'bóng nến')
-      .replace(/\brange\b/gi,'biên độ')
-      .replace(/\bgap-up\b/gi,'khoảng trống tăng')
-      .replace(/\bgap-down\b/gi,'khoảng trống giảm')
-      .replace(/\bgap\b/gi,'khoảng trống giá')
-      .replace(/\bOpen\b/g,'giá mở cửa')
-      .replace(/\bClose\b/g,'giá đóng cửa')
-      .replace(/\bHigh\b/g,'giá cao nhất')
-      .replace(/\bLow\b/g,'giá thấp nhất')
-      .replace(/\bsideways?\b/gi,'đi ngang')
-      .replace(/\btrading range\b/gi,'vùng đi ngang')
-      .replace(/\brejection\b/gi,'sự từ chối giá')
-      .replace(/\bbias\b/gi,'thiên hướng')
-      .replace(/\bretest\b/gi,'kiểm định lại')
-      .replace(/\bhigher high\b/gi,'đỉnh sau cao hơn')
-      .replace(/\bhigher low\b/gi,'đáy sau cao hơn')
-      .replace(/\blower high\b/gi,'đỉnh sau thấp hơn')
-      .replace(/\blower low\b/gi,'đáy sau thấp hơn')
-      .replace(/\bswing structure\b/gi,'cấu trúc dao động')
-      .replace(/\bprior advance\b/gi,'nhịp tăng trước đó')
-      .replace(/\bprior decline\b/gi,'nhịp giảm trước đó')
-      .replace(/\bdecline\b/gi,'nhịp giảm')
-      .replace(/\badvance\b/gi,'nhịp tăng')
-      .replace(/\bvolume\b/gi,'khối lượng')
-      .replace(/\bclassic\b/gi,'kinh điển')
-      .replace(/\bsmall body\b/gi,'thân nến nhỏ')
-      .replace(/\blittle\/no\b/gi,'rất ngắn hoặc gần như không có')
-      .replace(/\bumbrella line\b/gi,'dạng nến có bóng dưới dài')
-      .replace(/\binverted-hammer-like\b/gi,'dạng gần giống Inverted Hammer')
-      .replace(/\bhigh indecision\b/gi,'mức độ lưỡng lự cao')
-      .replace(/\bwide-range balance\b/gi,'cân bằng trong biên độ rộng')
-      .replace(/\blower-price rejection\b/gi,'sự từ chối vùng giá thấp')
-      .replace(/\bupper-price rejection\b/gi,'sự từ chối vùng giá cao')
-      .replace(/\bdirectional conviction\b/gi,'mức độ kiểm soát theo một hướng')
-      .replace(/\bconviction\b/gi,'mức độ quyết liệt')
-      .replace(/\bintrabar\b/gi,'trong phiên')
-      .replace(/\bedge\b/gi,'lợi thế rõ ràng')
-      .replace(/\bcandle averages\b/gi,'mức trung bình của các nến gần đây')
-      .replace(/\bsupport\b/gi,'hỗ trợ')
-      .replace(/\bresistance\b/gi,'kháng cự')
-      .replace(/\btrend\b/gi,'xu hướng')
-      .replace(/\bbody\b/gi,'thân nến')
-      .replace(/\bmove\b/gi,'nhịp giá')
-      .replace(/\bpressure\b/gi,'áp lực')
-      .replace(/\bbalance\b/gi,'cân bằng')
-      .replace(/\bDemand\b/gi,'lực mua')
-      .replace(/\bSupply\b/gi,'lực bán')
-      .replace(/\bSell-off\b/gi,'phe bán ép giá')
-      .replace(/\bRecovery\b/gi,'phục hồi')
-      .replace(/\bDirectional\b/gi,'có hướng rõ ràng');
-    s=s.replace(/(?:^|\s)TA-Lib[^.。!?]*(?:[.。!?]|$)/gi,' ').replace(/\s{2,}/g,' ').trim();
+    let s=String(v||'').trim();
+    if(!s) return '';
+
+    // Remove implementation-specific commentary from the learning surface.
+    s=s.replace(/(?:^|\s)TA-Lib[^.。!?]*(?:[.。!?]|$)/gi,' ');
+
+    // Longer/specific phrases first.
+    const pairs=[
+      [/\bpattern recognized\b/gi,'nhận diện được mẫu hình'],
+      [/\bpattern recognition\b/gi,'nhận diện mẫu hình'],
+      [/\bprior uptrend\b/gi,'xu hướng tăng trước đó'],
+      [/\bprior downtrend\b/gi,'xu hướng giảm trước đó'],
+      [/\bprior trend\b/gi,'xu hướng trước đó'],
+      [/\bprior advance\b/gi,'nhịp tăng trước đó'],
+      [/\bprior decline\b/gi,'nhịp giảm trước đó'],
+      [/\btrading range\b/gi,'vùng đi ngang'],
+      [/\btrend extreme\b/gi,'vùng biên của xu hướng'],
+      [/\bdirectional conviction\b/gi,'mức độ kiểm soát theo một hướng'],
+      [/\bfalse breakout\b/gi,'phá vỡ giả'],
+      [/\blower-price rejection\b/gi,'sự từ chối vùng giá thấp'],
+      [/\bupper-price rejection\b/gi,'sự từ chối vùng giá cao'],
+      [/\bwide-range balance\b/gi,'cân bằng trong biên độ rộng'],
+      [/\bhigh indecision\b/gi,'mức độ lưỡng lự cao'],
+      [/\binverted-hammer-like\b/gi,'dạng gần giống Inverted Hammer'],
+      [/\bumbrella line\b/gi,'dạng nến có bóng dưới dài'],
+      [/\bcandle averages\b/gi,'mức trung bình của các nến gần đây'],
+      [/\breal bod(?:y|ies)\b/gi,'thân nến'],
+      [/\bupper shadow(?:s)?\b/gi,'bóng trên'],
+      [/\blower shadow(?:s)?\b/gi,'bóng dưới'],
+      [/\bsmall body\b/gi,'thân nến nhỏ'],
+      [/\blittle\/no\b/gi,'rất ngắn hoặc gần như không có'],
+      [/\bswing structure\b/gi,'cấu trúc dao động'],
+      [/\bhigher high\b/gi,'đỉnh sau cao hơn'],
+      [/\bhigher low\b/gi,'đáy sau cao hơn'],
+      [/\blower high\b/gi,'đỉnh sau thấp hơn'],
+      [/\blower low\b/gi,'đáy sau thấp hơn'],
+      [/\bfollow-through\b/gi,'diễn biến xác nhận'],
+      [/\bsideways?\b/gi,'đi ngang'],
+      [/\bgap-up\b/gi,'khoảng trống tăng'],
+      [/\bgap-down\b/gi,'khoảng trống giảm'],
+      [/\bbullish\b/gi,'tăng giá'],
+      [/\bbearish\b/gi,'giảm giá'],
+      [/\breversal\b/gi,'đảo chiều'],
+      [/\bcontinuation\b/gi,'tiếp diễn'],
+      [/\bbreakout\b/gi,'phá vỡ'],
+      [/\bconfirmation\b/gi,'xác nhận'],
+      [/\bcontext\b/gi,'bối cảnh'],
+      [/\brejection\b/gi,'sự từ chối giá'],
+      [/\bconviction\b/gi,'mức độ quyết liệt'],
+      [/\bintrabar\b/gi,'trong phiên'],
+      [/\bintraday\b/gi,'trong phiên'],
+      [/\bvolatility\b/gi,'biến động'],
+      [/\bcompression\b/gi,'co hẹp'],
+      [/\bmomentum\b/gi,'động lượng'],
+      [/\bbias\b/gi,'thiên hướng'],
+      [/\bretest\b/gi,'kiểm định lại'],
+      [/\bsupport\b/gi,'hỗ trợ'],
+      [/\bresistance\b/gi,'kháng cự'],
+      [/\bdecline\b/gi,'nhịp giảm'],
+      [/\badvance\b/gi,'nhịp tăng'],
+      [/\bshadow(?:s)?\b/gi,'bóng nến'],
+      [/\brange\b/gi,'biên độ'],
+      [/\bbody\b/gi,'thân nến'],
+      [/\btrend\b/gi,'xu hướng'],
+      [/\bvolume\b/gi,'khối lượng'],
+      [/\bclassic\b/gi,'kinh điển'],
+      [/\bextreme\b/gi,'biên'],
+      [/\bedge\b/gi,'lợi thế rõ ràng'],
+      [/\bmove\b/gi,'nhịp giá'],
+      [/\bpressure\b/gi,'áp lực'],
+      [/\bbalance\b/gi,'cân bằng'],
+      [/\bdirectional\b/gi,'theo một hướng rõ ràng'],
+      [/\bDemand\b/gi,'lực mua'],
+      [/\bSupply\b/gi,'lực bán'],
+      [/\bSell-off\b/gi,'phe bán ép giá'],
+      [/\bRecovery\b/gi,'phục hồi'],
+      [/\bOpen\b/g,'giá mở cửa'],
+      [/\bClose\b/g,'giá đóng cửa'],
+      [/\bHigh\b/g,'giá cao nhất'],
+      [/\bLow\b/g,'giá thấp nhất'],
+      [/\bgap\b/gi,'khoảng trống giá']
+    ];
+    for(const [re,to] of pairs) s=s.replace(re,to);
+
+    s=s.replace(/\s{2,}/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
     return s;
   }
-
   function synthesizedProfile(p,note){
     if(!note) return null;
     const direction=(p.bias||'').toLowerCase();
