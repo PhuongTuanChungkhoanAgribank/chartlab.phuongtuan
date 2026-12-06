@@ -1097,9 +1097,7 @@
           </article>
         </div>
 
-        <aside class="hammer-v2-aside">
-          ${compare?`<div class="aside-warning"><span>DỄ NHẦM</span><h3>${displayPatternName(compare.pattern)}</h3><p>${learningText(compare.note || 'Hai mẫu có nét giống nhau nhưng khác bối cảnh hoặc cách xác nhận.')}</p><button class="secondary" data-nav="/compare/${p.id}/${compare.pattern.id}">So sánh 2 mẫu</button></div>`:''}
-        </aside>
+        ${compare?`<aside class="hammer-v2-aside"><div class="aside-warning"><span>DỄ NHẦM</span><h3>${displayPatternName(compare.pattern)}</h3><p>${learningText(compare.note || 'Hai mẫu có nét giống nhau nhưng khác bối cảnh hoặc cách xác nhận.')}</p><button class="secondary" data-nav="/compare/${p.id}/${compare.pattern.id}">So sánh 2 mẫu</button></div></aside>`:''}
       </section>
     `);
   };
