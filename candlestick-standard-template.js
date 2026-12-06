@@ -630,6 +630,15 @@
       ]
     }  };
 
+  function sentenceCaseText(value=''){
+    let s=String(value||'');
+    s=s.replace(/^(\s*)(\p{Ll})/u,(m,a,b)=>a+b.toUpperCase());
+    s=s.replace(/([.!?]\s+)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+    s=s.replace(/(\b\d{1,2}\s*[·.)-]\s+)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+    s=s.replace(/([•·]\s+)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+    return s;
+  }
+
   function learningText(v=''){
     let s=String(v||'').trim();
     if(!s) return '';
@@ -716,7 +725,7 @@
     for(const [re,to] of pairs) s=s.replace(re,to);
 
     s=s.replace(/\s{2,}/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
-    return s;
+    return sentenceCaseText(s);
   }
   function synthesizedProfile(p,note){
     if(!note) return null;
