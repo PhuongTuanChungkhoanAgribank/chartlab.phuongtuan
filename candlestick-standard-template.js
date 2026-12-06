@@ -682,11 +682,23 @@
       .replace(/\bwide-range balance\b/gi,'cân bằng trong biên độ rộng')
       .replace(/\blower-price rejection\b/gi,'sự từ chối vùng giá thấp')
       .replace(/\bupper-price rejection\b/gi,'sự từ chối vùng giá cao')
-      .replace(/\bDemand\b/g,'Lực mua')
-      .replace(/\bSupply\b/g,'Lực bán')
-      .replace(/\bSell-off\b/gi,'Phe bán ép giá')
-      .replace(/\bRecovery\b/gi,'Phục hồi')
-      .replace(/\bDirectional\b/gi,'Có hướng rõ ràng');
+      .replace(/\bdirectional conviction\b/gi,'mức độ kiểm soát theo một hướng')
+      .replace(/\bconviction\b/gi,'mức độ quyết liệt')
+      .replace(/\bintrabar\b/gi,'trong phiên')
+      .replace(/\bedge\b/gi,'lợi thế rõ ràng')
+      .replace(/\bcandle averages\b/gi,'mức trung bình của các nến gần đây')
+      .replace(/\bsupport\b/gi,'hỗ trợ')
+      .replace(/\bresistance\b/gi,'kháng cự')
+      .replace(/\btrend\b/gi,'xu hướng')
+      .replace(/\bbody\b/gi,'thân nến')
+      .replace(/\bmove\b/gi,'nhịp giá')
+      .replace(/\bpressure\b/gi,'áp lực')
+      .replace(/\bbalance\b/gi,'cân bằng')
+      .replace(/\bDemand\b/gi,'lực mua')
+      .replace(/\bSupply\b/gi,'lực bán')
+      .replace(/\bSell-off\b/gi,'phe bán ép giá')
+      .replace(/\bRecovery\b/gi,'phục hồi')
+      .replace(/\bDirectional\b/gi,'có hướng rõ ràng');
     s=s.replace(/(?:^|\s)TA-Lib[^.。!?]*(?:[.。!?]|$)/gi,' ').replace(/\s{2,}/g,' ').trim();
     return s;
   }
@@ -900,7 +912,7 @@
     vi=vi.replace(new RegExp('^'+escaped+'\\s*[—–-]\\s*','i'),'').trim();
     const uncertain=new Set([
       'Concealing Baby Swallow','Mat Hold','Three-Line Strike','Breakaway',
-      'Rising/Falling Three Methods','Modified Hikkake Pattern','Advance Block',
+      'Rising/Falling Three Methods','Modified Hikkake Pattern','Advance Block','Belt-hold',
       'Three Inside Up/Down','Three Outside Up/Down'
     ]);
     if(uncertain.has(en)) return '';
@@ -1036,7 +1048,7 @@
         <div class="hammer-v2-main">
           <article class="lesson-block">
             <span class="lesson-index">01</span>
-            <div><span class="kicker">CÁCH NHẬN DIỆN</span><h2>${profileFor(p)?.identifyTitle || 'Nhìn hình dạng, số nến và mối quan hệ giữa các nến.'}</h2>
+            <div><span class="kicker">CÁCH NHẬN DIỆN</span><h2>${learningText(profileFor(p)?.identifyTitle || 'Nhìn hình dạng, số nến và mối quan hệ giữa các nến.')}</h2>
               ${identifyHtml(p)}
             </div>
           </article>
