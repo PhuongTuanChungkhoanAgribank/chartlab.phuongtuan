@@ -299,7 +299,7 @@
     }
 
     const uncertainNames=new Set([
-      'Concealing Baby Swallow','Mat Hold','Three-Line Strike','Breakaway',
+      'Concealing Baby Swallow','Mat Hold','Three-Line Strike','Breakaway','Belt-hold',
       'Rising/Falling Three Methods','Modified Hikkake Pattern','Advance Block',
       'Three Inside Up/Down','Three Outside Up/Down'
     ]);
