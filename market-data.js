@@ -137,7 +137,10 @@
     const payload = {title:data.title || item.name, updated:data.timeUpdate || "Theo nguồn", stacked:!!data.stacked_column, series};
     if(item.group === "macro") applyMacroNormalization(payload,item);
     if(item.group === "money") applyMoneyNormalization(payload,item);
-    if(item.id === "lslnh") applyInterbankLongTenors(payload);
+    if(item.id === "lslnh"){
+      const bundle = await loadLocalMarketBundle();
+      applyInterbankLongTenors(payload,bundle);
+    }
     if(item.domesticFuel) applyDomesticFuelLatest(payload);
     if(item.id === "vang"){
       payload.title = "Vàng miếng SJC";
@@ -332,10 +335,9 @@
   }
 
 
-  function applyInterbankLongTenors(payload){
-    const bundle = window.CHARTLAB_MARKET_GLOBAL || {};
-    const s3 = bundle.series?.VN_IB_3M;
-    const s6 = bundle.series?.VN_IB_6M;
+  function applyInterbankLongTenors(payload,bundle){
+    const s3 = bundle?.series?.VN_IB_3M;
+    const s6 = bundle?.series?.VN_IB_6M;
     if(s3?.data?.length){
       payload.series.push({name:"LS liên ngân hàng kỳ hạn 3 tháng",unit:"%",type:"line",yAxisIndex:0,data:s3.data});
     }
