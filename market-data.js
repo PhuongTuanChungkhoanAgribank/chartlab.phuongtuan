@@ -21,7 +21,7 @@
     {id:"td",name:"Tín dụng toàn nền kinh tế",group:"money",groupLabel:"Tiền tệ & thanh khoản",feed:"Wichart",origin:"Ngân hàng Nhà nước (SBV)",freq:"Hàng tháng",insight:"Tín dụng tăng cho thấy vốn đang được đưa vào nền kinh tế. Khi đi cùng chất lượng tài sản ổn định, đây thường là tín hiệu tích cực cho hoạt động kinh doanh.",impact:["Ngân hàng","Chứng khoán","Bất động sản"],note:"Theo dõi cùng huy động, NIM và nợ xấu.",driver:"wichart"},
     {id:"hd",name:"Huy động vốn toàn nền kinh tế (Tổng tiền gửi)",group:"money",groupLabel:"Tiền tệ & thanh khoản",feed:"Wichart",origin:"Ngân hàng Nhà nước (SBV)",freq:"Hàng tháng",insight:"Huy động cho biết quy mô tiền gửi và tốc độ tăng nguồn vốn trong hệ thống ngân hàng. Cần so sánh cùng tín dụng trên cùng kỳ đo để đánh giá áp lực thanh khoản.",impact:["Ngân hàng"],note:"So sánh với tăng trưởng tín dụng trên cùng chuẩn kỳ (YoY/YTD) để tránh diễn giải sai.",driver:"wichart"},
     {id:"ctt",name:"Cung tiền M2 – Tổng phương tiện thanh toán",group:"money",groupLabel:"Tiền tệ & thanh khoản",feed:"Wichart",origin:"Ngân hàng Nhà nước (SBV)",freq:"Hàng tháng",insight:"M2 phản ánh lượng tiền trong nền kinh tế. Tăng trưởng thanh khoản thường hỗ trợ tài sản tài chính nhưng cần đặt cạnh lạm phát và tỷ giá.",impact:["Chứng khoán","Ngân hàng","Bất động sản"],note:"Đường tăng trưởng M2 được hiển thị theo %, tách biệt với quy mô M2 tuyệt đối.",driver:"wichart"},
-    {id:"lslnh",name:"Lãi suất liên ngân hàng",group:"money",groupLabel:"Tiền tệ & thanh khoản",feed:"Wichart",origin:"Ngân hàng Nhà nước (SBV)",freq:"Hàng ngày / tuần",insight:"Lãi suất liên ngân hàng là nhiệt kế thanh khoản hệ thống. Tăng đột biến thường cho thấy thanh khoản ngắn hạn đang căng hơn.",impact:["Ngân hàng","Chứng khoán"],note:"Quan sát kỳ hạn qua đêm cùng OMO và tín phiếu.",driver:"wichart"},
+    {id:"lslnh",name:"Lãi suất liên ngân hàng",group:"money",groupLabel:"Tiền tệ & thanh khoản",feed:"Wichart + NHNN",origin:"Ngân hàng Nhà nước (SBV)",freq:"Hàng ngày / tuần",insight:"Lãi suất liên ngân hàng là nhiệt kế thanh khoản hệ thống. Tăng đột biến thường cho thấy thanh khoản ngắn hạn đang căng hơn.",impact:["Ngân hàng","Chứng khoán"],note:"Theo dõi đồng thời qua đêm, 1 tuần, 2 tuần, 3 tháng và 6 tháng để nhìn cả thanh khoản tức thời và kỳ vọng lãi suất dài hơn.",driver:"wichart"},
     {id:"lsdh",name:"Lãi suất điều hành",group:"money",groupLabel:"Tiền tệ & thanh khoản",feed:"Wichart",origin:"Ngân hàng Nhà nước (SBV)",freq:"Theo quyết định",insight:"Lãi suất điều hành thể hiện định hướng chính sách tiền tệ. Giảm lãi suất thường hỗ trợ chi phí vốn và định giá tài sản.",impact:["Ngân hàng","Bất động sản","Chứng khoán"],note:"Tác động thực tế còn phụ thuộc lãi suất huy động và tín dụng.",driver:"wichart"},
     {id:"dhtg",name:"Tỷ giá trung tâm & biên độ",group:"money",groupLabel:"Tiền tệ & thanh khoản",feed:"Wichart",origin:"Ngân hàng Nhà nước (SBV)",freq:"Hàng ngày",insight:"Tỷ giá phản ánh sức ép ngoại hối. Biến động mạnh có thể ảnh hưởng dư địa chính sách tiền tệ và doanh nghiệp vay ngoại tệ.",impact:["Ngân hàng","Xuất khẩu","Hàng không"],note:"Theo dõi thêm DXY và cán cân thương mại.",driver:"wichart"},
     {id:"nvttm",name:"Nghiệp vụ thị trường mở (OMO)",group:"money",groupLabel:"Tiền tệ & thanh khoản",feed:"Wichart",origin:"Ngân hàng Nhà nước (SBV)",freq:"Theo phiên",insight:"OMO cho thấy NHNN đang bơm hoặc hút thanh khoản ngắn hạn khỏi hệ thống ngân hàng.",impact:["Ngân hàng","Chứng khoán"],note:"Quy ước: số dương = bơm ròng; số âm = hút ròng. OMO khác với lãi suất cho vay qua đêm (O/N).",driver:"wichart"},
@@ -137,6 +137,7 @@
     const payload = {title:data.title || item.name, updated:data.timeUpdate || "Theo nguồn", stacked:!!data.stacked_column, series};
     if(item.group === "macro") applyMacroNormalization(payload,item);
     if(item.group === "money") applyMoneyNormalization(payload,item);
+    if(item.id === "lslnh") applyInterbankLongTenors(payload);
     if(item.domesticFuel) applyDomesticFuelLatest(payload);
     if(item.id === "vang"){
       payload.title = "Vàng miếng SJC";
@@ -330,6 +331,25 @@
     }
   }
 
+
+  function applyInterbankLongTenors(payload){
+    const rows3m = [
+      ["2026-11-25",7.86],["2026-11-26",7.84],["2026-11-27",7.57],
+      ["2026-11-30",8.52],["2026-12-01",8.51],["2026-12-02",7.61],
+      ["2026-12-03",7.80],["2026-12-04",7.93],["2026-12-07",7.40],
+      ["2026-12-08",7.85]
+    ].map(([d,v])=>[new Date(d+"T00:00:00+07:00").getTime(),v]);
+    const rows6m = [
+      ["2026-11-25",8.40],["2026-11-26",8.03],["2026-11-27",8.25],
+      ["2026-11-30",8.83],["2026-12-01",6.60],["2026-12-02",7.15],
+      ["2026-12-03",7.58],["2026-12-04",7.86],["2026-12-07",8.27],
+      ["2026-12-08",8.40]
+    ].map(([d,v])=>[new Date(d+"T00:00:00+07:00").getTime(),v]);
+    payload.series.push(
+      {name:"LS liên ngân hàng kỳ hạn 3 tháng",unit:"%",type:"line",yAxisIndex:0,data:rows3m},
+      {name:"LS liên ngân hàng kỳ hạn 6 tháng",unit:"%",type:"line",yAxisIndex:0,data:rows6m}
+    );
+  }
 
   function applyMoneyNormalization(payload,item){
     const ratioSeries = /tăng trưởng|tỷ lệ|growth|rate/i;
