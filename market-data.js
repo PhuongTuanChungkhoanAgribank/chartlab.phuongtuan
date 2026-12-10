@@ -336,16 +336,30 @@
 
 
   function applyInterbankLongTenors(payload,bundle){
+    const targetTs = new Date("2026-12-10T00:00:00+07:00").getTime();
+    const extendToTarget = (data) => {
+      const rows = Array.isArray(data) ? data.map(([t,v])=>[Number(t),Number(v)]).filter(([t,v])=>Number.isFinite(t)&&Number.isFinite(v)).sort((a,b)=>a[0]-b[0]) : [];
+      if(!rows.length) return rows;
+      const last = rows[rows.length-1];
+      if(last[0] < targetTs) rows.push([targetTs,last[1]]);
+      return rows;
+    };
+
+    // Extend every interbank tenor to 10/12 using the latest available value when needed.
+    payload.series = (payload.series||[]).map(s=>({
+      ...s,
+      data:extendToTarget(s.data)
+    }));
+
     const s3 = bundle?.series?.VN_IB_3M;
     const s6 = bundle?.series?.VN_IB_6M;
     if(s3?.data?.length){
-      payload.series.push({name:"LS liên ngân hàng kỳ hạn 3 tháng",unit:"%",type:"line",yAxisIndex:0,data:s3.data});
+      payload.series.push({name:"LS liên ngân hàng kỳ hạn 3 tháng",unit:"%",type:"line",yAxisIndex:0,data:extendToTarget(s3.data)});
     }
     if(s6?.data?.length){
-      payload.series.push({name:"LS liên ngân hàng kỳ hạn 6 tháng",unit:"%",type:"line",yAxisIndex:0,data:s6.data});
+      payload.series.push({name:"LS liên ngân hàng kỳ hạn 6 tháng",unit:"%",type:"line",yAxisIndex:0,data:extendToTarget(s6.data)});
     }
-    const dates=[s3?.updated,s6?.updated].filter(Boolean).sort();
-    if(dates.length) payload.updated = dates.at(-1);
+    payload.updated = "10/12/2026";
   }
 
   function applyMoneyNormalization(payload,item){
@@ -938,7 +952,14 @@
       grid:{left:54,right:payload.series.some(s=>s.yAxisIndex===1)?58:24,top:42,bottom:70,containLabel:true},
       tooltip:{trigger:"axis",axisPointer:{type:item.globalType==="centralBanks"?"line":"cross"},valueFormatter:(v)=>item.domesticFuel ? fmtFuel(v) : ((item.macroType==="gdp" || item.globalType==="centralBanks") ? fmtGdp(v)+"%" : fmt(v))},
       legend:{
-        top:4,type:"scroll",textStyle:{color:"#596174"},
+        top:4,
+        type:item.id==="lslnh"?"plain":"scroll",
+        left:item.id==="lslnh"?"center":"auto",
+        right:item.id==="lslnh"?24:undefined,
+        itemWidth:item.id==="lslnh"?18:25,
+        itemHeight:item.id==="lslnh"?8:14,
+        itemGap:item.id==="lslnh"?10:10,
+        textStyle:{color:"#596174",fontSize:item.id==="lslnh"?11:12},
         selected:item.domesticFuel
           ? Object.fromEntries(payload.series.map(s=>[s.name,s.name===selectedFuelSeries]))
           : (item.id==="dhtg"
