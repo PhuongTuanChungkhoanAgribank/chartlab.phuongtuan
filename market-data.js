@@ -333,22 +333,17 @@
 
 
   function applyInterbankLongTenors(payload){
-    const rows3m = [
-      ["2026-11-25",7.86],["2026-11-26",7.84],["2026-11-27",7.57],
-      ["2026-11-30",8.52],["2026-12-01",8.51],["2026-12-02",7.61],
-      ["2026-12-03",7.80],["2026-12-04",7.93],["2026-12-07",7.40],
-      ["2026-12-08",7.85]
-    ].map(([d,v])=>[new Date(d+"T00:00:00+07:00").getTime(),v]);
-    const rows6m = [
-      ["2026-11-25",8.40],["2026-11-26",8.03],["2026-11-27",8.25],
-      ["2026-11-30",8.83],["2026-12-01",6.60],["2026-12-02",7.15],
-      ["2026-12-03",7.58],["2026-12-04",7.86],["2026-12-07",8.27],
-      ["2026-12-08",8.40]
-    ].map(([d,v])=>[new Date(d+"T00:00:00+07:00").getTime(),v]);
-    payload.series.push(
-      {name:"LS liên ngân hàng kỳ hạn 3 tháng",unit:"%",type:"line",yAxisIndex:0,data:rows3m},
-      {name:"LS liên ngân hàng kỳ hạn 6 tháng",unit:"%",type:"line",yAxisIndex:0,data:rows6m}
-    );
+    const bundle = window.CHARTLAB_MARKET_GLOBAL || {};
+    const s3 = bundle.series?.VN_IB_3M;
+    const s6 = bundle.series?.VN_IB_6M;
+    if(s3?.data?.length){
+      payload.series.push({name:"LS liên ngân hàng kỳ hạn 3 tháng",unit:"%",type:"line",yAxisIndex:0,data:s3.data});
+    }
+    if(s6?.data?.length){
+      payload.series.push({name:"LS liên ngân hàng kỳ hạn 6 tháng",unit:"%",type:"line",yAxisIndex:0,data:s6.data});
+    }
+    const dates=[s3?.updated,s6?.updated].filter(Boolean).sort();
+    if(dates.length) payload.updated = dates.at(-1);
   }
 
   function applyMoneyNormalization(payload,item){

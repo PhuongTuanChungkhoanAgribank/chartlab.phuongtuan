@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import csv, io, json, os, re, urllib.request, urllib.parse, xml.etree.ElementTree as ET, zipfile
+from html.parser import HTMLParser
 from datetime import datetime, timezone
 
 OUT="_site/data/market-global.json"
@@ -188,6 +189,66 @@ def fetch_pce_stable_mirrors():
       "PCE_MOM":pct(headline,1),
       "CORE_PCE_MOM":pct(core,1)
     }
+
+
+class _TableParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.rows=[]; self.row=None; self.cell=None
+    def handle_starttag(self, tag, attrs):
+        if tag=="tr": self.row=[]
+        elif tag in ("td","th") and self.row is not None: self.cell=[]
+    def handle_data(self, data):
+        if self.cell is not None: self.cell.append(data)
+    def handle_endtag(self, tag):
+        if tag in ("td","th") and self.row is not None and self.cell is not None:
+            self.row.append(" ".join("".join(self.cell).split()))
+            self.cell=None
+        elif tag=="tr" and self.row is not None:
+            if any(x for x in self.row): self.rows.append(self.row)
+            self.row=None
+
+def fetch_interbank_long_tenors():
+    """Fetch daily 3M/6M interbank rates from a public table sourced from SBV."""
+    url="https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-3-thang-34252"
+    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 ChartLab/1.0"})
+    with urllib.request.urlopen(req,timeout=30) as r:
+        html=r.read().decode("utf-8","replace")
+    p=_TableParser(); p.feed(html)
+
+    date_re=re.compile(r"^\d{2}-\d{2}-\d{4}$")
+    header=None; row3=None; row6=None
+    for row in p.rows:
+        date_cells=[c for c in row if date_re.match(c)]
+        if len(date_cells)>=5 and (header is None or len(date_cells)>len([c for c in header if date_re.match(c)])):
+            header=row
+        joined=" | ".join(row).lower()
+        if "3 tháng" in joined or "3 thang" in joined: row3=row
+        if "6 tháng" in joined or "6 thang" in joined: row6=row
+
+    if not header or not row3 or not row6:
+        raise RuntimeError("Could not parse interbank 3M/6M table")
+
+    dates=[c for c in header if date_re.match(c)]
+    def values_from_row(row):
+        vals=[]
+        for c in row:
+            s=c.strip().replace(".","").replace(",",".")
+            if re.match(r"^-?\d+(?:\.\d+)?$",s):
+                try: vals.append(float(s))
+                except Exception: pass
+        return vals
+
+    v3=values_from_row(row3); v6=values_from_row(row6)
+    n=min(len(dates),len(v3),len(v6))
+    if n<5:
+        raise RuntimeError(f"Interbank parsed too few points: dates={len(dates)} 3m={len(v3)} 6m={len(v6)}")
+
+    out3=[]; out6=[]
+    for d,a,b in zip(dates[:n],v3[:n],v6[:n]):
+        dt=datetime.strptime(d,"%d-%m-%Y").strftime("%Y-%m-%d")
+        out3.append([ts(dt),a]); out6.append([ts(dt),b])
+    return sorted(out3),sorted(out6)
 
 payload={"generated_at":NOW.isoformat(),"series":{},"central_banks":{
   "PBOC":{"label":"PBOC","value":1.40,"display":"1,40%","date":"2025-05-08","source":"PBOC · 7-day reverse repo"},
@@ -463,6 +524,18 @@ try:
 except Exception as e:
     payload["crack_error"]=str(e)
 
+# Vietnam interbank 3M/6M – auto-refresh from public SBV-sourced table.
+try:
+    ib3,ib6=fetch_interbank_long_tenors()
+    if ib3: put(payload,"VN_IB_3M","LS liên ngân hàng kỳ hạn 3 tháng","%",ib3)
+    if ib6: put(payload,"VN_IB_6M","LS liên ngân hàng kỳ hạn 6 tháng","%",ib6)
+except Exception as e:
+    payload["interbank_long_error"]=str(e)
+    # Verified fallback, retained only if the live source is temporarily unavailable.
+    fallback_dates=["2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08"]
+    put(payload,"VN_IB_3M","LS liên ngân hàng kỳ hạn 3 tháng","%",[[ts(d),v] for d,v in zip(fallback_dates,[7.86,7.84,7.57,8.52,8.51,7.61,7.80,7.93,7.40,7.85])],"2026-12-08")
+    put(payload,"VN_IB_6M","LS liên ngân hàng kỳ hạn 6 tháng","%",[[ts(d),v] for d,v in zip(fallback_dates,[8.40,8.03,8.25,8.83,6.60,7.15,7.58,7.86,8.27,8.40])],"2026-12-08")
+
 # Domestic commodities from published sources.
 put(payload,"CA_TRA_DONG_THAP","Cá tra thịt trắng 0,7–1,0 kg/con – giá giữa khoảng","đồng/kg",[
  [ts("2026-11-06"),36500],[ts("2026-11-13"),36750],[ts("2026-11-20"),36750]
@@ -489,3 +562,5 @@ if len(payload["series"].get("FED_LOWER",{}).get("data",[])) < 20:
     raise SystemExit("ERROR: FED policy history is still too short")
 if len(payload["series"].get("DXY",{}).get("data",[])) < 200:
     raise SystemExit("ERROR: DXY history is still too short; expected at least 200 daily observations")
+if not payload["series"].get("VN_IB_3M",{}).get("data") or not payload["series"].get("VN_IB_6M",{}).get("data"):
+    raise SystemExit("ERROR: interbank 3M/6M history missing")
