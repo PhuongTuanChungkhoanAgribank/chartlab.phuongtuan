@@ -525,10 +525,12 @@ try:
 except Exception as e:
     payload["wti_error"]=str(e)
 
-# Brent daily from DataHub mirror of EIA public series.
+# Brent crude oil futures – Yahoo Finance front-month history.
 try:
-    brent=fetch_brent_datahub()
-    if brent: put(payload,"BRENT","Dầu Brent","USD/thùng",brent)
+    brent=fetch_yahoo_daily("BZ=F")
+    if len(brent) < 200:
+        raise RuntimeError(f"Brent history too short: {len(brent)}")
+    put(payload,"BRENT","Dầu Brent","USD/thùng",brent)
 except Exception as e:
     payload["brent_error"]=str(e)
 
