@@ -60,11 +60,11 @@ def fetch_csv_url(url):
     with urllib.request.urlopen(req,timeout=30) as r:
         return r.read().decode("utf-8","replace")
 
-def fetch_dxy_yahoo():
-    """Fetch about 2 years of daily DXY closes from Yahoo Finance DX-Y.NYB."""
-    start=int(datetime(2024,1,1,tzinfo=timezone.utc).timestamp())
+def fetch_yahoo_daily(symbol,start_date="2024-01-01"):
+    start=int(datetime.strptime(start_date,"%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
     end=int(NOW.timestamp())+86400
-    url=f"https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1={start}&period2={end}&interval=1d&events=history"
+    sym=urllib.parse.quote(symbol,safe="")
+    url=f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1={start}&period2={end}&interval=1d&events=history"
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 ChartLab/1.0"})
     with urllib.request.urlopen(req,timeout=30) as r:
         obj=json.load(r)
@@ -80,6 +80,10 @@ def fetch_dxy_yahoo():
         except Exception:
             pass
     return sorted(rows)
+
+def fetch_dxy_yahoo():
+    """Fetch about 2 years of daily DXY closes from Yahoo Finance DX-Y.NYB."""
+    return fetch_yahoo_daily("DX-Y.NYB")
 
 def stats_from_daily(rows):
     if not rows: return {}
@@ -511,6 +515,15 @@ except Exception as e:
 put(payload,"GOLD_INTL","Vàng quốc tế","USD/oz",[
  [ts("2026-11-16"),3856.52],[ts("2026-11-17"),3849.21],[ts("2026-11-18"),3725.18],[ts("2026-11-19"),3624.63],[ts("2026-11-20"),3539.00]
 ],"2026-11-20")
+
+# WTI crude oil futures – daily Yahoo Finance front-month history.
+try:
+    wti=fetch_yahoo_daily("CL=F")
+    if len(wti) < 200:
+        raise RuntimeError(f"WTI history too short: {len(wti)}")
+    put(payload,"WTI","Dầu WTI","USD/thùng",wti)
+except Exception as e:
+    payload["wti_error"]=str(e)
 
 # Brent daily from DataHub mirror of EIA public series.
 try:
