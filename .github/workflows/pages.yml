@@ -7,7 +7,7 @@ on:
   schedule:
     # BLS releases are typically at 08:30 ET. 14:05 UTC is after that year-round.
     # Runs on weekdays so CPI/PPI/Employment releases refresh ChartLab automatically.
-    - cron: "5 14 * * 1-5"
+    - cron: "5 14 * * 1-5"\n    - cron: "35 14 * * 1-5"
 
 permissions:
   contents: read

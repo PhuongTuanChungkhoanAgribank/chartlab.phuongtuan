@@ -14,7 +14,7 @@ def put(payload,key,name,unit,data,updated=None):
     payload["series"][key]={"name":name,"unit":unit,"data":sorted(data),"updated":updated or datetime.fromtimestamp(sorted(data)[-1][0]/1000,timezone.utc).strftime("%Y-%m-%d")}
 
 def fetch_bls():
-    ids=["CUSR0000SA0","CUSR0000SA0L1E","WPSFD4","CES0000000001","LNS14000000","CES0500000003"]
+    ids=["CUSR0000SA0","CUUR0000SA0","CUSR0000SA0L1E","CUUR0000SA0L1E","WPSFD4","CES0000000001","LNS14000000","CES0500000003"]
     body=json.dumps({"seriesid":ids,"startyear":"2019","endyear":str(NOW.year)}).encode()
     req=urllib.request.Request("https://api.bls.gov/publicAPI/v2/timeseries/data/",data=body,headers={"Content-Type":"application/json","User-Agent":"ChartLab/1.0"})
     with urllib.request.urlopen(req,timeout=30) as r:
@@ -30,7 +30,7 @@ def fetch_bls():
                 rows.append([ts(d),float(p["value"].replace(",",""))])
             except Exception:
                 pass
-        out[s.get("seriesID")]=sorted(rows)
+        out[s.get("seriesID")]=sorted(rows,key=lambda x:x[0])
     return out
 
 def fetch_treasury():
@@ -405,8 +405,10 @@ put(payload,"BOK_POLICY","BOK – Base Rate","%",[[ts(d),v] for d,v in bok_histo
 try:
     bls=fetch_bls()
     mapping={
-      "CUSR0000SA0":("CPI_US","CPI Mỹ","chỉ số"),
-      "CUSR0000SA0L1E":("CORE_CPI_US","Core CPI Mỹ","chỉ số"),
+      "CUSR0000SA0":("CPI_US","CPI Mỹ SA","chỉ số"),
+      "CUUR0000SA0":("CPI_US_NSA","CPI Mỹ NSA","chỉ số"),
+      "CUSR0000SA0L1E":("CORE_CPI_US","Core CPI Mỹ SA","chỉ số"),
+      "CUUR0000SA0L1E":("CORE_CPI_US_NSA","Core CPI Mỹ NSA","chỉ số"),
       "WPSFD4":("PPI_US","PPI Final Demand Mỹ","chỉ số"),
       "CES0000000001":("PAYEMS","Việc làm phi nông nghiệp","nghìn người"),
       "LNS14000000":("UNRATE","Tỷ lệ thất nghiệp","%"),

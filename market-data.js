@@ -50,7 +50,7 @@
     {id:"central_banks",name:"Lãi suất các NHTW lớn",group:"global",groupLabel:"Quốc tế",feed:"Nguồn NHTW chính thức",origin:"PBOC / ECB / BOJ / BOE / BOK",freq:"Theo quyết định",unit:"%",globalType:"centralBanks",driver:"local",insight:"So sánh lãi suất điều hành hiện tại của các ngân hàng trung ương lớn giúp đọc chênh lệch chính sách tiền tệ toàn cầu, đặc biệt với các nền kinh tế có liên hệ thương mại và dòng vốn lớn với Việt Nam.",impact:["FX","Dòng vốn","Trái phiếu"],note:"PBOC dùng lãi suất reverse repo 7 ngày; ECB dùng Deposit Facility; BOJ dùng policy rate; BOE dùng Bank Rate; BOK dùng Base Rate."},
     {id:"dxy",name:"DXY – Chỉ số sức mạnh USD",group:"global",groupLabel:"Quốc tế",feed:"Investing.com / Trading Economics",origin:"US Dollar Index (DXY)",freq:"Hàng ngày",unit:"điểm",globalType:"dxy",driver:"local",localSeries:["DXY"],insight:"DXY đo sức mạnh của USD so với rổ 6 đồng tiền lớn. Khi DXY tăng mạnh, áp lực lên các đồng tiền châu Á thường lớn hơn và cần được theo dõi cùng USD/VND, chênh lệch lãi suất và dòng vốn.",impact:["USD/VND","Khối ngoại","Lãi suất"],note:"DXY không quyết định tỷ giá USD/VND một mình. Nên đọc cùng chênh lệch lãi suất USD–VND, cán cân thương mại, dòng vốn và điều hành của NHNN."},
 
-    {id:"us_cpi",name:"CPI Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",unit:"%",globalType:"inflation",driver:"local",localSeries:["CPI_US","CORE_CPI_US"],insight:"CPI và Core CPI Mỹ cần đọc theo MoM và YoY thay vì mức chỉ số tuyệt đối.",impact:["FED","USD","Lợi suất"],note:"Nguồn BLS trực tiếp; chart ưu tiên YoY, KPI hiển thị MoM và YoY."},
+    {id:"us_cpi",name:"CPI Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",unit:"%",globalType:"inflationUS",driver:"local",localSeries:["CPI_US","CPI_US_NSA","CORE_CPI_US","CORE_CPI_US_NSA"],insight:"CPI và Core CPI Mỹ cần đọc theo MoM và YoY thay vì mức chỉ số tuyệt đối.",impact:["FED","USD","Lợi suất"],note:"Theo chuẩn BLS: YoY dùng chuỗi NSA; MoM dùng chuỗi SA."},
     {id:"us_pce",name:"PCE & Core PCE Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BEA",origin:"U.S. Bureau of Economic Analysis",freq:"Hàng tháng",unit:"%",globalType:"inflationDirect",driver:"local",localSeries:["PCE_YOY","CORE_PCE_YOY","PCE_MOM","CORE_PCE_MOM"],insight:"PCE là thước đo lạm phát được FED theo dõi sát; Core PCE loại thực phẩm và năng lượng.",impact:["FED","USD","US10Y"],note:"Nguồn BEA; hiển thị trực tiếp số % MoM và YoY công bố."},
     {id:"us_ppi",name:"PPI Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",unit:"%",globalType:"inflation",driver:"local",localSeries:["PPI_US"],insight:"PPI đo biến động giá ở cấp nhà sản xuất và có thể báo hiệu áp lực chi phí trước khi truyền sang CPI.",impact:["FED","Biên lợi nhuận","USD"],note:"PPI Final Demand, seasonally adjusted; chart ưu tiên YoY và KPI có MoM."},
     {id:"us_jobs",name:"Báo cáo việc làm Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",globalType:"jobs",driver:"local",localSeries:["PAYEMS","UNRATE","CES0500000003"],insight:"Báo cáo việc làm tổng hợp số việc làm phi nông nghiệp, thất nghiệp và tăng trưởng tiền lương.",impact:["FED","USD","Trái phiếu"],note:"Nonfarm hiển thị thay đổi theo tháng; thất nghiệp và tiền lương hiển thị theo %."},
@@ -165,9 +165,13 @@
     return localMarketBundlePromise;
   }
   function calcPctSeries(data, lag){
-    return data.map((p,i)=>{
+    const rows=(Array.isArray(data)?data:[])
+      .map(p=>[Number(p[0]),Number(p[1])])
+      .filter(([t,v])=>Number.isFinite(t)&&Number.isFinite(v))
+      .sort((a,b)=>a[0]-b[0]);
+    return rows.map((p,i)=>{
       if(i<lag) return null;
-      const prev=Number(data[i-lag][1]), cur=Number(p[1]);
+      const prev=Number(rows[i-lag][1]), cur=Number(p[1]);
       if(!Number.isFinite(prev)||!Number.isFinite(cur)||prev===0) return null;
       return [p[0],(cur/prev-1)*100];
     }).filter(Boolean);
@@ -201,6 +205,22 @@
     if(item.globalType==="dxy"){
       const s=sourceSeries[0];
       return {title:item.name,updated:s.updated||bundle.dxy_stats?.updated||bundle.generated_at||"Theo nguồn",stacked:false,series:[{name:"DXY",unit:"điểm",type:"line",yAxisIndex:0,data:s.data}],dxyStats:bundle.dxy_stats||null};
+    }
+    if(item.globalType==="inflationUS"){
+      const byId=Object.fromEntries(sourceSeries.map(s=>[s.id,s]));
+      const cpiYoy=calcPctSeries(byId.CPI_US_NSA?.data||[],12);
+      const coreYoy=calcPctSeries(byId.CORE_CPI_US_NSA?.data||[],12);
+      const cpiMom=calcPctSeries(byId.CPI_US?.data||[],1);
+      const coreMom=calcPctSeries(byId.CORE_CPI_US?.data||[],1);
+      const series=[
+        {name:"CPI YoY",unit:"%",type:"line",yAxisIndex:0,data:cpiYoy},
+        {name:"Core CPI YoY",unit:"%",type:"line",yAxisIndex:0,data:coreYoy}
+      ];
+      const metrics=[
+        {name:"CPI Mỹ",yoy:cpiYoy.at(-1)?.[1]??null,mom:cpiMom.at(-1)?.[1]??null},
+        {name:"Core CPI Mỹ",yoy:coreYoy.at(-1)?.[1]??null,mom:coreMom.at(-1)?.[1]??null}
+      ];
+      return {title:item.name,updated:sourceSeries.map(s=>s.updated).filter(Boolean).sort().at(-1)||"Theo nguồn",stacked:false,series,metrics};
     }
     if(item.globalType==="inflationDirect"){
       const byId=Object.fromEntries(sourceSeries.map(s=>[s.id,s]));
