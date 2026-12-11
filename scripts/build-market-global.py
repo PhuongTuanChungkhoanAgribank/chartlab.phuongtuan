@@ -417,19 +417,6 @@ try:
 except Exception as e:
     payload["bls_error"]=str(e)
 
-# Official latest CPI release overlay (BLS, November 2026).
-# Guarantees the latest release is correct even if the public API is briefly stale.
-def _overlay_series_point(key,date,value):
-    s=payload["series"].get(key)
-    if not s: return
-    merged={int(t):float(v) for t,v in s.get("data",[])}
-    merged[ts(date)]=float(value)
-    s["data"]=sorted([[t,v] for t,v in merged.items()],key=lambda x:x[0])
-    s["updated"]=date
-
-_overlay_series_point("CPI_US","2026-11-01",334.145)
-_overlay_series_point("CORE_CPI_US","2026-11-01",342.074)
-
 # U.S. Treasury official daily yield curve.
 try:
     y2,y10=fetch_treasury()
