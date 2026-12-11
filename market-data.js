@@ -165,9 +165,13 @@
     return localMarketBundlePromise;
   }
   function calcPctSeries(data, lag){
-    return data.map((p,i)=>{
+    const rows=(Array.isArray(data)?data:[])
+      .map(p=>[Number(p[0]),Number(p[1])])
+      .filter(([t,v])=>Number.isFinite(t)&&Number.isFinite(v))
+      .sort((a,b)=>a[0]-b[0]);
+    return rows.map((p,i)=>{
       if(i<lag) return null;
-      const prev=Number(data[i-lag][1]), cur=Number(p[1]);
+      const prev=Number(rows[i-lag][1]), cur=Number(p[1]);
       if(!Number.isFinite(prev)||!Number.isFinite(cur)||prev===0) return null;
       return [p[0],(cur/prev-1)*100];
     }).filter(Boolean);
