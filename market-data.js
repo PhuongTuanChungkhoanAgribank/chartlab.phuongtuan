@@ -179,6 +179,35 @@
   function calcDiffSeries(data){
     return data.map((p,i)=>i? [p[0],Number(p[1])-Number(data[i-1][1])] : null).filter(Boolean);
   }
+  async function fetchYahooLiveOil(symbol){
+    const url="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(symbol)+"?range=1d&interval=5m&includePrePost=true";
+    const r=await fetch(url,{cache:"no-store"});
+    if(!r.ok) throw new Error("Yahoo live HTTP "+r.status);
+    const obj=await r.json();
+    const result=obj?.chart?.result?.[0];
+    const stamps=result?.timestamp||[];
+    const closes=result?.indicators?.quote?.[0]?.close||[];
+    for(let i=stamps.length-1;i>=0;i--){
+      const v=Number(closes[i]);
+      if(Number.isFinite(v)) return [Number(stamps[i])*1000,v];
+    }
+    throw new Error("Yahoo live chưa có giá");
+  }
+
+  function mergeLatestPoint(data, point){
+    const rows=(Array.isArray(data)?data:[])
+      .map(p=>[Number(p[0]),Number(p[1])])
+      .filter(([t,v])=>Number.isFinite(t)&&Number.isFinite(v))
+      .sort((a,b)=>a[0]-b[0]);
+    if(!point) return rows;
+    const [t,v]=point;
+    const d=new Date(t);
+    const key=d.toLocaleDateString("en-CA",{timeZone:"Asia/Ho_Chi_Minh"});
+    const filtered=rows.filter(([ts])=>new Date(ts).toLocaleDateString("en-CA",{timeZone:"Asia/Ho_Chi_Minh"})!==key);
+    filtered.push([t,v]);
+    return filtered.sort((a,b)=>a[0]-b[0]);
+  }
+
   async function fetchLocalIndicator(item){
     const bundle=await loadLocalMarketBundle();
     if(item.globalType==="centralBanks"){
@@ -248,6 +277,20 @@
     }
     if(item.globalType==="fedPolicy"){
       return {title:item.name,updated:sourceSeries.map(s=>s.updated).filter(Boolean).sort().at(-1)||"Theo nguồn",stacked:false,series:sourceSeries.map((s,i)=>({name:i===0?"Cận dưới":"Cận trên",unit:"%",type:"line",yAxisIndex:0,data:s.data}))};
+    }
+    if(item.id==="dau_wti" || item.id==="brent"){
+      const symbol=item.id==="dau_wti"?"CL=F":"BZ=F";
+      const s=sourceSeries[0];
+      let data=s.data;
+      let updated=s.updated||bundle.generated_at||"Theo nguồn";
+      try{
+        const point=await fetchYahooLiveOil(symbol);
+        data=mergeLatestPoint(data,point);
+        updated=new Date(point[0]).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"});
+      }catch(err){
+        console.warn("Oil live quote fallback to bundle",err);
+      }
+      return {title:item.name,updated,stacked:false,series:[{name:s.name||item.name,unit:item.unit||s.unit||"",type:"line",yAxisIndex:0,data}]};
     }
     return {title:item.name,updated:sourceSeries[0].updated||"Theo nguồn",stacked:false,series:sourceSeries.map(s=>({name:s.name||item.name,unit:item.unit||s.unit||"",type:"line",yAxisIndex:0,data:s.data}))};
   }
@@ -1066,4 +1109,7 @@
   chart?.on("restore",()=>requestAnimationFrame(updateObservationKpi));
   window.addEventListener("resize",()=>chart?.resize());
   renderTabs(); renderList(); loadIndicator(activeId);
+  setInterval(()=>{
+    if(activeId==="dau_wti" || activeId==="brent") loadIndicator(activeId);
+  },10*60*1000);
 })();
