@@ -52,7 +52,7 @@
 
     {id:"us_cpi",name:"CPI Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",unit:"%",globalType:"inflationUS",driver:"local",localSeries:["CPI_US","CPI_US_NSA","CORE_CPI_US","CORE_CPI_US_NSA"],insight:"CPI và Core CPI Mỹ cần đọc theo MoM và YoY thay vì mức chỉ số tuyệt đối.",impact:["FED","USD","Lợi suất"],note:"Theo chuẩn BLS: YoY dùng chuỗi NSA; MoM dùng chuỗi SA."},
     {id:"us_pce",name:"PCE & Core PCE Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BEA",origin:"U.S. Bureau of Economic Analysis",freq:"Hàng tháng",unit:"%",globalType:"inflationDirect",driver:"local",localSeries:["PCE_YOY","CORE_PCE_YOY","PCE_MOM","CORE_PCE_MOM"],insight:"PCE là thước đo lạm phát được FED theo dõi sát; Core PCE loại thực phẩm và năng lượng.",impact:["FED","USD","US10Y"],note:"Nguồn BEA; hiển thị trực tiếp số % MoM và YoY công bố."},
-    {id:"us_ppi",name:"PPI Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",unit:"%",globalType:"inflation",driver:"local",localSeries:["PPI_US"],insight:"PPI đo biến động giá ở cấp nhà sản xuất và có thể báo hiệu áp lực chi phí trước khi truyền sang CPI.",impact:["FED","Biên lợi nhuận","USD"],note:"PPI Final Demand, seasonally adjusted; chart ưu tiên YoY và KPI có MoM."},
+    {id:"us_ppi",name:"PPI Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",unit:"%",globalType:"inflationPPI",driver:"local",localSeries:["PPI_US","PPI_US_NSA","CORE_PPI_US","CORE_PPI_US_NSA"],insight:"PPI đo biến động giá ở cấp nhà sản xuất và có thể báo hiệu áp lực chi phí trước khi truyền sang CPI.",impact:["FED","Biên lợi nhuận","USD"],note:"Theo chuẩn BLS: YoY dùng chuỗi NSA; MoM dùng chuỗi SA. Core = Final Demand less foods, energy, and trade services."},
     {id:"us_jobs",name:"Báo cáo việc làm Mỹ",group:"global",groupLabel:"Quốc tế",feed:"BLS Public Data API",origin:"U.S. Bureau of Labor Statistics",freq:"Hàng tháng",globalType:"jobs",driver:"local",localSeries:["PAYEMS","UNRATE","CES0500000003"],insight:"Báo cáo việc làm tổng hợp số việc làm phi nông nghiệp, thất nghiệp và tăng trưởng tiền lương.",impact:["FED","USD","Trái phiếu"],note:"Nonfarm hiển thị thay đổi theo tháng; thất nghiệp và tiền lương hiển thị theo %."},
     {id:"DGS2",name:"Lợi suất TPCP Mỹ 2 năm",group:"global",groupLabel:"Quốc tế",feed:"U.S. Treasury",origin:"U.S. Department of the Treasury",freq:"Hàng ngày",unit:"%",driver:"local",localSeries:["DGS2"],insight:"US2Y phản ánh kỳ vọng chính sách FED khá nhạy.",impact:["FED","Tỷ giá","Khối ngoại"],note:"Nguồn Treasury Mỹ trực tiếp."},
     {id:"DGS10",name:"Lợi suất TPCP Mỹ 10 năm",group:"global",groupLabel:"Quốc tế",feed:"U.S. Treasury",origin:"U.S. Department of the Treasury",freq:"Hàng ngày",unit:"%",driver:"local",localSeries:["DGS10"],insight:"US10Y là lãi suất tham chiếu quan trọng của tài sản toàn cầu.",impact:["Định giá","Tỷ giá","Khối ngoại"],note:"Nguồn Treasury Mỹ trực tiếp."}
@@ -248,6 +248,22 @@
       const metrics=[
         {name:"CPI Mỹ",yoy:cpiYoy.at(-1)?.[1]??null,mom:cpiMom.at(-1)?.[1]??null},
         {name:"Core CPI Mỹ",yoy:coreYoy.at(-1)?.[1]??null,mom:coreMom.at(-1)?.[1]??null}
+      ];
+      return {title:item.name,updated:sourceSeries.map(s=>s.updated).filter(Boolean).sort().at(-1)||"Theo nguồn",stacked:false,series,metrics};
+    }
+    if(item.globalType==="inflationPPI"){
+      const byId=Object.fromEntries(sourceSeries.map(s=>[s.id,s]));
+      const ppiYoy=calcPctSeries(byId.PPI_US_NSA?.data||[],12);
+      const coreYoy=calcPctSeries(byId.CORE_PPI_US_NSA?.data||[],12);
+      const ppiMom=calcPctSeries(byId.PPI_US?.data||[],1);
+      const coreMom=calcPctSeries(byId.CORE_PPI_US?.data||[],1);
+      const series=[
+        {name:"PPI YoY",unit:"%",type:"line",yAxisIndex:0,data:ppiYoy},
+        {name:"Core PPI YoY",unit:"%",type:"line",yAxisIndex:0,data:coreYoy}
+      ];
+      const metrics=[
+        {name:"PPI Mỹ",yoy:ppiYoy.at(-1)?.[1]??null,mom:ppiMom.at(-1)?.[1]??null},
+        {name:"Core PPI Mỹ",yoy:coreYoy.at(-1)?.[1]??null,mom:coreMom.at(-1)?.[1]??null}
       ];
       return {title:item.name,updated:sourceSeries.map(s=>s.updated).filter(Boolean).sort().at(-1)||"Theo nguồn",stacked:false,series,metrics};
     }
