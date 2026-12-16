@@ -29,8 +29,8 @@
     {id:"gold_intl",name:"Vàng quốc tế",group:"commodity",groupLabel:"Hàng hóa",feed:"Nguồn quốc tế",origin:"Thị trường vàng quốc tế",freq:"Hàng ngày",unit:"USD/oz",insight:"Vàng quốc tế phản ánh nhu cầu phòng thủ, kỳ vọng lãi suất thực, USD và rủi ro vĩ mô toàn cầu.",impact:["Tài sản phòng thủ","USD","Lợi suất"],note:"Đơn vị USD trên mỗi troy ounce (USD/oz).",driver:"local",localSeries:["GOLD_INTL"]},
     {id:"vang",name:"Vàng trong nước – SJC",group:"commodity",groupLabel:"Hàng hóa",feed:"Wichart",origin:"SJC / thị trường vàng trong nước",freq:"Hàng ngày",unit:"triệu đồng/lượng",insight:"Vàng SJC phản ánh thêm cung cầu nội địa và chênh lệch so với giá vàng quốc tế.",impact:["Tỷ giá","Tài sản phòng thủ"],note:"1 lượng = 10 chỉ = 37,5 gram. Chart hiển thị triệu đồng/lượng.",driver:"wichart",commodity:true},
     {id:"xang_dau",name:"Giá xăng dầu trong nước",group:"commodity",groupLabel:"Hàng hóa",feed:"Wichart + kỳ điều hành mới nhất",origin:"Petrolimex / Bộ Công Thương",freq:"Theo kỳ điều hành",unit:"đồng/lít",insight:"Giá xăng dầu bán lẻ trong nước truyền dẫn biến động năng lượng thế giới vào chi phí vận tải, sản xuất và CPI.",impact:["CPI","Vận tải","Hàng không","Bán lẻ"],note:"Theo dõi E10 RON95-V, E5 RON92 và Diesel.",driver:"wichart",commodity:true,domesticFuel:true},
-    {id:"dau_wti",name:"Dầu WTI",group:"commodity",groupLabel:"Hàng hóa",feed:"Yahoo Finance",origin:"NYMEX WTI Crude Oil Futures",freq:"Cập nhật mỗi 10 phút",unit:"USD/thùng",insight:"WTI là benchmark dầu thô Mỹ, ảnh hưởng kỳ vọng năng lượng và nhóm dầu khí.",impact:["Dầu khí","Hàng không","Vận tải"],note:"Nguồn front-month CL=F; ChartLab tự build lại mỗi 10 phút.",driver:"local",localSeries:["WTI"]},
-    {id:"brent",name:"Dầu Brent",group:"commodity",groupLabel:"Hàng hóa",feed:"Yahoo Finance",origin:"ICE Brent Crude Oil Futures",freq:"Cập nhật mỗi 10 phút",unit:"USD/thùng",insight:"Brent là benchmark dầu thô quốc tế quan trọng đối với định giá dầu và sản phẩm lọc hóa dầu.",impact:["Dầu khí","BSR","Hàng không"],note:"Nguồn front-month BZ=F; ChartLab tự build lại mỗi 10 phút.",driver:"local",localSeries:["BRENT"]},
+    {id:"dau_wti",name:"Dầu WTI",group:"commodity",groupLabel:"Hàng hóa",feed:"TradingView live + Yahoo history",origin:"TVC:USOIL · Derived Data",freq:"Gần thời gian thực",unit:"USD/thùng",insight:"WTI là benchmark dầu thô Mỹ, ảnh hưởng kỳ vọng năng lượng và nhóm dầu khí.",impact:["Dầu khí","Hàng không","Vận tải"],note:"Giá live dùng TVC:USOIL; chuỗi lịch sử dài dùng Yahoo làm fallback/biểu đồ.",driver:"local",localSeries:["WTI"]},
+    {id:"brent",name:"Dầu Brent",group:"commodity",groupLabel:"Hàng hóa",feed:"TradingView live + Yahoo history",origin:"TVC:UKOIL · Derived Data",freq:"Gần thời gian thực",unit:"USD/thùng",insight:"Brent là benchmark dầu thô quốc tế quan trọng đối với định giá dầu và sản phẩm lọc hóa dầu.",impact:["Dầu khí","BSR","Hàng không"],note:"Giá live dùng TVC:UKOIL; chuỗi lịch sử dài dùng Yahoo làm fallback/biểu đồ.",driver:"local",localSeries:["BRENT"]},
     {id:"crack_321",name:"Crack spread 3-2-1",group:"commodity",groupLabel:"Hàng hóa",feed:"Thinking on Energy",origin:"Dữ liệu crack spread 3-2-1",freq:"Hàng ngày",unit:"USD/thùng",insight:"Crack spread 3-2-1 là chỉ báo biên lọc dầu ngắn hạn, hữu ích khi theo dõi triển vọng BSR.",impact:["BSR","Lọc hóa dầu"],note:"Dữ liệu được đóng gói nội bộ khi build; không gọi trực tiếp từ trình duyệt.",driver:"local",localSeries:["CRACK_321"]},
     {id:"hrc_trung_quoc",name:"HRC Trung Quốc",group:"commodity",groupLabel:"Hàng hóa",feed:"Wichart",origin:"Thị trường thép Trung Quốc",freq:"Hàng ngày",insight:"HRC Trung Quốc là benchmark quốc tế quan trọng cho chuỗi thép Việt Nam.",impact:["HPG","HSG","NKG"],note:"Đọc cùng quặng sắt và chi phí đầu vào.",driver:"wichart",commodity:true},
     {id:"quang_sat",name:"Quặng sắt",group:"commodity",groupLabel:"Hàng hóa",feed:"Wichart",origin:"Thị trường nguyên liệu thép",freq:"Hàng ngày",insight:"Quặng sắt là nguyên liệu đầu vào lớn của thép lò cao.",impact:["Thép"],note:"Đọc cùng HRC để đánh giá spread.",driver:"wichart",commodity:true},
@@ -277,20 +277,6 @@
     }
     if(item.globalType==="fedPolicy"){
       return {title:item.name,updated:sourceSeries.map(s=>s.updated).filter(Boolean).sort().at(-1)||"Theo nguồn",stacked:false,series:sourceSeries.map((s,i)=>({name:i===0?"Cận dưới":"Cận trên",unit:"%",type:"line",yAxisIndex:0,data:s.data}))};
-    }
-    if(item.id==="dau_wti" || item.id==="brent"){
-      const symbol=item.id==="dau_wti"?"CL=F":"BZ=F";
-      const s=sourceSeries[0];
-      let data=s.data;
-      let updated=s.updated||bundle.generated_at||"Theo nguồn";
-      try{
-        const point=await fetchYahooLiveOil(symbol);
-        data=mergeLatestPoint(data,point);
-        updated=new Date(point[0]).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"});
-      }catch(err){
-        console.warn("Oil live quote fallback to bundle",err);
-      }
-      return {title:item.name,updated,stacked:false,series:[{name:s.name||item.name,unit:item.unit||s.unit||"",type:"line",yAxisIndex:0,data}]};
     }
     return {title:item.name,updated:sourceSeries[0].updated||"Theo nguồn",stacked:false,series:sourceSeries.map(s=>({name:s.name||item.name,unit:item.unit||s.unit||"",type:"line",yAxisIndex:0,data:s.data}))};
   }
@@ -972,6 +958,32 @@
     return false;
   }
 
+  function renderOilLiveQuote(item){
+    const el=$("oilLiveQuote");
+    if(!el) return;
+    const symbol=item.id==="dau_wti"?"TVC:USOIL":(item.id==="brent"?"TVC:UKOIL":null);
+    if(!symbol){
+      el.hidden=true;
+      el.innerHTML="";
+      return;
+    }
+    el.hidden=false;
+    el.innerHTML='<div class="md-oil-live-label"><strong>Giá live</strong><span>TradingView · '+symbol+'</span></div><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
+    const host=el.querySelector(".tradingview-widget-container");
+    const script=document.createElement("script");
+    script.type="text/javascript";
+    script.src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";
+    script.async=true;
+    script.text=JSON.stringify({
+      symbol,
+      width:"100%",
+      isTransparent:true,
+      colorTheme:"light",
+      locale:"vi_VN"
+    });
+    host.appendChild(script);
+  }
+
   function renderKpis(payload,item){
     if((item.macroType || item.id==="pmi") && renderMacroKpis(payload,item)) return;
     if(renderMoneyKpis(payload,item)) return;
@@ -984,7 +996,7 @@
     const valueFormatter = item.domesticFuel ? fmtFuel : fmt;
     const unit = item.domesticFuel ? (primary?.unit || "đồng/lít") : (primary?.unit || item.unit || "");
     $("marketKpis").innerHTML = [
-      [item.domesticFuel ? selectedFuelSeries + " · Giá mới nhất" : "Giá trị mới nhất", p ? valueFormatter(p[1]) : "—", unit],
+      [item.domesticFuel ? selectedFuelSeries + " · Giá mới nhất" : ((item.id==="dau_wti"||item.id==="brent")?"Giá lịch sử gần nhất":"Giá trị mới nhất"), p ? valueFormatter(p[1]) : "—", unit],
       [item.domesticFuel ? selectedFuelSeries + " · Thay đổi kỳ gần nhất" : "Thay đổi kỳ gần nhất", change === null ? "—" : (change>=0?"+":"")+valueFormatter(change), unit],
       [item.domesticFuel ? selectedFuelSeries + " · % so với kỳ trước" : "% thay đổi so với kỳ trước", changePct === null ? "—" : (changePct>=0?"+":"")+fmt(changePct), changePct===null?"":"%"],
       ["Số kỳ quan sát", getVisibleObservationCount(payload,item), ""]
@@ -1070,7 +1082,7 @@
       if(item.domesticFuel && !payload.series.some(s=>s.name===selectedFuelSeries)){
         selectedFuelSeries = payload.series[0]?.name || "E10 RON95-V";
       }
-      renderMeta(item,payload); renderKpis(payload,item); renderChart(payload,item); requestAnimationFrame(updateObservationKpi);
+      renderMeta(item,payload); renderOilLiveQuote(item); renderKpis(payload,item); renderChart(payload,item); requestAnimationFrame(updateObservationKpi);
     }catch(err){
       console.error(err);
       $("chartCategory").textContent = item.groupLabel;
@@ -1084,7 +1096,7 @@
       $("originSource").textContent = item.origin;
       $("frequency").textContent = item.freq;
       $("updatedAt").textContent = "Chưa cập nhật";
-      $("marketKpis").innerHTML = "";
+      renderOilLiveQuote({id:""});\n      $("marketKpis").innerHTML = "";
       $("chartMessage").hidden = false;
       $("chartMessage").textContent = err?.message === "PENDING_SOURCE" ? "ChartLab đang chuẩn hóa nguồn chuỗi lịch sử cho chỉ tiêu này. Chưa hiển thị cho đến khi nguồn đủ tin cậy; không sử dụng dữ liệu giả." : ("Nguồn " + item.feed + " hiện không phản hồi hoặc dữ liệu đóng gói chưa sẵn sàng. ChartLab không hiển thị dữ liệu giả.");
       chart?.clear();
