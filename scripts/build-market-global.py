@@ -14,7 +14,7 @@ def put(payload,key,name,unit,data,updated=None):
     payload["series"][key]={"name":name,"unit":unit,"data":sorted(data),"updated":updated or datetime.fromtimestamp(sorted(data)[-1][0]/1000,timezone.utc).strftime("%Y-%m-%d")}
 
 def fetch_bls():
-    ids=["CUSR0000SA0","CUUR0000SA0","CUSR0000SA0L1E","CUUR0000SA0L1E","WPSFD4","CES0000000001","LNS14000000","CES0500000003"]
+    ids=["CUSR0000SA0","CUUR0000SA0","CUSR0000SA0L1E","CUUR0000SA0L1E","WPSFD4","WPUFD4","WPSFD49116","WPUFD49116","CES0000000001","LNS14000000","CES0500000003"]
     body=json.dumps({"seriesid":ids,"startyear":"2019","endyear":str(NOW.year)}).encode()
     req=urllib.request.Request("https://api.bls.gov/publicAPI/v2/timeseries/data/",data=body,headers={"Content-Type":"application/json","User-Agent":"ChartLab/1.0"})
     with urllib.request.urlopen(req,timeout=30) as r:
@@ -413,7 +413,10 @@ try:
       "CUUR0000SA0":("CPI_US_NSA","CPI Mỹ NSA","chỉ số"),
       "CUSR0000SA0L1E":("CORE_CPI_US","Core CPI Mỹ SA","chỉ số"),
       "CUUR0000SA0L1E":("CORE_CPI_US_NSA","Core CPI Mỹ NSA","chỉ số"),
-      "WPSFD4":("PPI_US","PPI Final Demand Mỹ","chỉ số"),
+      "WPSFD4":("PPI_US","PPI Final Demand SA","chỉ số"),
+      "WPUFD4":("PPI_US_NSA","PPI Final Demand NSA","chỉ số"),
+      "WPSFD49116":("CORE_PPI_US","Core PPI SA","chỉ số"),
+      "WPUFD49116":("CORE_PPI_US_NSA","Core PPI NSA","chỉ số"),
       "CES0000000001":("PAYEMS","Việc làm phi nông nghiệp","nghìn người"),
       "LNS14000000":("UNRATE","Tỷ lệ thất nghiệp","%"),
       "CES0500000003":("CES0500000003","Thu nhập bình quân theo giờ","USD/giờ")
