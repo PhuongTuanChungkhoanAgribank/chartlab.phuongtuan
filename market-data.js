@@ -1096,7 +1096,8 @@
       $("originSource").textContent = item.origin;
       $("frequency").textContent = item.freq;
       $("updatedAt").textContent = "Chưa cập nhật";
-      renderOilLiveQuote({id:""});\n      $("marketKpis").innerHTML = "";
+      renderOilLiveQuote({id:""});
+      $("marketKpis").innerHTML = "";
       $("chartMessage").hidden = false;
       $("chartMessage").textContent = err?.message === "PENDING_SOURCE" ? "ChartLab đang chuẩn hóa nguồn chuỗi lịch sử cho chỉ tiêu này. Chưa hiển thị cho đến khi nguồn đủ tin cậy; không sử dụng dữ liệu giả." : ("Nguồn " + item.feed + " hiện không phản hồi hoặc dữ liệu đóng gói chưa sẵn sàng. ChartLab không hiển thị dữ liệu giả.");
       chart?.clear();
