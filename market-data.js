@@ -1019,14 +1019,18 @@
     ].map((k,idx) => `<div class="md-kpi"${idx===3?' data-kpi="observations"':''}><span>${k[0]}</span><strong>${k[1]}</strong><em>${k[2]}</em></div>`).join("");
   }
 
+  function cleanDisplayText(value){
+    return String(value ?? "").replace(/\\n/g," ").replace(/\s{2,}/g," ").trim();
+  }
+
   function renderMeta(item,payload){
-    $("chartCategory").textContent = item.groupLabel;
-    $("chartTitle").textContent = payload.title || item.name;
-    $("chartSubtitle").textContent = item.insight.split(".")[0] + ".";
-    $("sourceStatus").textContent = "● " + item.feed + " · miễn phí";
-    $("quickInsight").textContent = item.insight;
-    $("impactTags").innerHTML = item.impact.map(x => `<span class="md-impact-tag">${x}</span>`).join("");
-    $("impactNote").textContent = item.note;
+    $("chartCategory").textContent = cleanDisplayText(item.groupLabel);
+    $("chartTitle").textContent = cleanDisplayText(payload.title || item.name);
+    $("chartSubtitle").textContent = cleanDisplayText(item.insight).split(".")[0] + ".";
+    $("sourceStatus").textContent = "● " + cleanDisplayText(item.feed) + " · miễn phí";
+    $("quickInsight").textContent = cleanDisplayText(item.insight);
+    $("impactTags").innerHTML = item.impact.map(x => `<span class="md-impact-tag">${cleanDisplayText(x)}</span>`).join("");
+    $("impactNote").textContent = cleanDisplayText(item.note);
     $("feedSource").textContent = item.feed;
     $("originSource").textContent = item.origin;
     $("frequency").textContent = item.freq;
