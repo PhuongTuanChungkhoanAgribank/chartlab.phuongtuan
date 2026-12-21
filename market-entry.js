@@ -74,11 +74,12 @@
     ["macro","Vĩ mô","GDP · CPI · PMI · FDI"],
     ["money","Tiền tệ","Tín dụng · M2 · Lãi suất"],
     ["commodity","Hàng hóa","Dầu · Thép · Vàng · Nông sản"],
-    ["global","Quốc tế","Lợi suất · Fed · CPI Mỹ"]
+    ["global","Quốc tế","Lợi suất · Fed · CPI Mỹ"],
+    ["calendar","📅 Lịch kinh tế","Mỹ · Trung Quốc · EU · Nhật"]
   ];
 
   function goRoute(path){ location.hash = "#" + path; }
-  function goMarket(group){ window.location.href = MARKET_PAGE + (group && group!=="all" ? "?group="+encodeURIComponent(group) : ""); }
+  function goMarket(group){ if(group==="calendar"){ window.location.href="./economic-calendar.html"; return; } window.location.href = MARKET_PAGE + (group && group!=="all" ? "?group="+encodeURIComponent(group) : ""); }
 
   function createGroupedNav(){
     const wrap = document.createElement("div");

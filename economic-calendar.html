@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZV4THBYCK3"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-ZV4THBYCK3',{send_page_view:true});
+  </script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <meta name="description" content="Lịch kinh tế ChartLab dành cho nhà đầu tư Việt Nam: Mỹ, Trung Quốc, Eurozone và Nhật Bản."/>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml"/>
+  <title>Lịch kinh tế · chartlab.phuongtuan</title>
+  <link rel="stylesheet" href="./market-data.css?v=20261217-calendar-v1"/>
+  <link rel="stylesheet" href="./economic-calendar.css?v=20261221-calendar-v1"/>
+</head>
+<body>
+<header class="md-topbar">
+  <div class="md-topbar-inner">
+    <a class="md-brand" href="./index.html"><span class="md-brand-mark"><i></i><i></i><i></i></span><span class="md-brand-name"><strong>chartlab</strong><em>.phuongtuan</em></span></a>
+    <a class="md-profile-link" href="https://phuongtuantaichinh.awarechurn1.chatgpt.site/" target="_blank" rel="noopener noreferrer">
+      <span class="md-profile-mark" aria-hidden="true">⌾</span><span class="md-profile-copy"><b>Về Phương Tuấn</b><small>Giới thiệu ↗</small></span>
+    </a>
+    <nav class="md-nav-groups" aria-label="Điều hướng chính">
+      <div class="md-nav-group active">
+        <button class="md-nav-trigger" type="button">Dữ liệu Vĩ mô – Tiền tệ – Hàng hóa <span>▼</span></button>
+        <div class="md-dropdown">
+          <a href="./market-data.html"><b>Tổng quan</b><small>Toàn bộ dữ liệu</small></a>
+          <a href="./market-data.html?group=macro"><b>Vĩ mô</b><small>GDP · CPI · PMI · FDI</small></a>
+          <a href="./market-data.html?group=money"><b>Tiền tệ</b><small>Tín dụng · M2 · Lãi suất</small></a>
+          <a href="./market-data.html?group=commodity"><b>Hàng hóa</b><small>Dầu · Thép · Vàng · Nông sản</small></a>
+          <a href="./market-data.html?group=global"><b>Quốc tế</b><small>DXY · Lợi suất · Fed · CPI Mỹ</small></a>
+          <a class="active-link" href="./economic-calendar.html"><b>📅 Lịch kinh tế</b><small>Mỹ · Trung Quốc · EU · Nhật</small></a>
+        </div>
+      </div>
+      <div class="md-nav-group">
+        <button class="md-nav-trigger" type="button">Phân tích kỹ thuật <span>▼</span></button>
+        <div class="md-dropdown">
+          <a href="./index.html#/level/1"><b>Học</b><small>Học theo Level</small></a>
+          <a href="./index.html#/library"><b>Mẫu hình</b><small>Tra cứu mẫu hình</small></a>
+          <a href="./index.html#/history"><b>Lịch sử</b><small>Xem lại phân tích</small></a>
+          <a href="./index.html#/methodology"><b>Phương pháp</b><small>Nguyên tắc & nguồn</small></a>
+          <div class="md-practice"><a href="./index.html#/analyzer"><b>▣ Phân tích chart</b><small>Thực hành trên chart thực tế</small></a></div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="ec-shell">
+  <section class="ec-hero">
+    <div>
+      <span class="md-kicker">ECONOMIC CALENDAR · GIỜ VIỆT NAM</span>
+      <h1>Lịch kinh tế</h1>
+      <p>Chỉ giữ các sự kiện đáng chú ý từ Mỹ, Trung Quốc, Eurozone/EU và Nhật Bản.</p>
+    </div>
+    <div class="ec-source">Nguồn tuần: Forex Factory / Fair Economy</div>
+  </section>
+
+  <section class="ec-alert-card">
+    <div>
+      <span class="ec-eyebrow">⚡ 24 GIỜ TỚI</span>
+      <h2>Sự kiện đáng chú ý</h2>
+    </div>
+    <div id="nextEvents" class="ec-next-list"></div>
+  </section>
+
+  <section class="ec-controls">
+    <div class="ec-periods" id="periodButtons">
+      <button data-period="today" class="active">Hôm nay</button>
+      <button data-period="tomorrow">Ngày mai</button>
+      <button data-period="week">Tuần này</button>
+      <button data-period="all">Tất cả tuần</button>
+    </div>
+    <div class="ec-filters">
+      <label><input type="checkbox" data-country="USD" checked> 🇺🇸 Mỹ</label>
+      <label><input type="checkbox" data-country="CNY" checked> 🇨🇳 Trung Quốc</label>
+      <label><input type="checkbox" data-country="EUR" checked> 🇪🇺 Eurozone</label>
+      <label><input type="checkbox" data-country="JPY" checked> 🇯🇵 Nhật Bản</label>
+      <label><input id="showLow" type="checkbox"> Hiện tin ít quan trọng</label>
+    </div>
+  </section>
+
+  <section class="ec-table-card">
+    <div class="ec-table-head">
+      <div><b id="calendarTitle">Hôm nay</b><small id="calendarMeta"></small></div>
+      <div class="ec-legend"><span class="high">● Trọng yếu</span><span class="medium">● Đáng chú ý</span></div>
+    </div>
+    <div class="ec-table-wrap">
+      <table>
+        <thead><tr><th>Giờ VN</th><th>Khu vực</th><th>Sự kiện</th><th>Mức độ</th><th>Thực tế</th><th>Dự báo</th><th>Kỳ trước</th><th>Tác động</th><th></th></tr></thead>
+        <tbody id="calendarRows"></tbody>
+      </table>
+    </div>
+    <div id="calendarEmpty" class="ec-empty" hidden>Không có sự kiện phù hợp với bộ lọc.</div>
+  </section>
+
+  <section class="ec-note">
+    <b>Nguyên tắc:</b> Giờ được quy đổi sang Asia/Ho_Chi_Minh. Mặc định ẩn tin mức thấp. “Tác động” là mapping định tính của ChartLab, không phải khuyến nghị giao dịch.
+  </section>
+</main>
+
+<footer class="md-footer"><span>ChartLab · dữ liệu phục vụ mục đích học tập và tham khảo.</span><span>Ưu tiên nguồn miễn phí và nguồn chính thức.</span></footer>
+
+<script>
+document.querySelectorAll(".md-nav-trigger").forEach(btn=>btn.addEventListener("click",(e)=>{
+  e.stopPropagation(); const group=btn.closest(".md-nav-group");
+  document.querySelectorAll(".md-nav-group.open").forEach(x=>{if(x!==group)x.classList.remove("open")});
+  group.classList.toggle("open");
+}));
+document.addEventListener("click",()=>document.querySelectorAll(".md-nav-group.open").forEach(x=>x.classList.remove("open")));
+</script>
+<script src="./data/economic-calendar-data.js?v=20261221-calendar-v1"></script>
+<script src="./economic-calendar.js?v=20261221-calendar-v1"></script>
+</body>
+</html>
