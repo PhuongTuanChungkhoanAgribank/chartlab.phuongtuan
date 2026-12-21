@@ -59,7 +59,7 @@
   ];
 
   const groups = [
-    ["all","Tất cả"],["macro","Vĩ mô"],["money","Tiền tệ"],["commodity","Hàng hóa"],["global","Quốc tế"]
+    ["all","Tất cả"],["macro","Vĩ mô"],["money","Tiền tệ"],["commodity","Hàng hóa"],["global","Quốc tế"],["calendar","📅 Lịch kinh tế"]
   ];
 
   const initialGroup = new URLSearchParams(location.search).get("group");
@@ -104,6 +104,10 @@
   function renderTabs(){
     $("marketTabs").innerHTML = groups.map(([id,label]) => `<button class="md-tab ${activeGroup===id?"active":""}" data-group="${id}">${label}</button>`).join("");
     document.querySelectorAll(".md-tab").forEach(btn => btn.onclick = () => {
+      if(btn.dataset.group==="calendar"){
+        location.href="./economic-calendar.html";
+        return;
+      }
       activeGroup = btn.dataset.group;
       renderTabs(); renderList();
     });
