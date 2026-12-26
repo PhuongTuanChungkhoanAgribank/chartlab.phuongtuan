@@ -15,7 +15,7 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml"/>
   <title>Lịch kinh tế · chartlab.phuongtuan</title>
   <link rel="stylesheet" href="./market-data.css?v=20261217-calendar-v1"/>
-  <link rel="stylesheet" href="./economic-calendar.css?v=20261221-calendar-v1"/>
+  <link rel="stylesheet" href="./economic-calendar.css?v=20261226-calendar-v2"/>
 </head>
 <body>
 <header class="md-topbar">
@@ -57,7 +57,7 @@
       <h1>Lịch kinh tế</h1>
       <p>Chỉ giữ các sự kiện đáng chú ý từ Mỹ, Trung Quốc, Eurozone/EU và Nhật Bản.</p>
     </div>
-    <div class="ec-source">Nguồn tuần: Forex Factory / Fair Economy</div>
+    <div class="ec-source">Nguồn: Forex Factory / Fair Economy · BEA · BLS · ECB</div>
   </section>
 
   <section class="ec-alert-card">
@@ -72,8 +72,21 @@
     <div class="ec-periods" id="periodButtons">
       <button data-period="today" class="active">Hôm nay</button>
       <button data-period="tomorrow">Ngày mai</button>
+      <button data-period="next7">7 ngày tới</button>
       <button data-period="week">Tuần này</button>
-      <button data-period="all">Tất cả tuần</button>
+      <button data-period="lastweek">Tuần trước</button>
+      <button data-period="month">Tháng này</button>
+      <button data-period="lastmonth">Tháng trước</button>
+      <button data-period="all">Toàn bộ lịch sử</button>
+      <button data-period="custom">Tùy chọn ngày</button>
+    </div>
+    <div class="ec-query">
+      <label class="ec-field">Tìm sự kiện<input id="eventSearch" type="search" placeholder="Nhập PCE, CPI, Fed..." autocomplete="off"></label>
+      <label class="ec-field">Trạng thái<select id="eventStatus"><option value="all">Tất cả</option><option value="published">Đã có số liệu</option><option value="upcoming">Chưa đến giờ</option><option value="missing">Đã qua · chưa có số liệu</option></select></label>
+      <div id="customRange" class="ec-range" hidden>
+        <label class="ec-field">Từ ngày<input id="rangeStart" type="date"></label>
+        <label class="ec-field">Đến ngày<input id="rangeEnd" type="date"></label>
+      </div>
     </div>
     <div class="ec-filters">
       <label><input type="checkbox" data-country="USD" checked> 🇺🇸 Mỹ</label>
@@ -91,15 +104,15 @@
     </div>
     <div class="ec-table-wrap">
       <table>
-        <thead><tr><th>Giờ VN</th><th>Khu vực</th><th>Sự kiện</th><th>Mức độ</th><th>Thực tế</th><th>Dự báo</th><th>Kỳ trước</th><th>Tác động</th><th></th></tr></thead>
+        <thead><tr><th>Giờ VN</th><th>Khu vực</th><th>Sự kiện</th><th>Mức độ</th><th>Thực tế</th><th>Dự báo</th><th>Kỳ trước</th><th>Trạng thái</th><th>Tác động</th><th></th></tr></thead>
         <tbody id="calendarRows"></tbody>
       </table>
     </div>
-    <div id="calendarEmpty" class="ec-empty" hidden>Không có sự kiện phù hợp với bộ lọc.</div>
+    <div id="calendarEmpty" class="ec-empty" hidden>Không có sự kiện trong dữ liệu đã lưu phù hợp với bộ lọc.</div>
   </section>
 
   <section class="ec-note">
-    <b>Nguyên tắc:</b> Giờ được quy đổi sang Asia/Ho_Chi_Minh. Mặc định ẩn tin mức thấp. “Tác động” là mapping định tính của ChartLab, không phải khuyến nghị giao dịch.
+    <b>Nguyên tắc:</b> Giờ được quy đổi sang Asia/Ho_Chi_Minh. Mặc định ẩn tin mức thấp. “Tác động” là mapping định tính của ChartLab, không phải khuyến nghị giao dịch. Dữ liệu lịch được tích lũy từ các lần cập nhật; lịch sử trước thời điểm lưu có thể chưa đầy đủ. Dấu — nghĩa là nguồn chưa cung cấp số liệu; phát biểu hoặc ngày nghỉ có thể không có số liệu định lượng. Bấm vào số thực tế có nguồn để kiểm chứng.
   </section>
 </main>
 
@@ -113,7 +126,8 @@ document.querySelectorAll(".md-nav-trigger").forEach(btn=>btn.addEventListener("
 }));
 document.addEventListener("click",()=>document.querySelectorAll(".md-nav-group.open").forEach(x=>x.classList.remove("open")));
 </script>
-<script src="./data/economic-calendar-data.js?v=20261221-calendar-v1"></script>
-<script src="./economic-calendar.js?v=20261221-calendar-v1"></script>
+<script src="./data/economic-calendar-data.js?v=20261226-calendar-v2"></script>
+<script src="./economic-calendar.js?v=20261226-calendar-v2"></script>
 </body>
 </html>
+

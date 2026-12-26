@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Core PCE Price Index m/m",
+    "country": "USD",
+    "date": "2026-11-25T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "0.3%",
+    "previous": "0.3%",
+    "actual": "0.3%",
+    "actual_source": "Forex Factory",
+    "actual_url": "https://www.forexfactory.com/calendar/85-us-core-pce-price-index-mm",
+    "reference_period": "2026-10"
+  },
+  {
+    "title": "Core PCE Price Index m/m",
+    "country": "USD",
+    "date": "2026-12-23T08:30:00-05:00",
+    "impact": "High",
+    "forecast": "0.2%",
+    "previous": "0.3%",
+    "actual": "0.2%",
+    "actual_source": "BEA",
+    "actual_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "PCE Price Index m/m",
+    "country": "USD",
+    "date": "2026-12-23T08:30:00-05:00",
+    "impact": "High",
+    "previous": "0.3%",
+    "actual": "0.1%",
+    "actual_source": "BEA",
+    "actual_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "PCE Price Index y/y",
+    "country": "USD",
+    "date": "2026-12-23T08:30:00-05:00",
+    "impact": "High",
+    "actual": "3.8%",
+    "actual_source": "BEA",
+    "actual_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "Core PCE Price Index y/y",
+    "country": "USD",
+    "date": "2026-12-23T08:30:00-05:00",
+    "impact": "High",
+    "actual": "3.4%",
+    "actual_source": "BEA",
+    "actual_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "PPI m/m",
+    "country": "USD",
+    "date": "2026-12-15T08:30:00-05:00",
+    "impact": "High",
+    "actual": "-0.1%",
+    "actual_source": "BLS",
+    "actual_url": "https://www.bls.gov/news.release/archives/ppi_12152026.pdf",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "ECB Deposit Facility Rate",
+    "country": "EUR",
+    "date": "2026-12-17T14:15:00+01:00",
+    "impact": "High",
+    "actual": "2.75%",
+    "previous": "2.50%",
+    "actual_source": "ECB",
+    "actual_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+  }
+]

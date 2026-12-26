@@ -15,13 +15,13 @@ on:
     - cron: "35 14 * * 1-5"
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -32,6 +32,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - name: Checkout calendar history
+        uses: actions/checkout@v6
+        with:
+          ref: calendar-history
+          path: .calendar-history
+
+      - name: Update and persist calendar archive
+        run: |
+          python3 scripts/build-economic-calendar.py
+          cd .calendar-history
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add economic-calendar-archive.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update economic calendar history"
+            git push origin HEAD:calendar-history
+          fi
 
       - name: Build static Pages artifact
         run: bash scripts/build-pages.sh
@@ -47,3 +65,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
