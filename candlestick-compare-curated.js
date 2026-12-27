@@ -31,7 +31,7 @@
       key:'Piercing là bullish reversal sau downtrend; Dark Cloud Cover là bearish reversal sau uptrend. Cả hai đều đọc độ xuyên sâu vào real body nến đầu.',
       rows:[
         ['Nến đầu','Nến giảm dài','Nến tăng dài'],
-        ['Nến hai','Nến tăng mở dưới Low rồi hồi sâu','Nến giảm mở trên giá cao nhất của nến đầu rồi giảm sâu'],
+        ['Nến hai','Nến tăng mở dưới giá thấp nhất của nến đầu rồi hồi sâu','Nến giảm mở trên giá cao nhất của nến đầu rồi giảm sâu'],
         ['Mốc quan trọng','Giá đóng cửa nến hai nằm trên điểm giữa nhưng dưới giá mở cửa của nến đầu','Giá đóng cửa nến hai nằm dưới điểm giữa nhưng trên giá mở cửa của nến đầu'],
         ['Context','Downtrend','Uptrend'],
         ['Xác nhận','Tăng tiếp / phá kháng cự','Giảm tiếp / phá hỗ trợ']
@@ -39,7 +39,7 @@
     },
     {
       names:['Morning Star','Evening Star'],
-      title:'Cùng cấu trúc 3 nến — đảo ngược hoàn toàn theo hướng trend.',
+      title:'Cùng cấu trúc ba nến, nhưng trái ngược về bối cảnh và hướng đảo chiều.',
       key:'Morning Star hình thành sau downtrend và nghiêng bullish; Evening Star hình thành sau uptrend và nghiêng bearish.',
       rows:[
         ['Nến 1','Giảm dài','Tăng dài'],
