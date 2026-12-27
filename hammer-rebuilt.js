@@ -1,7 +1,7 @@
 /* ChartLab — Hammer rebuilt from scratch */
 (function(){
   function candleSvg(){
-    return '<svg viewBox="0 0 260 320" role="img" aria-label="Minh họa nến Hammer — Cây Búa">'+
+    return '<svg viewBox="0 0 260 320" role="img" aria-label="Minh họa nến Hammer — Cây búa">'+
       '<line x1="130" y1="62" x2="130" y2="276" stroke="#7c3aed" stroke-width="7" stroke-linecap="round"/>'+
       '<rect x="94" y="72" width="72" height="46" rx="7" fill="#7c3aed"/>'+
       '<line x1="38" y1="286" x2="222" y2="286" stroke="#cbd5e1" stroke-width="2"/>'+
@@ -10,7 +10,7 @@
 
   function content(){
     return `
-      <main id="main-content" class="hammer-rebuilt">
+      <div class="hammer-rebuilt">
         <div class="lesson-topnav layered-lesson-nav">
           <div class="lesson-nav-actions">
             <button class="lesson-back-home tech-home-button" data-nav="/">← Phân tích kỹ thuật</button>
@@ -23,7 +23,7 @@
             <span>›</span>
             <span>Nến đơn</span>
             <span>›</span>
-            <b>Hammer — Cây Búa</b>
+            <b>Hammer — Cây búa</b>
           </div>
         </div>
 
@@ -32,7 +32,7 @@
             <div class="lesson-version">BÀI HỌC MẪU · KIẾN THỨC NỀN TẢNG</div>
             <div class="detail-badges"><span class="difficulty core">Nền tảng</span><span>Nến đơn</span><span>Có thể báo hiệu đảo chiều tăng</span></div>
             <h1>Hammer</h1>
-            <h2>Cây Búa</h2>
+            <h2>Cây búa</h2>
             <p class="hammer-v3-lead"><b>Nhận diện trong 10 giây:</b> thân nến nhỏ nằm gần phía trên toàn bộ biên độ; bóng dưới dài, thường được mô tả khoảng ít nhất <b>2 lần</b> chiều cao thân nến; bóng trên rất ngắn hoặc gần như không có. Hammer chỉ có ý nghĩa như một dấu hiệu đảo chiều tăng khi xuất hiện sau một nhịp giảm rõ.</p>
             <div class="hammer-v3-summary">
               <span><b>Loại mẫu</b>Nến đơn</span>
@@ -100,7 +100,7 @@
 
             <article class="lesson-block hammer-v3-practice">
               <span class="lesson-index">05</span>
-              <div><span class="kicker">NHÌN TRÊN BIỂU ĐỒ THẬT</span><h2>Ba tình huống phải phân biệt được.</h2>
+              <div><span class="kicker">TÌNH HUỐNG MINH HỌA</span><h2>Ba tình huống phải phân biệt được.</h2>
                 <div class="hammer-v3-practice-grid">
                   <div class="good"><span>Ví dụ A · Đúng bối cảnh</span><b>Giá giảm nhiều phiên → xuất hiện bóng dưới dài → đóng cửa trở lại gần phần trên biên độ.</b><p>Có thể ghi nhận Hammer, nhưng vẫn cần theo dõi nến sau.</p></div>
                   <div class="wait"><span>Ví dụ B · Chưa xác nhận</span><b>Hammer xuất hiện sau nhịp giảm nhưng nến kế tiếp nhỏ, đi ngang và không vượt đỉnh Hammer.</b><p>Mẫu hình tồn tại, nhưng luận điểm đảo chiều chưa được củng cố.</p></div>
@@ -123,23 +123,15 @@
           </div>
 
           <aside class="hammer-v2-aside">
-            <div class="aside-warning"><span>DỄ NHẦM</span><h3>Hanging Man — Người Treo Cổ</h3><p>Hình dạng gần như giống Hammer. Điểm khác nằm ở vị trí trên biểu đồ: Hammer xuất hiện sau nhịp giảm, còn Hanging Man xuất hiện sau nhịp tăng.</p><button class="secondary" data-nav="/compare/hammer/hangingman">So sánh Hammer và Hanging Man</button></div>
+            <div class="aside-warning"><span>DỄ NHẦM</span><h3>Hanging Man — Người treo cổ</h3><p>Hình dạng gần như giống Hammer. Điểm khác nằm ở vị trí trên biểu đồ: Hammer xuất hiện sau nhịp giảm, còn Hanging Man xuất hiện sau nhịp tăng.</p><button class="secondary" data-nav="/compare/hammer/hangingman">So sánh Hammer và Hanging Man</button></div>
           </aside>
         </section>
-      </main>`;
+      </div>`;
   }
 
-  function renderHammer(){
-    if(location.hash !== '#/pattern/hammer') return false;
-    const app=document.getElementById('app');
-    if(!app) return false;
-    app.innerHTML=(typeof pageWrap==='function') ? pageWrap(content()) : content();
-    window.scrollTo({top:0,behavior:'auto'});
-    return true;
-  }
-
-  window.addEventListener('hashchange',()=>setTimeout(renderHammer,0));
-  document.addEventListener('DOMContentLoaded',()=>setTimeout(renderHammer,0));
-  setTimeout(renderHammer,0);
-  window.CHARTLAB_HAMMER_REBUILT={version:'1.0.0',render:renderHammer};
+  const previousPatternDetailPage=patternDetailPage;
+  patternDetailPage=function improvedHammerPage(id){
+    return id==='hammer'?pageWrap(content()):previousPatternDetailPage(id);
+  };
+  window.CHARTLAB_HAMMER_REBUILT={version:'2.0.0'};
 })();

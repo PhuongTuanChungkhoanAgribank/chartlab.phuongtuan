@@ -160,167 +160,17 @@
     }
   }
 
-  const commonLessonReplacements = [
-    [/MẪU HÌNHS/gi,'MẪU HÌNH'],
-    [/\bMọi cấp\b/g,'tất cả'],
-    [/\bCốt lõi\b/g,'nền tảng'],
-    [/\bTrung cấp\b/g,'ứng dụng'],
-    [/\bNâng cao\b/g,'chuyên sâu'],
-    [/\bcực trị\b/gi,'biên'],
-    [/\bprior trend\b/gi,'xu hướng trước đó'],
-    [/\buptrend\b/gi,'xu hướng tăng'],
-    [/\bdowntrend\b/gi,'xu hướng giảm'],
-    [/\bfollow-through\b/gi,'diễn biến xác nhận'],
-    [/\breversal\b/gi,'đảo chiều'],
-    [/\bcontinuation\b/gi,'tiếp diễn'],
-    [/\bbreakout\b/gi,'phá vỡ'],
-    [/\bcontext\b/gi,'bối cảnh'],
-    [/\bconfirmation\b/gi,'xác nhận'],
-    [/\bmomentum\b/gi,'động lượng'],
-    [/\bshadow\b/gi,'bóng nến'],
-    [/\brange\b/gi,'biên độ'],
-    [/\bCANDLES\b/gi,'NẾN'],
-    [/\bBULLISH\b/gi,'TĂNG GIÁ'],
-    [/\bBEARISH\b/gi,'GIẢM GIÁ'],
-    [/\bNEUTRAL\b/gi,'TRUNG TÍNH'],
-    [/\bDouble Candle\b/gi,'nến đôi'],
-    [/\bTriple Candle\b/gi,'ba nến'],
-    [/\bMulti Candle\b/gi,'tổ hợp nhiều nến'],
-    [/\bLEVEL\s+(0?\d+)\b/gi,'CẤP ĐỘ $1'],
-    [/\bconsolidation\b/gi,'vùng tích lũy / đi ngang'],
-    [/\bdependent\b/gi,'phụ thuộc'],
-    [/\bcandidate\b/gi,'mẫu nghi vấn'],
-    [/\bscreenshot\b/gi,'ảnh biểu đồ'],
-    [/\bconfidence\b/gi,'độ tin cậy'],
-    [/\bprior advance\b/gi,'nhịp tăng trước đó'],
-    [/\bprior decline\b/gi,'nhịp giảm trước đó'],
-    [/\bsideways?\b/gi,'đi ngang'],
-    [/\btrading range\b/gi,'vùng đi ngang'],
-    [/\brejection\b/gi,'sự từ chối giá'],
-    [/\bbias\b/gi,'thiên hướng'],
-    [/\bswing structure\b/gi,'cấu trúc dao động'],
-    [/\bhigher high\b/gi,'đỉnh sau cao hơn'],
-    [/\bhigher low\b/gi,'đáy sau cao hơn'],
-    [/\blower high\b/gi,'đỉnh sau thấp hơn'],
-    [/\blower low\b/gi,'đáy sau thấp hơn'],
-    [/\bdirectional\b/gi,'có hướng rõ ràng'],
-    [/\bendpoint\b/gi,'điểm biên'],
-    [/\bmove\b/gi,'nhịp giá'],
-    [/\bthesis\b/gi,'luận điểm'],
-    [/\bcrop(?:ped)?\b/gi,'cắt ảnh'],
-    [/\bAt\s+(?=xu hướng|vùng)/g,'tại '],
-    [/\bAI\b/g,'bộ phân tích'],
-
-    /* Level 06–09: terminology shared across Price Action / Patterns / Volume / Wyckoff */
-    [/\bPrice Action\b/gi,'hành động giá'],
-    [/\bMarket Structure\b/gi,'cấu trúc thị trường'],
-    [/\bTrend Structure\b/gi,'cấu trúc xu hướng'],
-    [/\bSupport\s*&\s*Resistance\b/gi,'hỗ trợ & kháng cự'],
-    [/\bSupport\/Resistance\b/gi,'hỗ trợ/kháng cự'],
-    [/\bFalse Breakout\b/gi,'phá vỡ giả'],
-    [/\bPullback\b/gi,'nhịp hồi'],
-    [/\bRetest\b/gi,'kiểm định lại'],
-    [/\bImpulse\b/gi,'nhịp đẩy'],
-    [/\bTrendline\b/gi,'đường xu hướng'],
-    [/\bPrice Channel\b/gi,'kênh giá'],
-    [/\bChannels\b/gi,'kênh giá'],
-    [/\bCompression\b/gi,'co hẹp'],
-    [/\bExpansion\b/gi,'mở rộng'],
-    [/\bConfluence\b/gi,'hội tụ tín hiệu'],
-    [/\bLiquidity Sweep\b/gi,'quét thanh khoản'],
-    [/\bSwing High\b/gi,'đỉnh dao động'],
-    [/\bSwing Low\b/gi,'đáy dao động'],
-
-    [/\bChart Patterns\b/gi,'mẫu hình giá'],
-    [/\bChart Pattern\b/gi,'mẫu hình giá'],
-    [/\bContinuation Patterns\b/gi,'mẫu hình tiếp diễn'],
-    [/\bReversal Patterns\b/gi,'mẫu hình đảo chiều'],
-
-    [/\bVolume Analysis\b/gi,'phân tích khối lượng'],
-    [/\bVolume Principles\b/gi,'nguyên tắc khối lượng'],
-    [/\bPrice\s*\+\s*Volume\b/gi,'giá + khối lượng'],
-    [/\bVolume Climax\b/gi,'cao trào khối lượng'],
-    [/\bVolume Dry[- ]?up\b/gi,'cạn kiệt khối lượng'],
-    [/\bBreakout Volume\b/gi,'khối lượng khi phá vỡ'],
-
-    [/\bWyckoff Method\b/gi,'phương pháp Wyckoff'],
-    [/\bWyckoff Price Cycle\b/gi,'chu kỳ giá Wyckoff'],
-    [/\b3 Laws\b/gi,'3 quy luật'],
-    [/\bLaw of Supply\s*&\s*Demand\b/gi,'quy luật cung và cầu'],
-    [/\bLaw of Cause\s*&\s*Effect\b/gi,'quy luật nguyên nhân và kết quả'],
-    [/\bLaw of Effort\s*vs\s*Result\b/gi,'quy luật nỗ lực và kết quả'],
-    [/\bSupply\s*&\s*Demand\b/gi,'cung và cầu'],
-    [/\bCause\s*&\s*Effect\b/gi,'nguyên nhân và kết quả'],
-    [/\bEffort\s*vs\s*Result\b/gi,'nỗ lực và kết quả'],
-    [/\bSupply\b/gi,'cung'],
-    [/\bDemand\b/gi,'cầu'],
-    [/\bSchematics\b/gi,'sơ đồ'],
-    [/\bSchematic\b/gi,'sơ đồ'],
-    [/\bre-accumulation\b/gi,'tái tích lũy'],
-    [/\bre-distribution\b/gi,'tái phân phối'],
-    [/\bAccumulation\b/gi,'tích lũy'],
-    [/\bDistribution\b/gi,'phân phối'],
-    [/\bPhase\s*A[–-]E\b/gi,'giai đoạn A–E'],
-    [/\bPhase\s+([A-E])\b/gi,'giai đoạn $1'],
-    [/\bEvents\b/gi,'sự kiện'],
-    [/\bStopping\b/gi,'dừng xu hướng'],
-    [/\bBuilding Cause\b/gi,'xây nền'],
-    [/\bTesting\b/gi,'kiểm định'],
-    [/\bDominance\b/gi,'chiếm ưu thế'],
-    [/\bLaws\b/gi,'các quy luật'],
-    [/\bVerified\b/gi,'đã xác minh'],
-    [/\bTRADING BIÊN ĐỘ\b/gi,'GIAO DỊCH TRONG BIÊN ĐỘ'],
-    [/\bPrice\b/gi,'giá'],
-    [/\bVolume\b/gi,'khối lượng'],
-    [/\bTrend\b/gi,'xu hướng'],
-    [/\bTrading\b/gi,'giao dịch'],
-    [/\bCore\b/gi,'nền tảng'],
-    [/\bIntermediate\b/gi,'ứng dụng'],
-    [/\bAdvanced\b/gi,'chuyên sâu'],
-    [/\bMarkup\b/gi,'giai đoạn tăng giá'],
-    [/\bMarkdown\b/gi,'giai đoạn giảm giá']
-  ];
-
-  function capitalizeSentenceStarts(value=''){
-    let s=String(value||'');
-    // Start of text node.
-    s=s.replace(/^(\s*)(\p{Ll})/u,(m,a,b)=>a+b.toUpperCase());
-    // Start of a new sentence after punctuation.
-    s=s.replace(/([.!?]\s+)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
-    // Labels after numbered steps such as "3 · giá..." or "02. giá...".
-    s=s.replace(/(\b\d{1,2}\s*[·.)-]\s+)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
-    // Bulleted labels.
-    s=s.replace(/([•·]\s+)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
-    return s;
-  }
-
   function normalizeLessonUi(){
     const root=document.getElementById('app');
     if(!root) return;
     const route=location.hash.replace(/^#/,'');
     if(route==='/' || route==='' || /^\/analyzer(?:\/|$)/.test(route)) return;
 
-    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-    const nodes=[];
-    while(walker.nextNode()) nodes.push(walker.currentNode);
-    for(const node of nodes){
-      let s=node.nodeValue||'';
-      const original=s;
-      for(const [re,to] of commonLessonReplacements) s=s.replace(re,to);
-      s=s.replace(/\bTA-Lib[^.。!?]*(?:[.。!?]|$)/gi,' ');
-      s=s.replace(/\s{2,}/g,' ');
-      s=capitalizeSentenceStarts(s);
-      if(s!==original) node.nodeValue=s;
-    }
-
-    const uncertainNames=new Set([
-      'Concealing Baby Swallow','Mat Hold','Three-Line Strike','Breakaway','Belt-hold',
-      'Rising/Falling Three Methods','Modified Hikkake Pattern','Advance Block',
-      'Three Inside Up/Down','Three Outside Up/Down'
-    ]);
     const routeLevelMatch=route.match(/^\/level\/(\d+)/);
     const levelText=(root.innerText||'').match(/Cấp độ\s*0?(\d+)/i);
-    const levelNum=Number(routeLevelMatch?.[1]||levelText?.[1]||0);
+    const patternId=route.match(/^\/pattern\/([^/]+)/)?.[1];
+    const dataLevel=(window.CHARTLAB_VI_FIRST?.catalogs||[]).find(p=>p.id===patternId)?.level?.match(/Level 0?(\d+)/)?.[1];
+    const levelNum=Number(routeLevelMatch?.[1]||dataLevel||levelText?.[1]||0);
     if(levelNum && !root.querySelector('.lesson-topnav')){
       const host=root.querySelector('.page-wrap')||root.querySelector('#main-content')||root.firstElementChild;
       if(host){
@@ -334,27 +184,13 @@
       }
     }
 
-    root.querySelectorAll('.pattern-card').forEach(card=>{
-      const name=(card.querySelector('h3')?.textContent||'').trim();
-      const sub=card.querySelector('h4');
-      if(!sub) return;
-      const vi=(sub.textContent||'').trim();
-      if(uncertainNames.has(name)){ sub.textContent=''; sub.style.display='none'; return; }
-      if(vi){
-        const parts=vi.split(/\s*[—–-]\s*/).map(x=>x.trim()).filter(Boolean);
-        if(parts.length>1 && parts[0].toLowerCase()===name.toLowerCase()){
-          sub.textContent=parts.slice(1).join(' — ');
-        }
-      }
-    });
-
-    root.querySelectorAll('.quick-facts .qf-row b,.aside-warning h3,.compare-v2-head h3').forEach(el=>{
-      const t=(el.textContent||'').trim();
-      const parts=t.split(/\s*[—–-]\s*/).map(x=>x.trim()).filter(Boolean);
-      if(parts.length>=3 && parts[0].toLowerCase()===parts[1].toLowerCase()){
-        el.textContent=[parts[0],...parts.slice(2)].join(' — ');
-      }
-    });
+    const runtimeNav=root.querySelector('.runtime-level-nav');
+    if(runtimeNav){
+      const host=runtimeNav.parentElement;
+      const duplicate=host?.querySelector(':scope > .breadcrumb:not(.technical-breadcrumb)');
+      if(duplicate)duplicate.remove();
+    }
+    window.CHARTLAB_VI_FIRST?.run();
   }
 
   function syncTechnicalQuickHome(){
@@ -368,7 +204,8 @@
       : null;
     const candlestickLevel=candleCount ? (candleCount===1?2:candleCount===2?3:candleCount===3?4:5) : null;
     const textLevel=(root?.innerText||'').match(/Cấp độ\s*0?(\d+)/i);
-    const currentLevel=Number(levelMatch?.[1]||candlestickLevel||textLevel?.[1]||0);
+    const dataLevel=(window.CHARTLAB_VI_FIRST?.catalogs||[]).find(p=>p.id===(patternMatch?.[1]||compareMatch?.[1]))?.level?.match(/Level 0?(\d+)/)?.[1];
+    const currentLevel=Number(levelMatch?.[1]||candlestickLevel||dataLevel||textLevel?.[1]||0);
     const isLearning=!!currentLevel;
     let btn=document.querySelector(".chartlab-tech-home-quick");
     if(!isLearning){

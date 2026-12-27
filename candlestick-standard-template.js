@@ -281,9 +281,9 @@
         ['fail','Ví dụ C · Diễn giải sai','Gọi bearish nhưng giá phá lên mạnh và tạo đỉnh mới.','Bias bearish sai; bản thân mẫu vẫn chỉ phản ánh bất định.']
       ],
       analyzer:[
-        ['A','Hình dạng','Open-Close rất gần nhau, đồng thời cả upper và lower shadow đều dài tương đối.'],
+        ['A','Hình dạng','Giá mở cửa và đóng cửa gần nhau; cả bóng trên và bóng dưới đều dài tương đối.'],
         ['B','Bối cảnh','AI phải mô tả “high indecision / wide-range balance” trước khi đưa bias.'],
-        ['C','So sánh','Nếu chỉ một phía shadow dài rõ, ưu tiên Dragonfly hoặc Gravestone Doji.'],
+        ['C','So sánh','Nếu chỉ một bóng dài còn bóng kia rất ngắn, cân nhắc Dragonfly Doji hoặc Gravestone Doji.'],
         ['D','Xác nhận','Cần breakout khỏi range và context hỗ trợ để diễn giải hướng.']
       ]
     },
@@ -366,7 +366,7 @@
     'Belt-hold': {
       identifyTitle:'Một thân nến dài mở gần một đầu range và di chuyển gần như một chiều.',
       identify:[
-        ['Thân nến','Dài hơn bình thường và thể hiện directional move rõ.'],
+        ['Thân nến','Dài hơn bình thường, thể hiện một hướng giá rõ ràng.'],
         ['Điểm mở cửa','Bullish Belt-hold thường mở gần vùng thấp; bearish Belt-hold thường mở gần vùng cao.'],
         ['Shadow phía mở cửa','Rất ngắn hoặc gần như không có, cho thấy một phe chiếm quyền kiểm soát sớm.'],
         ['Bối cảnh','Đáng chú ý hơn tại trend extreme hoặc vùng giá quan trọng; không tự động là đảo chiều.']
@@ -640,92 +640,7 @@
   }
 
   function learningText(v=''){
-    let s=String(v||'').trim();
-    if(!s) return '';
-
-    // Remove implementation-specific commentary from the learning surface.
-    s=s.replace(/(?:^|\s)TA-Lib[^.。!?]*(?:[.。!?]|$)/gi,' ');
-
-    // Longer/specific phrases first.
-    const pairs=[
-      [/\bpattern recognized\b/gi,'nhận diện được mẫu hình'],
-      [/\bpattern recognition\b/gi,'nhận diện mẫu hình'],
-      [/\bprior uptrend\b/gi,'xu hướng tăng trước đó'],
-      [/\bprior downtrend\b/gi,'xu hướng giảm trước đó'],
-      [/\bprior trend\b/gi,'xu hướng trước đó'],
-      [/\bprior advance\b/gi,'nhịp tăng trước đó'],
-      [/\bprior decline\b/gi,'nhịp giảm trước đó'],
-      [/\btrading range\b/gi,'vùng đi ngang'],
-      [/\btrend extreme\b/gi,'vùng biên của xu hướng'],
-      [/\bdirectional conviction\b/gi,'mức độ kiểm soát theo một hướng'],
-      [/\bfalse breakout\b/gi,'phá vỡ giả'],
-      [/\blower-price rejection\b/gi,'sự từ chối vùng giá thấp'],
-      [/\bupper-price rejection\b/gi,'sự từ chối vùng giá cao'],
-      [/\bwide-range balance\b/gi,'cân bằng trong biên độ rộng'],
-      [/\bhigh indecision\b/gi,'mức độ lưỡng lự cao'],
-      [/\binverted-hammer-like\b/gi,'dạng gần giống Inverted Hammer'],
-      [/\bumbrella line\b/gi,'dạng nến có bóng dưới dài'],
-      [/\bcandle averages\b/gi,'mức trung bình của các nến gần đây'],
-      [/\breal bod(?:y|ies)\b/gi,'thân nến'],
-      [/\bupper shadow(?:s)?\b/gi,'bóng trên'],
-      [/\blower shadow(?:s)?\b/gi,'bóng dưới'],
-      [/\bsmall body\b/gi,'thân nến nhỏ'],
-      [/\blittle\/no\b/gi,'rất ngắn hoặc gần như không có'],
-      [/\bswing structure\b/gi,'cấu trúc dao động'],
-      [/\bhigher high\b/gi,'đỉnh sau cao hơn'],
-      [/\bhigher low\b/gi,'đáy sau cao hơn'],
-      [/\blower high\b/gi,'đỉnh sau thấp hơn'],
-      [/\blower low\b/gi,'đáy sau thấp hơn'],
-      [/\bfollow-through\b/gi,'diễn biến xác nhận'],
-      [/\bsideways?\b/gi,'đi ngang'],
-      [/\bgap-up\b/gi,'khoảng trống tăng'],
-      [/\bgap-down\b/gi,'khoảng trống giảm'],
-      [/\bbullish\b/gi,'tăng giá'],
-      [/\bbearish\b/gi,'giảm giá'],
-      [/\breversal\b/gi,'đảo chiều'],
-      [/\bcontinuation\b/gi,'tiếp diễn'],
-      [/\bbreakout\b/gi,'phá vỡ'],
-      [/\bconfirmation\b/gi,'xác nhận'],
-      [/\bcontext\b/gi,'bối cảnh'],
-      [/\brejection\b/gi,'sự từ chối giá'],
-      [/\bconviction\b/gi,'mức độ quyết liệt'],
-      [/\bintrabar\b/gi,'trong phiên'],
-      [/\bintraday\b/gi,'trong phiên'],
-      [/\bvolatility\b/gi,'biến động'],
-      [/\bcompression\b/gi,'co hẹp'],
-      [/\bmomentum\b/gi,'động lượng'],
-      [/\bbias\b/gi,'thiên hướng'],
-      [/\bretest\b/gi,'kiểm định lại'],
-      [/\bsupport\b/gi,'hỗ trợ'],
-      [/\bresistance\b/gi,'kháng cự'],
-      [/\bdecline\b/gi,'nhịp giảm'],
-      [/\badvance\b/gi,'nhịp tăng'],
-      [/\bshadow(?:s)?\b/gi,'bóng nến'],
-      [/\brange\b/gi,'biên độ'],
-      [/\bbody\b/gi,'thân nến'],
-      [/\btrend\b/gi,'xu hướng'],
-      [/\bvolume\b/gi,'khối lượng'],
-      [/\bclassic\b/gi,'kinh điển'],
-      [/\bextreme\b/gi,'biên'],
-      [/\bedge\b/gi,'lợi thế rõ ràng'],
-      [/\bmove\b/gi,'nhịp giá'],
-      [/\bpressure\b/gi,'áp lực'],
-      [/\bbalance\b/gi,'cân bằng'],
-      [/\bdirectional\b/gi,'theo một hướng rõ ràng'],
-      [/\bDemand\b/gi,'lực mua'],
-      [/\bSupply\b/gi,'lực bán'],
-      [/\bSell-off\b/gi,'phe bán ép giá'],
-      [/\bRecovery\b/gi,'phục hồi'],
-      [/\bOpen\b/g,'giá mở cửa'],
-      [/\bClose\b/g,'giá đóng cửa'],
-      [/\bHigh\b/g,'giá cao nhất'],
-      [/\bLow\b/g,'giá thấp nhất'],
-      [/\bgap\b/gi,'khoảng trống giá']
-    ];
-    for(const [re,to] of pairs) s=s.replace(re,to);
-
-    s=s.replace(/\s{2,}/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
-    return sentenceCaseText(s);
+    return (window.CHARTLAB_VI_FIRST?.translateText(v,{start:true})||String(v||'')).trim();
   }
   function synthesizedProfile(p,note){
     if(!note) return null;
@@ -750,7 +665,7 @@
       ],
       caveat:'Mẫu hình chỉ là một phần của bức tranh. Không nên dùng riêng mẫu nến để kết luận xu hướng chắc chắn sẽ đảo chiều hoặc tiếp diễn.',
       context:[
-        ['good','PHÙ HỢP',contextVi(p.context),`Đây là vị trí phù hợp để diễn giải ${p.name} theo đúng catalog ChartLab.`],
+        ['good','PHÙ HỢP',contextVi(p.context),`Đây là bối cảnh phù hợp để theo dõi ${p.name}.`],
         ['wait','CHƯA ĐỦ','Chỉ thấy hình dạng','Nếu ảnh biểu đồ thiếu xu hướng trước đó, vùng giá quan trọng hoặc các nến liền trước, chỉ nên ghi nhận hình dạng và chưa kết luận.'],
         ['bad','DỄ ĐỌC SAI','Sai điều kiện phân biệt',learningText(note.wrong)]
       ],
@@ -761,7 +676,7 @@
       ],
       invalidation:invalid,
       practice:[
-        ['good','Ví dụ A · Đúng cấu trúc',`${learningText(note.focus)}`,`Đặt đúng tại ${contextVi(p.context).toLowerCase()} và có confirmation phù hợp thì giá trị quan sát cao hơn.`],
+        ['good','Ví dụ A · Đúng cấu trúc',`${learningText(note.focus)}`,`Xuất hiện trong bối cảnh phù hợp và có diễn biến xác nhận thì mẫu có giá trị quan sát cao hơn.`],
         ['wait','Ví dụ B · Chưa đủ',`Hình dạng giống ${p.name} nhưng ảnh bị cắt quá sát hoặc thiếu xu hướng trước đó.`,'Chưa nên kết luận; cần thêm dữ liệu bối cảnh.'],
         ['fail','Ví dụ C · Luận điểm sai',invalid,'Khi điều kiện này xảy ra, không tiếp tục dùng pattern làm bằng chứng cho thesis ban đầu.']
       ],
@@ -787,7 +702,7 @@
     return `<div class="hammer-v3-identify">${x.identify.map((v,i)=>`<div><span>0${i+1}</span><b>${learningText(v[0])}</b><p>${learningText(v[1])}</p></div>`).join('')}</div>`;
   }
   function simpleStoryLabel(v=''){
-    let s=learningText(String(v).replace(/^\\d+\\s*[·.-]?\\s*/,'')).trim();
+    let s=learningText(String(v).replace(/^\d+\s*[·.-]?\s*/,'')).trim();
     s=s.replace(/\s+/g,' ');
     if(!s) return '';
     return s.charAt(0).toUpperCase()+s.slice(1);
@@ -877,12 +792,6 @@
     if(!vi) return '';
     const escaped=en.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
     vi=vi.replace(new RegExp('^'+escaped+'\\s*[—–-]\\s*','i'),'').trim();
-    const uncertain=new Set([
-      'Concealing Baby Swallow','Mat Hold','Three-Line Strike','Breakaway',
-      'Rising/Falling Three Methods','Modified Hikkake Pattern','Advance Block','Belt-hold',
-      'Three Inside Up/Down','Three Outside Up/Down'
-    ]);
-    if(uncertain.has(en)) return '';
     return vi;
   }
   function displayPatternName(p){
@@ -988,7 +897,7 @@
     return pageWrap(`${navHtml(level,p)}
       <section class="detail-hero hammer-v3-hero candle-standard-hero">
         <div>
-          <div class="lesson-version">${(p.candles||1)===1 ? "BÀI HỌC MẪU · CHUẨN HAMMER" : "BÀI HỌC MẪU · "+difficultyVi(p.difficulty).toUpperCase()}</div>
+          <div class="lesson-version">${(p.candles||1)===1 ? "BÀI HỌC MẪU" : "BÀI HỌC MẪU"}</div>
           <div class="detail-badges">
             <span class="difficulty ${(p.difficulty||'').toLowerCase()}">${difficultyVi(p.difficulty)}</span>
             <span>${patternGroup(p)}</span>
@@ -1036,7 +945,7 @@
           ${confirmationHtml(p)}
           <article class="lesson-block hammer-v3-practice">
             <span class="lesson-index">05</span>
-            <div><span class="kicker">NHÌN TRÊN BIỂU ĐỒ THẬT</span><h2>Ba tình huống cần phân biệt.</h2>
+            <div><span class="kicker">TÌNH HUỐNG MINH HỌA</span><h2>Ba tình huống cần phân biệt.</h2>
               ${practiceHtml(p)}
             </div>
           </article>
