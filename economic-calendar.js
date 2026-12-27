@@ -11,12 +11,12 @@ const VN={
  "PCE Price Index y/y":"PCE y/y",
  "Core PCE Price Index y/y":"Core PCE y/y",
  "ECB Deposit Facility Rate":"Lãi suất tiền gửi ECB",
- "Final GDP q/q":"GDP cuối cùng q/q",
- "Final GDP Price Index q/q":"Chỉ số giá GDP cuối cùng q/q",
+ "Final GDP q/q":"GDP thực (ước tính lần 3, quý, năm hóa)",
+ "Final GDP Price Index q/q":"Chỉ số giá GDP (ước tính lần 3, quý, năm hóa)",
  "CB Consumer Confidence":"Niềm tin tiêu dùng Conference Board",
  "Monetary Policy Meeting Minutes":"Biên bản họp chính sách tiền tệ",
  "BOJ Gov Ueda Speaks":"Thống đốc BOJ Ueda phát biểu",
- "Tokyo Core CPI y/y":"Core CPI Tokyo y/y",
+ "Tokyo Core CPI y/y":"CPI lõi Tokyo (loại thực phẩm tươi sống, YoY)",
  "Unemployment Claims":"Số đơn xin trợ cấp thất nghiệp",
  "Crude Oil Inventories":"Tồn kho dầu thô Mỹ",
  "1-y Loan Prime Rate":"LPR 1 năm",
@@ -54,7 +54,13 @@ function searchKey(s){return clean(s).normalize("NFD").replace(/[\u0300-\u036f]/
 function hasActual(e){return clean(e.actual)!==""&&!/^(?:—|-|n\/a)$/i.test(clean(e.actual));}
 function eventStatus(e){return hasActual(e)?"published":d(e.date).getTime()>Date.now()?"upcoming":"missing";}
 function displayDate(k){return k?k.split("-").reverse().join("/"):"";}
-function actualCell(e){const val=esc(e.actual)||"—";if(!hasActual(e))return "—";let url="";try{const u=new URL(e.actual_url);if(u.protocol==="https:"&&["www.bea.gov","bea.gov","www.forexfactory.com","forexfactory.com","www.bls.gov","www.ecb.europa.eu"].includes(u.hostname))url=u.href;}catch{}return (url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+val+'</a>':val)+(e.actual_source?'<span class="ec-sub">'+esc(e.actual_source)+'</span>':"");}
+function periodLabel(value){
+ const s=clean(value);
+ if(/^\d{4}-Q[1-4]$/.test(s))return "Quý "+s.slice(-1)+"/"+s.slice(0,4);
+ if(/^\d{4}-\d{2}\/\d{2}$/.test(s))return "T"+s.slice(5,7)+"–T"+s.slice(8,10)+"/"+s.slice(0,4);
+ return displayDate(s);
+}
+function actualCell(e){const val=esc(e.actual)||"—";if(!hasActual(e))return "—";let url="";try{const u=new URL(e.actual_url);if(u.protocol==="https:"&&["www.bea.gov","bea.gov","www.forexfactory.com","forexfactory.com","www.bls.gov","www.ecb.europa.eu","www.chinamoney.com.cn","economy-finance.ec.europa.eu","mediacenter.adp.com","www.conference-board.org","www.richmondfed.org","www.census.gov","www.dol.gov","www.eia.gov","www.boj.or.jp","www.stat.go.jp","www.mlit.go.jp","www.mofcom.gov.cn"].includes(u.hostname))url=u.href;}catch{}return (url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+val+'</a>':val)+(e.actual_source?'<span class="ec-sub">'+esc(e.actual_source)+'</span>':"");}
 function timeVN(x){return new Intl.DateTimeFormat("vi-VN",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(d(x));}
 function dayVN(x){return new Intl.DateTimeFormat("vi-VN",{timeZone:TZ,weekday:"short",day:"2-digit",month:"2-digit"}).format(d(x));}
 function titleVN(t){return VN[t]||clean(t);}
@@ -94,7 +100,7 @@ function renderRows(){
  const statusLabels={published:"Đã có số liệu",upcoming:"Chưa đến giờ",missing:"Đã qua · chưa có số liệu"};
  $("calendarRows").innerHTML=rows.map((e,i)=>{
    const c=COUNTRY[e.country], status=eventStatus(e), tags=marketTags(e.title,e.country).map(t=>'<span class="ec-tag">'+esc(t)+'</span>').join("");
-   const ref=e.reference_period?'<span class="ec-sub">Kỳ '+esc(e.reference_period.split("-").reverse().join("/"))+'</span>':"";
+   const ref=e.reference_period?'<span class="ec-sub">Kỳ '+esc(periodLabel(e.reference_period))+'</span>':"";
    return '<tr><td class="ec-time">'+timeVN(e.date)+'<span class="ec-sub">'+dayVN(e.date)+'/'+dateKey(e.date).slice(0,4)+'</span></td>'+
     '<td class="ec-country">'+c.flag+' '+c.name+'</td>'+
     '<td><span class="ec-title">'+esc(titleVN(e.title))+'</span><span class="ec-sub">'+esc(e.title)+'</span>'+ref+'</td>'+
