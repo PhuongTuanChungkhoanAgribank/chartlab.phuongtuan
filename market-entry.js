@@ -187,7 +187,7 @@
     const runtimeNav=root.querySelector('.runtime-level-nav');
     if(runtimeNav){
       const host=runtimeNav.parentElement;
-      const duplicate=host?.querySelector(':scope > .breadcrumb:not(.technical-breadcrumb)');
+      const duplicate=host?.querySelector(':scope > .breadcrumb');
       if(duplicate)duplicate.remove();
     }
     window.CHARTLAB_VI_FIRST?.run();
