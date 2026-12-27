@@ -1,0 +1,35 @@
+name: Learning curriculum checks
+on:
+  pull_request:
+    paths:
+      - 'b64chunks/**'
+      - 'index.html'
+      - 'lesson-*.js'
+      - 'candlestick-*.js'
+      - 'hammer-rebuilt.js'
+      - 'compare-hammer-v2.js'
+      - 'library-vi-labels.js'
+      - 'market-entry.js'
+      - 'scripts/test-learning.cjs'
+      - 'scripts/build-pages.sh'
+      - '.github/workflows/learning-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Restore learning bundle
+        run: |
+          mkdir -p _learning/data
+          cp config.js lesson-*.js candlestick-*.js hammer-rebuilt.js compare-hammer-v2.js _learning/
+          for f in app.js patterns.js price-action.js chart-patterns.js volume-principles.js wyckoff.js; do
+            if [ "$f" = app.js ]; then out="_learning/$f"; else out="_learning/data/$f"; fi
+            cat b64chunks/"$f".gz.b64.part* | base64 -d | gzip -dc > "$out"
+          done
+      - name: Syntax and curriculum regression
+        run: |
+          for f in _learning/*.js _learning/data/*.js; do node --check "$f"; done
+          node scripts/test-learning.cjs _learning
