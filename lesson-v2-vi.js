@@ -47,9 +47,9 @@
     ['Bullish','Tăng giá'],
     ['Bearish','Giảm giá'],
     ['Neutral','Trung tính'],
-    ['Core','Cốt lõi'],
-    ['Intermediate','Trung cấp'],
-    ['Advanced','Nâng cao'],
+    ['Core','Nền tảng'],
+    ['Intermediate','Ứng dụng'],
+    ['Advanced','Chuyên sâu'],
     ['1 Candle','1 nến'],
     ['Family','Nhóm'],
     ['Bias','Hàm ý'],
@@ -166,8 +166,8 @@
     ['Sharp sentiment shift','Thay đổi tâm lý đột ngột'],
     ['Established trend','Xu hướng đã hình thành rõ'],
     ['Extended trend','Xu hướng kéo dài'],
-    ['Trend extreme','Vùng cực trị của xu hướng'],
-    ['At trend extreme','Tại vùng cực trị của xu hướng'],
+    ['Trend extreme','Vùng biên của xu hướng'],
+    ['At trend extreme','Tại vùng biên của xu hướng'],
     ['After directional trend','Sau một xu hướng tăng hoặc giảm rõ'],
     ['Inside established trend','Trong một xu hướng đã hình thành rõ'],
     ['bottoming zone','vùng tạo đáy'],
@@ -223,7 +223,7 @@
     ['decline','nhịp giảm'],
     ['trend','xu hướng'],
     ['Trend','Xu hướng'],
-    ['extreme','vùng cực trị'],
+    ['extreme','vùng biên'],
     ['selling pressure','áp lực bán'],
     ['buyer control','bên mua kiểm soát'],
     ['seller control','bên bán kiểm soát'],
@@ -264,7 +264,7 @@
     ['Source','Nguồn'],
     ['glossary','thuật ngữ'],
     ['function','hàm nhận diện'],
-    ['trend extreme','vùng cực trị của xu hướng'],
+    ['trend extreme','vùng biên của xu hướng'],
     ['directional move','chuyển động gần như một chiều'],
     ['directional conviction','mức độ kiểm soát theo một hướng'],
     ['directional','có hướng rõ ràng'],
@@ -278,68 +278,364 @@
     ['prior decline','nhịp giảm trước đó'],
     ['prior advance','nhịp tăng trước đó'],
     ['trading range','vùng đi ngang'],
-    ['at trend extreme','tại vùng cực trị của xu hướng'],
+    ['at trend extreme','tại vùng biên của xu hướng'],
     ['any; stronger at key levels','có thể xuất hiện ở nhiều vị trí; đáng chú ý hơn tại vùng giá quan trọng'],
     ['Chart Analyzer','Bộ phân tích biểu đồ'],
     ['Analyzer','Bộ phân tích biểu đồ']
+
+    ,['cực trị','đỉnh hoặc đáy'],
+    ['tại vùng biên của xu hướng','tại vùng đỉnh hoặc đáy của xu hướng'],
+    ['At trend extreme / high volatility','Tại vùng đỉnh hoặc đáy của xu hướng / biến động mạnh'],
+    ['Trend extreme / compression','Vùng đỉnh hoặc đáy của xu hướng / co hẹp'],
+    ['At trend extreme / consolidation','Tại vùng đỉnh hoặc đáy của xu hướng / đi ngang'],
+    ['Trend-dependent','Phụ thuộc xu hướng'],
+    ['Mature uptrend','Xu hướng tăng đã kéo dài'],
+    ['After expansion / at key levels','Sau nhịp mở rộng biên độ / tại vùng giá quan trọng'],
+    ['Any; strongest at breakout/key level','Có thể xuất hiện ở nhiều vị trí; rõ hơn tại vùng phá vỡ hoặc vùng giá quan trọng'],
+    ['Any; stronger at breakout','Có thể xuất hiện ở nhiều vị trí; rõ hơn khi phá vỡ'],
+    ['Range/compression','Vùng đi ngang/co hẹp'],
+    ['Pattern Library','Thư viện mẫu hình'],
+    ['Pattern Compare','So sánh mẫu hình'],
+    ['Pattern + context','Mẫu hình cùng bối cảnh'],
+    ['Chart patterns','mẫu hình giá'],
+    ['Price Action','hành vi giá'],
+    ['Price & Volume','giá và khối lượng'],
+    ['Candlestick Anatomy','cấu tạo nến'],
+    ['Candlestick','mẫu nến'],
+    ['Candlesticks','mẫu nến'],
+    ['Double Candle','nến đôi'],
+    ['Triple Candle','ba nến'],
+    ['Multi Candle','tổ hợp nhiều nến'],
+    ['Wyckoff Method','phương pháp Wyckoff'],
+    ['Multi-swing','nhiều nhịp giá'],
+    ['Structure','cấu trúc'],
+    ['Market Cycle','chu kỳ thị trường'],
+    ['Market Structure','cấu trúc thị trường'],
+    ['Raw Price','hành vi giá'],
+    ['Price-Volume','giá và khối lượng'],
+    ['LEARNING PATH','Lộ trình học'],
+    ['Learning levels','Cấp độ học'],
+    ['Pattern & Setup','Mẫu hình và cách đọc'],
+    ['Related Patterns','Mẫu hình liên quan'],
+    ['Source traceability','Khả năng đối chiếu nguồn'],
+    ['Relative thresholds','Ngưỡng tương đối'],
+    ['No forced answer','Không suy đoán khi thiếu dữ liệu'],
+    ['Learning = Analyzer rules','Quy tắc học và thực hành thống nhất'],
+    ['Versioned audit','Kiểm định có phiên bản'],
+    ['Source traceable','Có nguồn tham khảo'],
+    ['Methodology','Phương pháp'],
+    ['Implementation note','Điểm cần lưu ý'],
+    ['Setup','cách đọc'],
+    ['Setups','cách đọc'],
+    ['Rules','quy tắc'],
+    ['Rule','quy tắc'],
+    ['Rulebook','bộ quy tắc'],
+    ['taxonomy','hệ phân loại'],
+    ['baseline','cơ sở tham chiếu'],
+    ['source audit','kiểm định nguồn'],
+    ['audit','kiểm định'],
+    ['catalog','danh mục'],
+    ['version hóa','lưu theo phiên bản'],
+    ['template','khung nội dung'],
+    ['source code','mã nguồn'],
+    ['TA-Lib','bộ nhận diện mẫu nến'],
+    ['TA-Lib Pattern Recognition','Tài liệu tham chiếu nhận diện mẫu nến'],
+    ['chart','biểu đồ'],
+    ['charts','biểu đồ'],
+    ['click','bấm'],
+    ['hover','di chuột'],
+    ['upload','tải lên'],
+    ['daily','ngày'],
+    ['weekly','tuần'],
+    ['Check list','danh sách kiểm tra'],
+    ['Checklist','danh sách kiểm tra'],
+    ['Pattern Engine','Hệ thống nhận diện mẫu hình'],
+    ['Foundation','Nền tảng'],
+    ['Principle','Nguyên tắc'],
+    ['Verified','Đã kiểm định'],
+    ['Candle','nến'],
+    ['Candles','nến'],
+    ['Both','Hai chiều'],
+    ['Context-dependent','Phụ thuộc bối cảnh'],
+    ['Neutral / indecision','Trung tính / lưỡng lự'],
+    ['lower high','đỉnh sau thấp hơn'],
+    ['lower highs','các đỉnh sau thấp hơn'],
+    ['higher highs','các đỉnh sau cao hơn'],
+    ['higher lows','các đáy sau cao hơn'],
+    ['lower lows','các đáy sau thấp hơn'],
+    ['upper','phía trên'],
+    ['lower','phía dưới'],
+    ['low-price','giá thấp'],
+    ['high-price','giá cao'],
+    ['upper/lower','trên/dưới'],
+    ['white candle','nến tăng'],
+    ['black candle','nến giảm'],
+    ['nến trắng','nến tăng'],
+    ['nến đen','nến giảm'],
+    ['hai nến trắng','hai nến tăng'],
+    ['hai nến đen','hai nến giảm'],
+    ['nến xanh','nến tăng'],
+    ['nến đỏ','nến giảm'],
+    ['engulf','bao phủ'],
+    ['engulfing','bao phủ'],
+    ['penetration','độ xuyên sâu'],
+    ['star','nến thân nhỏ'],
+    ['false breakout','phá vỡ giả'],
+    ['false break','phá vỡ giả'],
+    ['false breakdown','phá vỡ giả xuống dưới'],
+    ['breakdown','phá vỡ xuống dưới'],
+    ['failed breakout','phá vỡ thất bại'],
+    ['failed break','phá vỡ thất bại'],
+    ['trend confirmation','xác nhận xu hướng'],
+    ['non-confirmation','chưa xác nhận'],
+    ['non confirmation','chưa xác nhận'],
+    ['breakout confirmation','xác nhận phá vỡ'],
+    ['bull trap','bẫy mua'],
+    ['bear trap','bẫy bán'],
+    ['trap','bẫy giá'],
+    ['reversal bar','nến đảo chiều'],
+    ['repeated rejection','từ chối giá lặp lại'],
+    ['impulse','nhịp đẩy'],
+    ['pullback','nhịp điều chỉnh'],
+    ['retest','kiểm định lại'],
+    ['retracement','nhịp điều chỉnh'],
+    ['reclaim','lấy lại'],
+    ['return','quay lại'],
+    ['near','gần'],
+    ['support break','phá hỗ trợ'],
+    ['neckline break','phá đường cổ'],
+    ['neckline breakout','phá đường cổ'],
+    ['neckline','đường cổ'],
+    ['reasonably equal','tương đối ngang nhau'],
+    ['resolution','hướng thoát vùng'],
+    ['flagpole','nhịp giá mạnh trước đó'],
+    ['pause','nhịp tạm nghỉ'],
+    ['leg','nhịp'],
+    ['swing','nhịp dao động'],
+    ['swings','các nhịp dao động'],
+    ['fakey','Fakey'],
+    ['mother bar','nến mẹ'],
+    ['coiling','co hẹp'],
+    ['tolerance','dung sai'],
+    ['test','kiểm định'],
+    ['timerframe','khung thời gian'],
+    ['timeframe','khung thời gian'],
+    ['equal-high/low','đỉnh/đáy bằng nhau'],
+    ['equal-high','đỉnh bằng nhau'],
+    ['equal-low','đáy bằng nhau'],
+    ['high volume','khối lượng lớn'],
+    ['low volume','khối lượng thấp'],
+    ['lighter volume','khối lượng thấp hơn'],
+    ['declining volume','khối lượng suy giảm'],
+    ['volume expansion','khối lượng tăng'],
+    ['volume contraction','khối lượng co hẹp'],
+    ['volume spike','đột biến khối lượng'],
+    ['volume climax','cao trào khối lượng'],
+    ['volume dry-up','khối lượng cạn dần'],
+    ['wide spread','biên độ rộng'],
+    ['narrow spread','biên độ hẹp'],
+    ['spread','biên độ'],
+    ['volume','khối lượng'],
+    ['participation','mức độ tham gia'],
+    ['divergence','phân kỳ'],
+    ['volatility','biến động'],
+    ['volatility contraction','biến động co hẹp'],
+    ['volatility expansion','biến động mở rộng'],
+    ['effort vs result','nỗ lực và kết quả'],
+    ['effort versus result','nỗ lực và kết quả'],
+    ['effort','nỗ lực'],
+    ['result','kết quả'],
+    ['progress','mức tiến triển'],
+    ['price move','nhịp giá'],
+    ['price','giá'],
+    ['climax','cao trào'],
+    ['absorption','hấp thụ'],
+    ['exhaustion','kiệt sức'],
+    ['warning','cảnh báo'],
+    ['direction','hướng'],
+    ['healthy pullback','điều chỉnh lành mạnh'],
+    ['strong participation','mức độ tham gia cao'],
+    ['trend','xu hướng'],
+    ['price structure','cấu trúc giá'],
+    ['consolidation','vùng đi ngang'],
+    ['break','phá vỡ'],
+    ['trading range','vùng đi ngang'],
+    ['accumulation trading range','vùng tích lũy đi ngang'],
+    ['distribution trading range','vùng phân phối đi ngang'],
+    ['accumulation phase','giai đoạn tích lũy'],
+    ['distribution phase','giai đoạn phân phối'],
+    ['accumulation event','sự kiện tích lũy'],
+    ['distribution event','sự kiện phân phối'],
+    ['wyckoff event','sự kiện Wyckoff'],
+    ['accumulation','tích lũy'],
+    ['distribution','phân phối'],
+    ['re-accumulation','tái tích lũy'],
+    ['re-distribution','tái phân phối'],
+    ['phase','giai đoạn'],
+    ['events','sự kiện'],
+    ['event','sự kiện'],
+    ['schematics','sơ đồ'],
+    ['schematic','sơ đồ'],
+    ['markup','giai đoạn tăng giá'],
+    ['markdown','giai đoạn giảm giá'],
+    ['stopping action','dừng xu hướng cũ'],
+    ['building cause','xây nền'],
+    ['test of supply','kiểm định cung'],
+    ['test of demand','kiểm định cầu'],
+    ['demand dominance','cầu chiếm ưu thế'],
+    ['supply dominance','cung chiếm ưu thế'],
+    ['supply test','kiểm định cung'],
+    ['demand confirmation','xác nhận cầu'],
+    ['supply confirmation','xác nhận cung'],
+    ['automatic response','phản ứng tự nhiên'],
+    ['buying pressure','áp lực mua'],
+    ['seller exhaustion','lực bán suy yếu'],
+    ['confluence','hội tụ tín hiệu'],
+    ['liquidity sweep','quét thanh khoản'],
+    ['point & figure analysis','phân tích Point & Figure'],
+    ['price-volume response','phản ứng giá – khối lượng'],
+    ['insufficient','không đủ dữ liệu'],
+    ['số nến','Số nến'],
+    ['MẪU HÌNHS','MẪU HÌNH'],
+    ['BÀI HỌC MẪU · NỀN TẢNG','Bài học mẫu'],
+    ['BÀI HỌC MẪU · ỨNG DỤNG','Bài học mẫu'],
+    ['BÀI HỌC MẪU · CHUYÊN SÂU','Bài học mẫu']
   ];
 
-  // Longer phrases first so specific wording wins before generic terms.
-  replacements.sort((a,b)=>b[0].length-a[0].length);
 
-  function translateText(text){
-    let out=text;
-    const protectedNames=[];
-    const patternNames=(window.CHARTLAB_PATTERNS||window.patterns||[])
-      .map(p=>p&&p.name).filter(Boolean).sort((a,b)=>b.length-a.length);
-    patternNames.forEach((name,i)=>{
-      if(out.includes(name)){
-        const token=`__CHARTLAB_PATTERN_NAME_${i}__`;
-        protectedNames.push([token,name]);
-        out=out.split(name).join(token);
-      }
+  // A single pass; match complete English tokens/phrases only. Never replace inside
+  // a proper name (e.g. New High on Declining Volume, Preliminary Supply).
+  const catalogs=[window.CHARTLAB_PATTERNS,window.CHARTLAB_PRICE_ACTION,window.CHARTLAB_CHART_PATTERNS,window.CHARTLAB_VOLUME_PRINCIPLES,window.CHARTLAB_WYCKOFF].flatMap(x=>x||[]);
+  const properNames=[...new Set(catalogs.map(p=>p.name).concat(['ChartLab','chartlab.phuongtuan','TradingView','Credit Suisse','StockCharts ChartSchool','CMT Association','CandleCharts','Steve Nison','Wyckoff Analytics','Wyckoff Stock Market Institute','PriceAction.com','Point & Figure']))].sort((a,b)=>b.length-a.length);
+  const esc=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  // Javascript regex literals are easier to audit than chained substring replacements.
+  const escapeRe=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const words=new Map();
+  for(const [from,to] of replacements) words.set(from.toLowerCase(),to);
+  const fromWords=[...words.keys()].sort((a,b)=>b.length-a.length);
+  const termRegex=new RegExp('(?<![\\p{L}\\p{N}_])(?:'+fromWords.map(escapeRe).join('|')+')(?![\\p{L}\\p{N}_])','giu');
+  const namesRegex=new RegExp('(?<![A-Za-z0-9_])(?:'+properNames.map(escapeRe).join('|')+')(?![A-Za-z0-9_])','g');
+  const titleCaseStart=s=>s.replace(/^(\s*)(\p{Ll})/u,(_,a,b)=>a+b.toUpperCase());
+  function translateText(value, {protectNames=true, start=false}={}){
+    let s=String(value||'');
+    const held=[];
+    if(protectNames)s=s.replace(namesRegex,m=>'\uE000'+(held.push(m)-1)+'\uE001');
+    s=s.replace(termRegex,m=>{
+      const out=words.get(m.toLowerCase());
+      if(!out)return m;
+      if(m.length>2&&m===m.toUpperCase()&&/[A-Z]/.test(m)) return out.toUpperCase();
+      return /^[A-Z]/.test(m)?titleCaseStart(out):out;
     });
-    for(const [from,to] of replacements){
-      if(out.includes(from)) out=out.split(from).join(to);
-    }
-    protectedNames.forEach(([token,name])=>{ out=out.split(token).join(name); });
-    return out;
+    // UI-only fixed expressions; retain explanatory text, including decimal numbers.
+    s=s.replace(/\bLEVEL\s+([0-9]{1,2})\b/gi,'Cấp độ $1')
+      .replace(/\bupxu hướng\b/gi,'xu hướng tăng')
+      .replace(/\bdownxu hướng\b/gi,'xu hướng giảm')
+      .replace(/vùng\s+vùng\s+biên/gi,'vùng biên')
+      .replace(/thân nến nến/gi,'thân nến')
+      .replace(/bộ phân tích bộ phân tích biểu đồ/gi,'bộ phân tích biểu đồ')
+      .replace(/(^|\s)cực trị(?=\s|[,.!?;:]|$)/gi,'$1đỉnh hoặc đáy')
+      .replace(/(?:\uE000)(\d+)(?:\uE001)/g,(_,i)=>held[Number(i)]||'');
+    if(start)s=titleCaseStart(s);
+    return s;
   }
-
-  function translateNode(root){
-    if(!root) return;
-    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(node){
-      const p=node.parentElement;
-      if(!p || ['SCRIPT','STYLE','CODE'].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
+  // Vietnamese secondary titles: keep canonical English names in p.name, supply
+  // sentence-case Vietnamese (including descriptive rather than forced translations).
+  const viOverrides={
+    belthold:'Nến thắt lưng (thân dài, mở gần một đầu biên độ)',
+    concealbabyswall:'Mẫu bốn nến giảm, nến cuối bao phủ nến thứ ba',
+    mathold:'Mẫu giữ nền',
+    '3linestrike':'Mẫu ba nến và cú phản công thứ tư',
+    breakaway:'Mẫu thoát khỏi xu hướng',
+    risefall3methods:'Ba phương pháp tăng/giảm',
+    hikkakemod:'Bẫy giá cải biên',
+    advanceblock:'Cụm ba nến tăng suy yếu',
+    '3inside':'Ba nến Harami xác nhận tăng/giảm',
+    '3outside':'Ba nến bao phủ xác nhận tăng/giảm',
+    longleggeddoji:'Doji chân dài',
+    doji:'Nến cân bằng (Doji)',
+    marubozu:'Nến không bóng hoặc bóng rất ngắn',
+    takuri:'Doji có bóng dưới rất dài',
+    falsebreakout:'Phá vỡ giả',
+    engulfing:'Nến bao phủ (nhấn chìm)',
+    harami:'Mẫu nến thai nghén',
+    spring:'Bẫy bán dưới hỗ trợ',
+    ututad:'Bẫy mua trên kháng cự',
+    matchinglow:'Hai nến đóng cửa gần bằng nhau',
+    volumeparticipation:'Khối lượng và mức độ tham gia',
+    uptrendvolumeconfirmation:'Xác nhận xu hướng tăng bằng khối lượng',
+    downtrendvolumeconfirmation:'Xác nhận xu hướng giảm bằng khối lượng',
+    newhighvolumedivergence:'Đỉnh mới nhưng khối lượng suy giảm',
+    newlowvolumedivergence:'Đáy mới nhưng khối lượng suy giảm',
+    breakoutvolumeexpansion:'Phá vỡ đi lên kèm khối lượng tăng',
+    breakdownvolumeexpansion:'Phá vỡ đi xuống kèm khối lượng tăng',
+    lowvolumebreakout:'Phá vỡ nhưng khối lượng yếu',
+    volumecontractionconsolidation:'Khối lượng co lại trong vùng đi ngang',
+    healthyretracementlowvolume:'Nhịp điều chỉnh với khối lượng thấp hơn',
+    retestlowvolume:'Kiểm định lại với khối lượng thấp hơn',
+    widespreadhighvolume:'Biên độ rộng và khối lượng lớn',
+    narrowspreadhighvolume:'Khối lượng lớn nhưng giá đi ít',
+    volumeclimax:'Cao trào khối lượng / dấu hiệu kiệt sức'
+  };
+  const keepTitleTerms=new Map(['Doji','Marubozu','Harami','Wyckoff','Fakey','Pin Bar','Spring','Shakeout','UTAD','PS','PSY','SC','BC','AR','ST','SOS','SOW','LPS','LPSY','Tasuki','Hikkake','Kicking','Test','Upthrust'].map(x=>[x.toLowerCase(),x]));
+  function sentenceCaseTitle(value){
+    let s=String(value||'').toLocaleLowerCase('vi');
+    for(const [term,out] of keepTitleTerms){
+      const re=new RegExp('(?<![\\p{L}\\p{N}])'+escapeRe(term)+'(?![\\p{L}\\p{N}])','giu');
+      s=s.replace(re,out);
+    }
+    return titleCaseStart(s);
+  }
+  for(const p of catalogs){
+    let vi=viOverrides[p.id]||p.viName||'';
+    if(vi.startsWith(p.name+' – ')||vi.startsWith(p.name+' — ')) vi=vi.slice(p.name.length+3);
+    p.viName=sentenceCaseTitle(translateText(vi,{protectNames:true}));
+  }
+  // The textbook Long-legged Doji has two long shadows; do not present the looser
+  // recognition rule as the teaching definition.
+  const longLegged=catalogs.find(p=>p.id==='longleggeddoji');
+  if(longLegged)longLegged.formation='Giá mở cửa và đóng cửa gần nhau; cả bóng trên và bóng dưới đều dài so với thân nến và các nến gần đó. Mẫu phản ánh sự giằng co, chưa xác định hướng giá.';
+  const piercing=catalogs.find(p=>p.id==='piercing');
+  if(piercing)piercing.formation='Sau nến giảm dài, nến tăng mở dưới giá thấp nhất của nến đầu và đóng trên điểm giữa nhưng dưới giá mở cửa của nến đầu.';
+  const darkCloud=catalogs.find(p=>p.id==='darkcloudcover');
+  if(darkCloud)darkCloud.formation='Sau nến tăng dài, nến giảm mở trên giá cao nhất của nến đầu và đóng dưới điểm giữa nhưng trên giá mở cửa của nến đầu.';
+  const morning=catalogs.find(p=>p.id==='morningstar');
+  if(morning)morning.formation='Nến giảm dài, nến thân nhỏ có khoảng trống dưới thân nến đầu, rồi nến tăng đóng trên điểm giữa của thân nến đầu.';
+  const evening=catalogs.find(p=>p.id==='eveningstar');
+  if(evening)evening.formation='Nến tăng dài, nến thân nhỏ có khoảng trống trên thân nến đầu, rồi nến giảm đóng dưới điểm giữa của thân nến đầu.';
+  // Only learning content. Never transform user-entered or generated AI output.
+  function run(){
+    const route=location.hash.replace(/^#/,'');
+    if(/^\/(?:analyzer|history)(?:\/|$)/.test(route))return;
+    const root=document.getElementById('app');if(!root)return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+      const p=n.parentElement;
+      if(!p||p.closest('script,style,code,input,textarea,select,.brand,.chartlab-profile-link,.level-card h4,.listing-head h2'))return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }});
     const nodes=[];
-    while(walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(node=>{
-      const next=translateText(node.nodeValue||'');
-      if(next!==node.nodeValue) node.nodeValue=next;
-    });
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    for(const node of nodes){
+      const p=node.parentElement;
+      const original=node.nodeValue||'';
+      const next=translateText(original,{start:p.matches('p,h1,h2,h3,h4')});
+      if(next!==original)node.nodeValue=next;
+    }
+    // Retain names even when another plain word equals a pattern name.
+    for(const card of root.querySelectorAll('.pattern-card')){
+      const id=card.getAttribute('data-nav')?.split('/').pop(),p=catalogs.find(q=>q.id===id);
+      if(!p)continue;
+      const title=card.querySelector('.pattern-name h3'),sub=card.querySelector('.pattern-name h4');
+      if(title&&title.textContent!==p.name)title.textContent=p.name;
+      if(sub&&sub.textContent!==p.viName)sub.textContent=p.viName;
+    }
   }
-
-  function run(){ translateNode(document.getElementById('app')); }
-
-  function runBurst(){
-    run();
-    setTimeout(run,0);
-    setTimeout(run,80);
-    setTimeout(run,250);
-  }
-
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',runBurst,{once:true});
-  else runBurst();
-  window.addEventListener('load',runBurst);
-  window.addEventListener('hashchange',runBurst);
-
-  const app=document.getElementById('app');
-  if(app){
-    const observer=new MutationObserver(()=>run());
-    observer.observe(app,{childList:true,subtree:true,characterData:true});
-  }
-
-  window.CHARTLAB_VI_FIRST={version:'1.0.0',translateText};
+  let pending=false;
+  function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;run();});}
+  document.addEventListener('DOMContentLoaded',schedule);
+  window.addEventListener('hashchange',schedule);
+  window.addEventListener('load',schedule);
+  const root=document.getElementById('app');
+  if(root)new MutationObserver(schedule).observe(root,{childList:true,subtree:true,characterData:true});
+  schedule();
+  window.CHARTLAB_VI_FIRST={version:'2.0.0',translateText,catalogs,run};
 })();
