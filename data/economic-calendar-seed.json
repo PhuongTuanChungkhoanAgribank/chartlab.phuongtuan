@@ -181,7 +181,7 @@
     "impact": "High",
     "actual": "4.3%",
     "actual_source": "BEA",
-    "actual_url": "https://www.bea.gov/index.php/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+    "actual_url": "https://www.bea.gov/sites/default/files/2026-12/gdp3q26-3rd.pdf#page=1",
     "reference_period": "2026-Q3"
   },
   {
@@ -261,7 +261,7 @@
     "impact": "Medium",
     "actual": "3.1%",
     "actual_source": "Statistics Bureau of Japan",
-    "actual_url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/kubu.pdf",
+    "actual_url": "https://www.stat.go.jp/info/mail/pdf/20261225_no1931.pdf#page=1",
     "reference_period": "2026-12"
   },
   {
@@ -293,5 +293,15 @@
     "actual_source": "MOFCOM China",
     "actual_url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_64130bd2bf5f42b3bab25ef7629462b6.html",
     "reference_period": "2026-01/11"
+  },
+  {
+    "title": "German Import Prices m/m",
+    "country": "EUR",
+    "date": "2026-12-23T07:00:00+00:00",
+    "impact": "Low",
+    "actual": "-0.3%",
+    "actual_source": "Destatis",
+    "actual_url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_455_614.html",
+    "reference_period": "2026-11"
   }
 ]
