@@ -20,6 +20,8 @@ assert.equal(t('lower high'),'Đỉnh sau thấp hơn');
 assert.equal(t('lower low'),'Đáy thấp hơn');
 assert.equal(t('Downtrend'),'Xu hướng giảm');
 assert.equal(t('High volume'),'Khối lượng lớn');
+assert.equal(translate('Nến có High và Low.'),'Nến có giá cao nhất và giá thấp nhất.');
+assert.equal(t('At trend extreme / high volatility'),'Tại vùng đỉnh hoặc đáy của xu hướng / biến động mạnh');
 assert.equal(t('0.5'),'0.5');
 for(const p of catalogs){
  assert.equal(translate(p.name),p.name,`proper name ${p.id}`);
@@ -60,6 +62,15 @@ let [a,b]=candles('piercing');assert.ok(b.open<a.low&&b.close>(a.open+a.close)/2
 let [c,d,e]=candles('morningstar');assert.ok(Math.max(d.open,d.close)<Math.min(c.open,c.close)&&e.close>(c.open+c.close)/2);
 [c,d,e]=candles('eveningstar');assert.ok(Math.min(d.open,d.close)>Math.max(c.open,c.close)&&e.close<(c.open+c.close)/2);
 for(const id of ['kicking','kickingbylength']){const [a,b]=candles(id);assert.ok(b.low>a.high,`gap ${id}`);}
+// Search must replace only result cards, not input; preserve composition and focus.
+const searchInput={value:'cay bua'}, resultGrid={outerHTML:''}, countNode={innerHTML:''};
+const main={querySelector:s=>s.includes('pattern-grid')?resultGrid:s==='.result-count'?countNode:null,querySelectorAll:()=>[],set innerHTML(value){throw Error('Search replaced entire main');}};
+document.querySelector=s=>s==='main'?main:null;
+document.getElementById=id=>id==='pattern-search'?searchInput:id==='app'?app:null;
+run("location.hash='#/level/2';state.library.query='cay bua';refreshListing()");
+assert.equal(searchInput.value,'cay bua');assert.ok(resultGrid.outerHTML.includes('Hammer'));assert.equal(count(resultGrid.outerHTML,/<article class="pattern-card"/g),1);
+document.querySelector=()=>null;document.getElementById=id=>id==='app'?app:null;
+run("state.library.query=''");
 const pairs=[['piercing','darkcloudcover'],['darkcloudcover','piercing'],['morningstar','eveningstar'],['eveningstar','morningstar'],['hammer','hangingman'],['hangingman','hammer'],['insidebar','outsidebar'],['spring','ututad'],['doji','spinningtop'],['gravestonedoji','dragonflydoji']];
 for(const [a,b] of pairs){const html=run(`comparePage('${a}','${b}')`);assert.ok(html.includes('/pattern/'+a)&&html.includes('/pattern/'+b),`links ${a}/${b}`);assert.ok(!html.includes('id="main-content"'),`nested main ${a}/${b}`);assert.ok(count(html,/<svg/g)>=2,`diagram ${a}/${b}`);}
 console.log('PASS: 9 levels, 139 complete unique lesson records and routes; category filters; 10 comparison routes; canonical names; valid OHLC; Piercing/Dark Cloud/Morning/Evening geometry.');

@@ -718,7 +718,7 @@
         <div class="level2-simple-story">
           ${notes.map((v,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><div><b>${simpleStoryLabel(v[0])}</b><p>${learningText(v[1])}</p></div></article>`).join('')}
         </div>
-        <p class="lesson-caveat">${learningText(x.caveat)}</p>`;
+        <p class="lesson-caveat">${learningText(x.caveat)} Một cây nến chỉ cho biết bốn mức giá, không cho biết thứ tự thị trường chạm giá cao nhất và thấp nhất.</p>`;
     }
     return `<h2>${learningText(x.storyTitle)}</h2><div class="story-flow">${x.story.map((v,i)=>`<div><b>${learningText(v[0])}</b><p>${learningText(v[1])}</p></div>${i<x.story.length-1?'<i>→</i>':''}`).join('')}</div><p class="lesson-caveat">${learningText(x.caveat)}</p>`;
   }
@@ -758,14 +758,7 @@
 
   function contextVi(v=''){
     if(contextMap.has(v)) return contextMap.get(v);
-    return String(v)
-      .replace(/Uptrend/gi,'xu hướng tăng')
-      .replace(/Downtrend/gi,'xu hướng giảm')
-      .replace(/trend/gi,'xu hướng')
-      .replace(/bottoming zone/gi,'vùng tạo đáy')
-      .replace(/key levels/gi,'vùng giá quan trọng')
-      .replace(/directional/gi,'có hướng rõ ràng')
-      .replace(/extreme/gi,'vùng biên');
+    return learningText(v);
   }
 
   function difficultyVi(v=''){

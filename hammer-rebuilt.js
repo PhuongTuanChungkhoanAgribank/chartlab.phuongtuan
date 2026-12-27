@@ -71,7 +71,7 @@
                   <article><span>02</span><div><b>Vùng giá thấp bị từ chối</b><p>Lực mua xuất hiện và hấp thụ phần lớn áp lực bán ở vùng thấp.</p></div></article>
                   <article><span>03</span><div><b>Giá đóng cửa trở lại vùng cao</b><p>Phần lớn mức giảm trong phiên được kéo ngược lên, để lại thân nến nhỏ ở phía trên và bóng dưới dài.</p></div></article>
                 </div>
-                <p class="lesson-caveat">Hammer cho thấy áp lực bán đã bị từ chối rõ hơn, nhưng vẫn cần các nến sau xác nhận trước khi kết luận xu hướng đảo chiều.</p>
+                <p class="lesson-caveat">Hammer cho thấy áp lực bán đã bị từ chối rõ hơn, nhưng vẫn cần các nến sau xác nhận. Bốn mức giá không cho biết chính xác đường đi hay thứ tự tạo đỉnh, đáy trong phiên.</p>
               </div>
             </article>
             <article class="lesson-block context-first-block">

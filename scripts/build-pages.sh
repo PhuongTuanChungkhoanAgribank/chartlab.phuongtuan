@@ -31,7 +31,7 @@ restore volume-principles.js _site/data/volume-principles.js
 restore wyckoff.js _site/data/wyckoff.js
 
 cat > /tmp/chartlab-sha256.txt <<'EOF'
-572ea350c91d007f422f637049f72d7291060d73d0f7cd6cedaab7ba5bcce48a  _site/app.js
+57de6f8e56472e564bd0cc7216fa5461ef90dc52523428e4538b0cc3a9835003  _site/app.js
 7f7e2659657d6dd0d073694c0aade2a14d233df40847454eb1fc3a49db07379d  _site/styles.css
 f3a4bf40f2d76ea59774654fddcc6e7d1c426434be625470bd0e8e70df58f234  _site/data/patterns.js
 bb3d4a4f696607f5317400346b669a47ea22f3e05aec3e5e3734b2ad096a9a76  _site/data/price-action.js
