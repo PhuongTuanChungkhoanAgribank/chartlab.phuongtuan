@@ -46,15 +46,18 @@
     let html = previousAnalysisResult(filtered);
     const when = meta.analyzedAt ? formatAnalysisTime(meta.analyzedAt) : '—';
     const request = meta.customRequest ? `<span><b>Yêu cầu thêm</b>${escText(meta.customRequest)}</span>` : '';
-    const strip = `<div class="analysis-meta-strip"><span><b>Mã</b>${escText(r.symbol||'—')}</span><span><b>Khung</b>${escText(r.timeframe||'—')}</span><span><b>Kỹ năng</b>${escText(skill.label)}</span><span><b>Thời điểm</b>${escText(when)}</span>${request}</div>`;
+    const statusLabel = refinementLabel(meta.refinementStatus); 
+    const strip = `<div class="analysis-meta-strip"><span><b>Mã</b>${escText(r.symbol||'—')}</span><span><b>Khung</b>${escText(r.timeframe||'—')}</span><span><b>Kỹ năng đã chọn</b>${escText(skill.label)}</span><span><b>Kết quả</b>${escText(statusLabel)}</span><span><b>Thời điểm</b>${escText(when)}</span>${request}</div>`;
     return html.replace('<div class="analysis-output">','<div class="analysis-output">'+strip);
   };
 
   const previousClientResult = clientResult;
   clientResult = function clientResultSkills(r){
     let html = previousClientResult(r);
-    const skill = skillById(r?.analysisMeta?.skill || state.analyzer.skill);
-    return html.replace('<div class="client-title">', `<div class="client-skill-tag">${escText(skill.label)}</div><div class="client-title">`);
+    const meta = r?.analysisMeta || {};
+    const skill = skillById(meta.skill || state.analyzer.skill);
+    const label = meta.refinementStatus === 'refined' ? skill.label : refinementLabel(meta.refinementStatus);
+    return html.replace('<div class="client-title">', `<div class="client-skill-tag">${escText(label)}</div><div class="client-title">`);
   };
 
   const previousBindAnalyzer = bindAnalyzer;
@@ -127,12 +130,13 @@
           skillLabel: data?.result?.analysisMeta?.skillLabel || skillById(skill).label,
           customRequest: data?.result?.analysisMeta?.customRequest || customRequest,
           analyzedAt: data?.result?.analysisMeta?.analyzedAt || new Date().toISOString(),
-          engineVersion: data?.engineVersion || ''
+          engineVersion: data?.engineVersion || '',
+          refinementStatus: data?.result?.analysisMeta?.refinementStatus || 'unknown'
         };
       }else if(config.allowDemoFallback!==false){
         await new Promise(r=>setTimeout(r,350));
         a.result=demoResult(symbol,a.timeframe);
-        a.result.analysisMeta={skill,skillLabel:skillById(skill).label,customRequest,analyzedAt:new Date().toISOString(),engineVersion:'demo'};
+        a.result.analysisMeta={skill,skillLabel:skillById(skill).label,customRequest,analyzedAt:new Date().toISOString(),engineVersion:'demo',refinementStatus:'demo'};
       }else{
         throw new Error('Chưa cấu hình AI backend trong config.js.');
       }
@@ -144,6 +148,18 @@
       a.loading=false;render();
     }
   };
+
+  function refinementLabel(status){
+    return ({
+      refined:'Đã biên tập theo kỹ năng',
+      not_requested:'Phân tích tổng quan',
+      skipped_quality:'Cần ảnh biểu đồ rõ hơn',
+      skipped_missing_data:'Chưa đủ dữ liệu cho kỹ năng',
+      failed:'Phân tích cơ sở (chưa biên tập theo kỹ năng)',
+      unavailable:'Phân tích cơ sở (chưa biên tập theo kỹ năng)',
+      demo:'Kết quả minh họa'
+    })[status] || 'Phân tích cơ sở (chưa xác nhận biên tập)';
+  }
 
   function filterSections(sections, skill){
     const allow = {

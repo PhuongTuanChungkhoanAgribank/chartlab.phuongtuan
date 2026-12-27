@@ -39,3 +39,5 @@ jobs:
           node --check chart-pattern-rulebook.js
           node --check volume-rulebook.js
           node --check wyckoff-rulebook.js
+      - name: Test analyzer quality gate and client labels
+        run: node --test tests/quality-guard.test.mjs

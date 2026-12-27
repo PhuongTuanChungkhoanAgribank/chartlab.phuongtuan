@@ -1,6 +1,6 @@
 import baseWorker from "./worker-v2_1.js";
 
-const ENGINE_VERSION = "cf-ai-v2.2-skills";
+const ENGINE_VERSION = "cf-ai-v2.2-skills-quality-guard";
 const DEFAULT_JSON_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const SKILLS = {
   overview: { label: "Phân tích toàn diện", directive: "Tổng hợp toàn bộ các lớp phân tích, nhưng chỉ nêu những gì có bằng chứng đủ rõ." },
@@ -51,6 +51,7 @@ export default {
 
     if (request.method === "GET" && url.pathname === "/health" && payload?.ok) {
       payload.engineVersion = ENGINE_VERSION;
+      payload.guardrails = ["preserve-image-quality-gate", "missing-focus-data", "truthful-refinement-status"];
       payload.skills = Object.entries(SKILLS).map(([id, x]) => ({ id, label: x.label }));
       return rewriteJson(response, payload);
     }
@@ -58,20 +59,40 @@ export default {
     if (request.method === "POST" && url.pathname === "/analyze" && payload?.ok && payload?.result) {
       const skill = requestMeta.skill;
       const skillConfig = SKILLS[skill];
-      payload.result.analysisMeta = {
+      const result = payload.result;
+      const wantsFocus = skill !== "overview" || !!requestMeta.customRequest;
+      const quality = result.imageQuality || {};
+      const rejected = result.analysisStatus?.status === "NeedsBetterImage";
+      result.analysisMeta = {
         skill,
         skillLabel: skillConfig.label,
         customRequest: requestMeta.customRequest,
-        analyzedAt: new Date().toISOString()
+        analyzedAt: new Date().toISOString(),
+        refinementStatus: "not_requested"
       };
 
-      // Only spend the extra text-only pass when a focused skill or custom request is selected.
-      if ((skill !== "overview" || requestMeta.customRequest) && env.AI) {
-        try {
-          const focused = await refineForSkill(env, payload.result, skill, requestMeta.customRequest);
-          if (focused) applyFocusedCopy(payload.result, focused);
-        } catch {
-          // Keep the valid base analysis if the refinement pass fails or quota is unavailable.
+      // A text-only model cannot repair an unreadable screenshot. Never overwrite
+      // the base quality gate's request for a clearer image, even for a custom request.
+      if (rejected) {
+        result.analysisMeta.refinementStatus = "skipped_quality";
+      } else if (wantsFocus && skill === "volume" && quality.volume === false) {
+        preserveMissingDataCopy(result, "Ảnh biểu đồ không hiển thị rõ khối lượng. Chưa đủ dữ liệu để kết luận về quan hệ giá và khối lượng; anh/chị vui lòng gửi biểu đồ có khung khối lượng để kiểm tra lại.");
+        result.analysisMeta.refinementStatus = "skipped_missing_data";
+      } else if (wantsFocus && skill === "wyckoff" && (quality.volume === false || quality.enoughHistory === false)) {
+        preserveMissingDataCopy(result, "Ảnh biểu đồ chưa đủ dữ liệu về khối lượng hoặc lịch sử giá để xác định giai đoạn và sự kiện Wyckoff đáng tin cậy. Anh/chị vui lòng gửi biểu đồ có lịch sử rộng hơn và khung khối lượng.");
+        result.analysisMeta.refinementStatus = "skipped_missing_data";
+      } else if (wantsFocus) {
+        result.analysisMeta.refinementStatus = "unavailable";
+        if (env.AI) {
+          try {
+            const focused = await refineForSkill(env, result, skill, requestMeta.customRequest);
+            if (!validFocusedCopy(focused)) throw new Error("Incomplete focused copy");
+            applyFocusedCopy(result, focused);
+            result.analysisMeta.refinementStatus = "refined";
+          } catch {
+            // Keep base analysis and expose the fallback truthfully.
+            result.analysisMeta.refinementStatus = "failed";
+          }
         }
       }
 
@@ -117,6 +138,23 @@ function compactResult(r) {
     conclusion: r.conclusion,
     warnings: r.warnings
   };
+}
+
+function validFocusedCopy(focused) {
+  return !!focused && FOCUS_SCHEMA.required.every(key => typeof focused[key] === "string" && !!focused[key].trim());
+}
+
+function preserveMissingDataCopy(result, message) {
+  const view = result.advisorView || (result.advisorView = {});
+  view.headline = "Chưa đủ dữ liệu cho kỹ năng đã chọn";
+  view.watch = message;
+  view.confirmation = "Đánh giá lại khi có đủ dữ liệu hình ảnh.";
+  view.invalidation = "Không suy diễn kết luận khi thiếu dữ liệu.";
+  view.bias = "Insufficient";
+  view.confidence = "Insufficient";
+  result.conclusion = message;
+  result.clientShort = message;
+  result.clientText = message;
 }
 
 function applyFocusedCopy(result, focused) {
