@@ -73,5 +73,225 @@
     "previous": "2.50%",
     "actual_source": "ECB",
     "actual_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+  },
+  {
+    "title": "1-y Loan Prime Rate",
+    "country": "CNY",
+    "date": "2026-12-21T01:00:00+00:00",
+    "impact": "Low",
+    "actual": "3.00%",
+    "actual_source": "CFETS",
+    "actual_url": "https://www.chinamoney.com.cn/r/cms/chinese/chinamoney/html/currency/lpr-shibor-history-download.html",
+    "reference_period": "2026-12"
+  },
+  {
+    "title": "5-y Loan Prime Rate",
+    "country": "CNY",
+    "date": "2026-12-21T01:00:00+00:00",
+    "impact": "Low",
+    "actual": "3.50%",
+    "actual_source": "CFETS",
+    "actual_url": "https://www.chinamoney.com.cn/r/cms/chinese/chinamoney/html/currency/lpr-shibor-history-download.html",
+    "reference_period": "2026-12"
+  },
+  {
+    "title": "Consumer Confidence",
+    "country": "EUR",
+    "date": "2026-12-21T15:00:00+00:00",
+    "impact": "Low",
+    "actual": "-16.1",
+    "actual_source": "European Commission (DG ECFIN)",
+    "actual_url": "https://economy-finance.ec.europa.eu/document/download/e5a73381-87b3-463f-8502-11a8c2f67171_en?filename=Flash_consumer_2026_12_en.pdf",
+    "reference_period": "2026-12"
+  },
+  {
+    "title": "ADP Weekly Employment Change",
+    "country": "USD",
+    "date": "2026-12-22T13:15:00+00:00",
+    "impact": "Low",
+    "actual": "4.75K",
+    "actual_source": "ADP",
+    "actual_url": "https://mediacenter.adp.com/2026-12-22-ADP-National-Employment-Report-Preliminary-Estimate-for-December-5%2C-2026?asPDF=",
+    "reference_period": "2026-12-05"
+  },
+  {
+    "title": "CB Leading Index m/m",
+    "country": "CNY",
+    "date": "2026-12-22T14:00:00+00:00",
+    "impact": "Low",
+    "actual": "-0.3%",
+    "actual_source": "The Conference Board",
+    "actual_url": "https://www.conference-board.org/topics/business-cycle-indicators/china/",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "CB Consumer Confidence",
+    "country": "USD",
+    "date": "2026-12-22T15:00:00+00:00",
+    "impact": "Medium",
+    "actual": "92.2",
+    "actual_source": "The Conference Board",
+    "actual_url": "https://www.conference-board.org/topics/consumer-confidence/?os=dioCDbCxO1a",
+    "reference_period": "2026-12"
+  },
+  {
+    "title": "Richmond Manufacturing Index",
+    "country": "USD",
+    "date": "2026-12-22T15:00:00+00:00",
+    "impact": "Low",
+    "actual": "4",
+    "actual_source": "Richmond Fed",
+    "actual_url": "https://www.richmondfed.org/-/media/RichmondFedOrg/region_communities/regional_data_analysis/regional_economy/surveys_of_business_conditions/manufacturing/2026/pdf/mfg_12_22_26.pdf",
+    "reference_period": "2026-12"
+  },
+  {
+    "title": "Core Durable Goods Orders m/m",
+    "country": "USD",
+    "date": "2026-12-23T13:30:00+00:00",
+    "impact": "Low",
+    "actual": "-0.2%",
+    "actual_source": "U.S. Census Bureau",
+    "actual_url": "https://www.census.gov/manufacturing/m3/adv/current/index.html?os=io__",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "Durable Goods Orders m/m",
+    "country": "USD",
+    "date": "2026-12-23T13:30:00+00:00",
+    "impact": "Low",
+    "actual": "-1.6%",
+    "actual_source": "U.S. Census Bureau",
+    "actual_url": "https://www.census.gov/manufacturing/m3/adv/current/index.html?os=io__",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "Final GDP Price Index q/q",
+    "country": "USD",
+    "date": "2026-12-23T13:30:00+00:00",
+    "impact": "Medium",
+    "actual": "2.1%",
+    "actual_source": "BEA",
+    "actual_url": "https://www.bea.gov/data/prices-inflation/gdp-price-index",
+    "reference_period": "2026-Q3"
+  },
+  {
+    "title": "Final GDP q/q",
+    "country": "USD",
+    "date": "2026-12-23T13:30:00+00:00",
+    "impact": "High",
+    "actual": "4.3%",
+    "actual_source": "BEA",
+    "actual_url": "https://www.bea.gov/index.php/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+    "reference_period": "2026-Q3"
+  },
+  {
+    "title": "Personal Income m/m",
+    "country": "USD",
+    "date": "2026-12-23T13:30:00+00:00",
+    "impact": "Low",
+    "actual": "0.3%",
+    "actual_source": "BEA",
+    "actual_url": "https://bea.gov/news/2026/personal-income-and-outlays-november-2026",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "Personal Spending m/m",
+    "country": "USD",
+    "date": "2026-12-23T13:30:00+00:00",
+    "impact": "Low",
+    "actual": "0.4%",
+    "actual_source": "BEA",
+    "actual_url": "https://bea.gov/news/2026/personal-income-and-outlays-november-2026",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "Unemployment Claims",
+    "country": "USD",
+    "date": "2026-12-23T13:30:00+00:00",
+    "impact": "Low",
+    "actual": "181K",
+    "actual_source": "U.S. Department of Labor",
+    "actual_url": "https://www.dol.gov/ui/data.pdf?_bhlid=e68e771645e4299da1c79c25b0cba9797485edc8#page=1",
+    "reference_period": "2026-12-19"
+  },
+  {
+    "title": "New Home Sales",
+    "country": "USD",
+    "date": "2026-12-23T15:00:00+00:00",
+    "impact": "Low",
+    "actual": "562K",
+    "actual_source": "U.S. Census Bureau / HUD",
+    "actual_url": "https://www.census.gov/construction/nrs/pdf/newressales_202611.pdf",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "Crude Oil Inventories",
+    "country": "USD",
+    "date": "2026-12-23T15:30:00+00:00",
+    "impact": "Low",
+    "actual": "0.8M",
+    "actual_source": "EIA",
+    "actual_url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_NUS_W.htm",
+    "reference_period": "2026-12-18"
+  },
+  {
+    "title": "Natural Gas Storage",
+    "country": "USD",
+    "date": "2026-12-23T17:00:00+00:00",
+    "impact": "Low",
+    "actual": "-101B",
+    "actual_source": "EIA",
+    "actual_url": "https://www.eia.gov/naturalgas/storage/",
+    "reference_period": "2026-12-18"
+  },
+  {
+    "title": "SPPI y/y",
+    "country": "JPY",
+    "date": "2026-12-23T23:50:00+00:00",
+    "impact": "Low",
+    "actual": "3.7%",
+    "actual_source": "Bank of Japan",
+    "actual_url": "https://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "Tokyo Core CPI y/y",
+    "country": "JPY",
+    "date": "2026-12-24T23:30:00+00:00",
+    "impact": "Medium",
+    "actual": "3.1%",
+    "actual_source": "Statistics Bureau of Japan",
+    "actual_url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/kubu.pdf",
+    "reference_period": "2026-12"
+  },
+  {
+    "title": "Unemployment Rate",
+    "country": "JPY",
+    "date": "2026-12-24T23:30:00+00:00",
+    "impact": "Low",
+    "actual": "2.5%",
+    "actual_source": "Statistics Bureau of Japan",
+    "actual_url": "https://www.stat.go.jp/info/mail/pdf/20261225_no1931.pdf",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "Housing Starts y/y",
+    "country": "JPY",
+    "date": "2026-12-25T05:00:00+00:00",
+    "impact": "Low",
+    "actual": "4.9%",
+    "actual_source": "MLIT Japan",
+    "actual_url": "https://www.mlit.go.jp/report/press/joho04_hh_001405.html",
+    "reference_period": "2026-11"
+  },
+  {
+    "title": "Foreign Direct Investment ytd/y",
+    "country": "CNY",
+    "date": "2026-12-25T09:00:00+00:00",
+    "impact": "Low",
+    "actual": "-4.6%",
+    "actual_source": "MOFCOM China",
+    "actual_url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_64130bd2bf5f42b3bab25ef7629462b6.html",
+    "reference_period": "2026-01/11"
   }
 ]
