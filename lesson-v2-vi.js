@@ -284,6 +284,10 @@
     ['Analyzer','Bộ phân tích biểu đồ']
 
     ,['cực trị','đỉnh hoặc đáy'],
+    ['Invalidation','Khi luận điểm sai'],
+    ['At xu hướng vùng biên / biến động mạnh','Tại vùng đỉnh hoặc đáy của xu hướng / biến động mạnh'],
+    ['At xu hướng vùng biên','Tại vùng biên của xu hướng'],
+    ['At vùng biên','Tại vùng biên'],
     ['tại vùng biên của xu hướng','tại vùng đỉnh hoặc đáy của xu hướng'],
     ['At trend extreme / high volatility','Tại vùng đỉnh hoặc đáy của xu hướng / biến động mạnh'],
     ['Trend extreme / compression','Vùng đỉnh hoặc đáy của xu hướng / co hẹp'],
@@ -520,11 +524,14 @@
     let s=String(value||'');
     const held=[];
     if(protectNames)s=s.replace(namesRegex,m=>'\uE000'+(held.push(m)-1)+'\uE001');
-    s=s.replace(termRegex,m=>{
+    s=s.replace(termRegex,(m,offset,input)=>{
       const out=words.get(m.toLowerCase());
       if(!out)return m;
       if(m.length>2&&m===m.toUpperCase()&&/[A-Z]/.test(m)) return out.toUpperCase();
-      return /^[A-Z]/.test(m)?titleCaseStart(out):out;
+      const before=input.slice(0,offset);
+      const atStart=!before.trim()||/[.!?]\s*$/.test(before);
+      const normalized=out.replace(/^\p{Lu}/u,x=>x.toLocaleLowerCase('vi'));
+      return atStart?titleCaseStart(normalized):normalized;
     });
     // UI-only fixed expressions; retain explanatory text, including decimal numbers.
     s=s.replace(/\bLEVEL\s+([0-9]{1,2})\b/gi,'Cấp độ $1')
@@ -617,7 +624,7 @@
     for(const node of nodes){
       const p=node.parentElement;
       const original=node.nodeValue||'';
-      const next=translateText(original,{start:p.matches('p,h1,h2,h3,h4')});
+      const next=translateText(original,{start:p.matches('p,h1,h2,h3,h4')&&p.firstChild===node});
       if(next!==original)node.nodeValue=next;
     }
     // Retain names even when another plain word equals a pattern name.
